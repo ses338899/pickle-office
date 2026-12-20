@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>5개 방 합동 비서실 · 치이카와 에디션</title>
-  <meta name="description" content="다혜 대표님이 채용한 흐엥(모몽가 수석 비서)과 치이카와 직원들이 일하는 5개 방 2D 일러스트 비서실 — 대표실(흐엥), 사무실(할 일), 휴게실(전체), 회의실(공지), 카페(메모)를 누비는 비서실." />
+  <meta name="description" content="다혜 대표님이 채용한 흐엥(우사기 수석 비서)과 쿠리만쥬 팀장 · 시사 대리 · 치이카와 · 하치와레 · 모몽가 · 카니 사원이 일하는 오픈형 5개 방 2D 일러스트 비서실 — 대표실(흐엥), 사무실(할 일), 휴게실(전체), 회의실(공지), 카페(메모)를 누비는 비서실." />
   <meta name="theme-color" content="#060d1f" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -454,61 +454,61 @@
     }
     .window-svg { display: block; width: 100%; height: 100%; }
 
-    /* rooms */
-    .rooms-row {
-      position: absolute;
-      left: 2%; top: 22.5%;
-      width: 96%; height: 75%;
-      z-index: 2;
-    }
+    /* landscape open-plan architecture: rooms, open doorways, building shell */
     .room-hot {
       appearance: none; -webkit-appearance: none;
-      position: absolute; top: 0; height: 100%;
+      position: absolute;
       padding: 0; margin: 0; border: 0;
       background: none;
-      border-radius: 18px;
+      border-radius: 8px;
       cursor: pointer; outline: none;
       -webkit-tap-highlight-color: transparent;
       --accent: #7dd3fc;
     }
-    .room--exec    { left: 0%;        width: 17.0139%; --accent: #f6c453; }
-    .room--office  { left: 17.7083%;  width: 21.7014%; --accent: #38bdf8; }
-    .room--lounge  { left: 40.1042%;  width: 19.7917%; --accent: #34d399; }
-    .room--meeting { left: 60.5903%;  width: 21.7014%; --accent: #fbbf24; }
-    .room--cafe    { left: 82.9861%;  width: 17.0139%; --accent: #a78bfa; }
+    .room--exec    { left: 3.8333%;  top: 25%;      width: 32.3333%; height: 33.3333%; --accent: #f6c453; }
+    .room--office  { left: 37.1667%; top: 25%;      width: 59%;      height: 41.6667%; --accent: #38bdf8; }
+    .room--meeting { left: 3.8333%;  top: 60%;      width: 32.3333%; height: 35.2778%; --accent: #fbbf24; }
+    .room--cafe    { left: 37.1667%; top: 68.3333%; width: 24.3333%; height: 26.9444%; --accent: #a78bfa; }
+    .room--lounge  { left: 62.5%;    top: 68.3333%; width: 33.6667%; height: 26.9444%; --accent: #34d399; }
 
     .room-svg {
       display: block; width: 100%; height: 100%;
-      border-radius: 16px;
+      border-radius: 3px;
       overflow: hidden;
-      box-shadow: 0 12px 26px -14px rgba(2, 6, 16, .95), inset 0 0 0 1px rgba(20, 34, 60, .35);
       transition: filter .28s ease, opacity .28s ease, transform .28s ease;
     }
     .room-svg text { font-family: var(--font); }
     .room-tint {
-      position: absolute; inset: 0; border-radius: 16px;
+      position: absolute; inset: 0; border-radius: 3px;
       background: var(--tint-color); opacity: var(--tint-op);
-      pointer-events: none;
+      pointer-events: none; z-index: 1;
       transition: opacity .5s ease, background .5s ease;
     }
     .room-outline {
-      position: absolute; inset: -2px; border-radius: 19px;
+      position: absolute; inset: -6px; border-radius: 12px;
       border: 2px solid transparent;
-      pointer-events: none;
+      pointer-events: none; z-index: 6;
       transition: border-color .2s ease, box-shadow .2s ease;
     }
-    .room-hot:hover .room-svg { transform: translateY(-2px); }
     .room-hot:hover .room-outline,
     .room-hot:focus-visible .room-outline {
       border-color: var(--accent);
-      box-shadow: 0 0 26px -4px var(--accent), inset 0 0 0 1px rgba(255, 255, 255, .12);
+      box-shadow: 0 0 26px -4px var(--accent), inset 0 0 0 2px rgba(255, 255, 255, .14);
     }
     .room-hot:focus-visible .room-outline { border-style: dashed; }
     .room-hot.is-active .room-outline {
       border-color: var(--accent);
       box-shadow: 0 0 28px -3px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
     }
-    .room-hot.is-active .room-svg { transform: translateY(-3px); }
+    .room-hot:hover .room-svg,
+    .room-hot.is-active .room-svg { transform: none; filter: brightness(1.05) saturate(1.06); }
+
+    /* building shell + walls layer */
+    .floor-base { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .floor-walls {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 3; pointer-events: none;
+    }
 
     /* hover / active filter emphasis & dimming */
     .floorplan[data-active="task"] .room-hot:not(.is-active) .room-svg,
@@ -541,14 +541,19 @@
       display: flex; flex-direction: column; align-items: center; gap: 1px;
       padding: calc(var(--u) * 5) calc(var(--u) * 12) calc(var(--u) * 6);
       border-radius: calc(var(--u) * 13);
-      background: rgba(255, 251, 243, .94);
+      background: rgba(255, 251, 243, .95);
       border: 1.5px solid rgba(120, 90, 60, .28);
       box-shadow: 0 4px 12px -4px rgba(50, 30, 10, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
       color: #59412f;
       white-space: nowrap;
       pointer-events: none;
-      z-index: 3;
+      z-index: 4;
     }
+    .room--exec .room-label { top: auto; bottom: calc(var(--u) * 4); }
+    .room--meeting .room-label { top: auto; bottom: calc(var(--u) * 6); }
+    .room--cafe .room-label { left: 36%; }
+    .room--lounge .room-label { left: 78%; }
+    .room--office .room-label { top: auto; bottom: calc(var(--u) * 8); left: 15%; }
     .rl-row { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); line-height: 1.1; }
     .rl-emoji { font-family: var(--emoji); font-size: calc(var(--u) * 12.5); line-height: 1; }
     .rl-title { font-size: calc(var(--u) * 13.5); font-weight: 800; letter-spacing: -.01em; }
@@ -566,7 +571,7 @@
     .rl-sub { font-size: calc(var(--u) * 9.5); font-weight: 700; color: #8a6a4d; letter-spacing: .01em; line-height: 1.2; }
 
     .invite-tag {
-      position: absolute; left: 50%; top: 47%;
+      position: absolute; left: 28%; top: 74%;
       transform: translate(-50%, -50%);
       padding: calc(var(--u) * 2.5) calc(var(--u) * 8);
       border-radius: 999px;
@@ -576,7 +581,7 @@
       font-size: calc(var(--u) * 9.5); font-weight: 800;
       white-space: nowrap;
       pointer-events: none;
-      z-index: 3;
+      z-index: 4;
       box-shadow: 0 2px 6px -2px rgba(40, 60, 90, .35);
     }
 
@@ -590,7 +595,7 @@
       cursor: pointer; outline: none;
       pointer-events: auto;
       transform: translate(-50%, -100%);
-      transition: left 2.8s cubic-bezier(.42, .04, .32, 1), top 2.8s cubic-bezier(.42, .04, .32, 1);
+      transition: left 3.2s cubic-bezier(.4, .02, .28, 1), top 3.2s cubic-bezier(.4, .02, .28, 1);
       -webkit-tap-highlight-color: transparent;
       z-index: 10;
     }
@@ -599,7 +604,6 @@
       height: 100%; width: auto;
       transform-origin: 50% 100%;
       filter: drop-shadow(0 calc(var(--u) * 2.5) calc(var(--u) * 3) rgba(70, 45, 20, .28));
-      animation: charBob 3.4s ease-in-out infinite;
       transition: filter .18s ease, transform .18s ease;
       pointer-events: none;
     }
@@ -640,7 +644,7 @@
     .char-btn:focus-visible .char-plate { border-color: rgba(180, 120, 40, .75); box-shadow: 0 0 0 2px rgba(251, 191, 36, .25), 0 3px 8px rgba(60, 40, 20, .3); }
     .char-btn.is-talking .char-sprite { filter: drop-shadow(0 0 calc(var(--u) * 8) rgba(125, 211, 252, .95)) drop-shadow(0 calc(var(--u) * 2.5) calc(var(--u) * 3) rgba(70, 45, 20, .28)); }
     .char-btn.is-talking .char-plate { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, .3), 0 3px 8px rgba(60, 40, 20, .3); }
-    .char-btn.is-walking .char-sprite { animation: charWalk .58s ease-in-out infinite; }
+    .char-btn.is-walking .char-sprite { animation: charWalk 1.05s ease-in-out infinite; }
     .char-btn.is-walking .char-plate { opacity: .92; }
 
     /* character speech bubble */
@@ -825,8 +829,8 @@
       50% { transform: translateY(calc(var(--u) * -2.2)) rotate(1.2deg); }
     }
     @keyframes charWalk {
-      0%, 100% { transform: translateY(0) rotate(-3deg) scale(1.02); }
-      50% { transform: translateY(calc(var(--u) * -5)) rotate(3deg) scale(1.04); }
+      0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+      50% { transform: translateY(calc(var(--u) * -2.2)) rotate(1.2deg); }
     }
     @keyframes meetingPulse {
       0%, 100% { box-shadow: 0 0 30px -2px rgba(251, 191, 36, .95), 0 0 0 4px rgba(251, 191, 36, .16); }
@@ -1166,7 +1170,6 @@
       100% { opacity: 0; transform: translateY(-14px); }
     }
     @keyframes bubblePop { 0% { transform: translate(-50%, 0) scale(.9); } 60% { transform: translate(-50%, 0) scale(1.03); } 100% { transform: translate(-50%, 0) scale(1); } }
-    @keyframes charSway { 0%, 100% { transform: rotate(-1.6deg) translateY(0); } 50% { transform: rotate(1.6deg) translateY(-1px); } }
     @keyframes charBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
     @keyframes typing { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
     @keyframes cloudDrift { from { transform: translateX(-14px); } to { transform: translateX(16px); } }
@@ -1227,10 +1230,10 @@
           <span>효과음</span>
         </button>
         <div class="members" aria-label="비서실 멤버">
-          <span class="member member--primary" title="흐엥 · 다혜 대표님의 수석 비서 (모몽가)">
+          <span class="member member--primary" title="흐엥 · 다혜 대표님의 수석 비서 (우사기)">
             <span class="member-avatar member-avatar--sprite" aria-hidden="true"><img src="sprites/heuang.png" alt="" /></span>
             <span>흐엥</span>
-            <span class="member-role">수석 비서 · 모몽가</span>
+            <span class="member-role">수석 비서 (우사기)</span>
           </span>
           <span class="member member--ghost" title="함께 쓰는 비서 자리 (추후 초대)">
             <span class="member-avatar" aria-hidden="true">+</span>
@@ -1248,7 +1251,7 @@
         <div class="hero-copy">
           <p class="eyebrow">5-ROOM SHARED ASSISTANT OFFICE <i>·</i> CHIIKAWA 2D EDITION</p>
           <h1 id="hero-title">다혜 대표님의 <span>5개 방 2D 비서실</span></h1>
-          <p class="hero-desc">대표님이 채용한 <b>흐엥(모몽가) 수석 비서</b>와 <b>우사기 팀장 · 치이카와 대리 · 하치와레 · 오데 · 시사 · 쿠리만쥬 사원</b>이 일하는 5개 방 2D 일러스트 비서실이에요. <b>대표실</b>은 흐엥의 수석 비서실, <b>사무실</b>은 할 일, <b>회의실</b>은 공지, <b>카페</b>는 메모, <b>휴게실</b>은 전체 모아보기 — 방이나 직원들을 눌러 보세요!</p>
+          <p class="hero-desc">대표님이 채용한 <b>흐엥(우사기) 수석 비서</b>와 <b>쿠리만쥬 팀장 · 시사 대리 · 치이카와 · 하치와레 · 모몽가 · 카니 사원</b>이 일하는 오픈형 5개 방 2D 일러스트 비서실이에요. <b>대표실</b>은 흐엥의 수석 비서실, <b>사무실</b>은 할 일, <b>회의실</b>은 공지, <b>카페</b>는 메모, <b>휴게실</b>은 전체 모아보기 — 방이나 직원들을 눌러 보세요!</p>
         </div>
         <div class="hero-right" aria-label="비서실 현황">
           <div class="stat">
@@ -1304,7 +1307,7 @@
       <div class="floorplan" id="room" data-time="night" data-active="all" data-active-room="" data-hover="" data-meeting="off">
         <div class="floor-scroll" id="floorScroll">
           <div class="floor-inner" id="floorInner">
-            <!-- shared svg defs (patterns / gradients used by all room svgs) -->
+            <!-- shared svg defs (patterns / gradients used by the floorplan) -->
             <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
               <defs>
                 <pattern id="woodWarm" width="46" height="30" patternUnits="userSpaceOnUse">
@@ -1329,6 +1332,12 @@
                   <path d="M0 0 L7 0 L0 7 Z M36 0 L29 0 L36 7 Z M0 36 L7 36 L0 29 Z M36 36 L29 36 L36 29 Z" fill="#f8d8dd"/>
                   <circle cx="18" cy="18" r="2" fill="#fff" opacity=".7"/>
                 </pattern>
+                <pattern id="tileStone" width="58" height="58" patternUnits="userSpaceOnUse">
+                  <rect width="58" height="58" fill="#f4ede2"/>
+                  <path d="M0 .6H58M0 29H58" stroke="#e6d8c4" stroke-width="1.1"/>
+                  <path d="M.6 0V58M29 0V58" stroke="#e9dbc8" stroke-width="1.1"/>
+                  <path d="M6 12 C14 8 20 16 30 11 M34 40 C42 34 50 42 56 38 M8 47 C14 43 19 49 26 46 M36 22 C40 19 45 22 49 20" stroke="#e7dbcd" stroke-width="1.2" fill="none" opacity=".85"/>
+                </pattern>
                 <radialGradient id="glowWarm" cx=".5" cy=".5" r=".5">
                   <stop offset="0" stop-color="#ffe7a8" stop-opacity=".85"/>
                   <stop offset=".55" stop-color="#ffcf6e" stop-opacity=".3"/>
@@ -1342,10 +1351,40 @@
                   <stop offset="0" stop-color="#f2fbff" stop-opacity=".92"/>
                   <stop offset="1" stop-color="#bfe3f1" stop-opacity=".82"/>
                 </linearGradient>
+                <linearGradient id="deskWood" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d2a678"/>
+                  <stop offset=".5" stop-color="#c0905f"/>
+                  <stop offset="1" stop-color="#a4744a"/>
+                </linearGradient>
+                <linearGradient id="sofaBeige" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f2e3c6"/>
+                  <stop offset="1" stop-color="#dcc299"/>
+                </linearGradient>
+                <linearGradient id="leatherDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5b5148"/>
+                  <stop offset="1" stop-color="#3a322c"/>
+                </linearGradient>
+                <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f2f6fa"/>
+                  <stop offset="1" stop-color="#bfcad6"/>
+                </linearGradient>
+                <linearGradient id="marbleTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fdfcf8"/>
+                  <stop offset="1" stop-color="#e7dfd2"/>
+                </linearGradient>
+                <linearGradient id="sillGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f3e9d9"/>
+                  <stop offset="1" stop-color="#d8c8b2"/>
+                </linearGradient>
               </defs>
             </svg>
 
-            <!-- panoramic 8-pane window -->
+            <!-- soft building shadow (behind the rooms) -->
+            <svg class="floor-base" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="42" y="182" width="1126" height="524" rx="18" fill="rgba(2,8,23,.55)"/>
+            </svg>
+
+            <!-- panoramic 8-pane window (time-of-day sky) -->
             <div class="window-strip">
 <svg class="window-svg" viewBox="0 0 1152 130" preserveAspectRatio="none" role="img" aria-label="8칸 파노라마 창문 — 시간대에 따라 하늘과 도시 풍경이 바뀝니다">
   <defs>
@@ -1448,649 +1487,77 @@
 </svg>
             </div>
 
-            <!-- ================= 5 ROOMS ================= -->
-            <div class="rooms-row" id="roomsRow">
+            <!-- ============ 5 connected rooms (landscape open-plan) ============ -->
+            <!-- 대표실 -->
+            <button type="button" class="room-hot room--exec" data-filter="all" data-room="exec" data-name="대표실" aria-pressed="true" aria-label="대표실 — 흐엥 수석 비서실, 전체 글 보기">
+              <svg class="room-svg" viewBox="0 0 388 240" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="388" height="240" fill="url(#tileStone)"/><rect x="44" y="20" width="300" height="200" rx="22" fill="#f7e7e0" stroke="#e0bfb2" stroke-width="2"/><rect x="54" y="30" width="280" height="180" rx="16" fill="none" stroke="#fffaf4" stroke-width="2.2" stroke-dasharray="6 6"/><rect x="18" y="4" width="286" height="28" rx="5" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.2"/><rect x="22" y="7" width="278" height="8" rx="2.5" fill="#fff1d8" opacity=".38"/><rect x="28.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="35.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="42.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="49.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="56.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#d9c2ef" stroke="#8a6247" stroke-width=".8"/><rect x="63.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f9c3d0" stroke="#8a6247" stroke-width=".8"/><rect x="70.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#b8dcf7" stroke="#8a6247" stroke-width=".8"/><rect x="77.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="84.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="91.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="98.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="134" y="10" width="20" height="16" rx="2.5" fill="#fffaf0" stroke="#b98d62" stroke-width="1.2"/><path d="M144 22 C140 19 139 16 141.5 15 C143 14.2 144 15.5 144 16 C144 15.5 145 14.2 146.5 15 C149 16 148 19 144 22 Z" fill="#f39aa9"/><rect x="170" y="10" width="24" height="16" rx="2.5" fill="#d9ecf8" stroke="#83aecf" stroke-width="1.2"/><circle cx="182" cy="18" r="3.4" fill="#7cc4f0"/><g transform="translate(246 18) scale(0.72)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="264.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="271.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="278.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="285.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="292.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="299.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="112" y="88" width="156" height="56" rx="8" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="118" y="92" width="144" height="9" rx="4" fill="#fff1d8" opacity=".38"/><rect x="166" y="96" width="48" height="9" rx="2.5" fill="#3d4a5c"/><rect x="182" y="105" width="16" height="5" rx="2" fill="#55647a"/><rect x="160" y="116" width="36" height="12" rx="2.5" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M166 119v6M172 119v6M178 119v6M184 119v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="204" cy="122" rx="4" ry="5.5" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="236" cy="110" r="5" fill="#fff" stroke="#b98d62" stroke-width="1.2"/><circle cx="236" cy="110" r="2.4" fill="#8a5a3c"/><rect x="124" y="104" width="18" height="14" rx="2" fill="#fffaf0" stroke="#b98d62" stroke-width="1.1" transform="rotate(-8 133 111)"/><g transform="translate(130 134) scale(0.56)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="152" y="129" width="76" height="13" rx="3" fill="#fff8ea" stroke="#b98d62" stroke-width="1.2"/><text x="190" y="138.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="#7a5738">흐엥 · 수석 비서</text><rect x="163" y="42" width="54" height="42" rx="15" fill="url(#leatherDark)" stroke="#2f2823" stroke-width="2.2"/><rect x="170" y="48" width="40" height="13" rx="6.5" fill="#6a5e52"/><rect x="150" y="58" width="13" height="22" rx="6" fill="#4a4139" stroke="#2f2823" stroke-width="1.4"/><rect x="217" y="58" width="13" height="22" rx="6" fill="#4a4139" stroke="#2f2823" stroke-width="1.4"/><rect x="127.0" y="154.0" width="46" height="36" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="132.0" y="157.0" width="36" height="13.0" rx="6" fill="#f9eed8" opacity=".92"/><rect x="207.0" y="154.0" width="46" height="36" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="212.0" y="157.0" width="36" height="13.0" rx="6" fill="#f9eed8" opacity=".92"/><circle cx="322" cy="126" r="16" fill="#f1d7b4" stroke="#b98d62" stroke-width="2"/><circle cx="322" cy="126" r="6" fill="#f7c9d4" stroke="#c78f9d" stroke-width="1.2"/><ellipse cx="316" cy="120" rx="4" ry="6" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.1" transform="rotate(-28 316 120)"/><g transform="translate(24 204) scale(1.05)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(350 202) scale(1.0)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g>
+              </svg>
+              <span class="room-tint" aria-hidden="true"></span>
+              <span class="room-outline" aria-hidden="true"></span>
+              <span class="room-label">
+                <span class="rl-row"><span class="rl-emoji">👑</span><span class="rl-title">대표실</span><span class="rl-badge" data-room-count="all">0</span></span>
+                <span class="rl-sub">흐엥 · 수석 비서실</span>
+              </span>
+            </button>
 
-              <!-- 1. 대표실 (흐엥 · 수석 비서실) -->
-              <button type="button" class="room-hot room--exec" data-filter="all" data-room="exec" data-name="대표실" aria-pressed="true" aria-label="대표실 — 흐엥 수석 비서실, 전체 글 보기">
-                <svg class="room-svg" viewBox="0 0 196 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                  <defs><clipPath id="clipExec"><rect x="0" y="0" width="196" height="540" rx="16"/></clipPath></defs>
-                  <g clip-path="url(#clipExec)">
-                    <rect x="0" y="0" width="196" height="152" fill="#fbf1de"/>
-                    <rect x="0" y="106" width="196" height="46" fill="#f3e0c3"/>
-                    <path d="M12 108v42M30 108v42M48 108v42M66 108v42M84 108v42M102 108v42M120 108v42M138 108v42M156 108v42M174 108v42M190 108v42" stroke="#e2caa4" stroke-width="1.2"/>
-                    <rect x="0" y="0" width="196" height="9" fill="#efd9b6"/>
-                    <path d="M0 9H196" stroke="#c9a87c" stroke-width="1.2"/>
-                    <rect x="0" y="148" width="196" height="6" fill="#e3c59c" stroke="#b08a5c" stroke-width="1"/>
-                    <!-- framed art -->
-                    <rect x="22" y="54" width="52" height="42" rx="4" fill="#fffaf0" stroke="#b98d62" stroke-width="2.4"/>
-                    <rect x="27" y="59" width="42" height="32" rx="2" fill="#fbe3c4"/>
-                    <path d="M48 82 C40 76 38 70 43 67 C46 65 48 68 48 69 C48 68 50 65 53 67 C58 70 56 76 48 82 Z" fill="#f39aa9" stroke="#c06f7d" stroke-width="1.2"/>
-                    <path d="M63 65 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1 z" fill="#f6c453"/>
-                    <!-- bookshelf -->
-                    <rect x="136" y="58" width="48" height="156" rx="4" fill="#d9a878" stroke="#966841" stroke-width="2.4"/>
-                    <rect x="134" y="56" width="52" height="6" rx="2" fill="#b9855a" stroke="#966841" stroke-width="1.6"/>
-                    <path d="M138 96H182M138 134H182M138 172H182" stroke="#966841" stroke-width="2"/>
-                    <g stroke="#966841" stroke-width="1">
-                      <rect x="141" y="68" width="6" height="26" fill="#f6a6b2"/>
-                      <rect x="148" y="70" width="6" height="24" fill="#a8d5e5"/>
-                      <rect x="155" y="66" width="6" height="28" fill="#f7d27a"/>
-                      <rect x="162" y="71" width="6" height="23" fill="#c7e6a8"/>
-                      <rect x="170" y="68" width="7" height="26" fill="#d9c2ef"/>
-                      <rect x="141" y="104" width="7" height="28" fill="#c7e6a8"/>
-                      <rect x="150" y="106" width="6" height="26" fill="#f9c3d0"/>
-                      <rect x="158" y="102" width="6" height="30" fill="#a8d5e5"/>
-                      <rect x="166" y="108" width="8" height="24" fill="#f7d27a"/>
-                      <rect x="141" y="140" width="8" height="30" fill="#b8dcf7"/>
-                      <rect x="151" y="142" width="6" height="28" fill="#f6a6b2"/>
-                      <rect x="159" y="138" width="7" height="32" fill="#f7d27a"/>
-                      <rect x="168" y="144" width="7" height="26" fill="#c7e6a8"/>
-                      <rect x="140" y="182" width="14" height="28" rx="2" fill="#f6dfb9"/>
-                      <rect x="158" y="186" width="18" height="24" rx="2" fill="#c9dcf7"/>
-                    </g>
-                    <path d="M146 82 H160 M168 82 H160 M160 82 v6" stroke="#d98a9a" stroke-width="1.4" fill="none"/>
-                    <!-- plant on bookshelf -->
-                    <ellipse cx="152" cy="48" rx="4.5" ry="8" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.3"/>
-                    <ellipse cx="160" cy="50" rx="4" ry="7" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.3" transform="rotate(22 160 50)"/>
-                    <ellipse cx="145" cy="50" rx="4" ry="7" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.3" transform="rotate(-22 145 50)"/>
-                    <rect x="146" y="52" width="14" height="6" rx="2" fill="#e8b98c" stroke="#a97648" stroke-width="1.4"/>
-                    <!-- floor -->
-                    <rect x="0" y="154" width="196" height="386" fill="url(#woodWarm)"/>
-                    <rect x="0" y="154" width="196" height="12" fill="rgba(70,40,10,.10)"/>
-                    <!-- rug -->
-                    <ellipse cx="98" cy="478" rx="70" ry="36" fill="#f8d9d2" stroke="#d9a79e" stroke-width="2.4"/>
-                    <ellipse cx="98" cy="478" rx="55" ry="26" fill="none" stroke="#fff6ee" stroke-width="2.6" stroke-dasharray="5 5"/>
-                    <!-- chair back behind desk -->
-                    <rect x="74" y="244" width="48" height="58" rx="16" fill="#f5c5d1" stroke="#b3808e" stroke-width="2.4"/>
-                    <g fill="#d99fae">
-                      <circle cx="88" cy="260" r="1.7"/><circle cx="98" cy="258" r="1.7"/><circle cx="108" cy="260" r="1.7"/>
-                      <circle cx="92" cy="272" r="1.7"/><circle cx="104" cy="272" r="1.7"/>
-                    </g>
-                    <!-- executive desk -->
-                    <ellipse cx="98" cy="394" rx="76" ry="9" fill="rgba(70,40,15,.16)"/>
-                    <rect x="20" y="296" width="156" height="28" rx="7" fill="#f8ddb0" stroke="#a97648" stroke-width="2.6"/>
-                    <path d="M28 301 H168" stroke="#fff3dc" stroke-width="2" opacity=".7" stroke-linecap="round"/>
-                    <rect x="26" y="322" width="144" height="58" rx="6" fill="#eac18c" stroke="#a97648" stroke-width="2.6"/>
-                    <path d="M32 334v34M42 334v34" stroke="#d3a570" stroke-width="1.5"/>
-                    <rect x="120" y="330" width="42" height="21" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.8"/>
-                    <rect x="120" y="355" width="42" height="19" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.8"/>
-                    <circle cx="141" cy="340.5" r="2.3" fill="#a97648"/>
-                    <circle cx="141" cy="364.5" r="2.3" fill="#a97648"/>
-                    <rect x="46" y="338" width="68" height="15" rx="3" fill="#fff8ea" stroke="#b98d62" stroke-width="1.4"/>
-                    <text x="80" y="349" text-anchor="middle" font-size="8.4" font-weight="800" fill="#7a5738">흐엥 수석 비서</text>
-                    <rect x="30" y="380" width="8" height="10" fill="#cfa070" stroke="#a97648" stroke-width="1.4"/>
-                    <rect x="158" y="380" width="8" height="10" fill="#cfa070" stroke="#a97648" stroke-width="1.4"/>
-                    <!-- monitor -->
-                    <rect x="44" y="290" width="24" height="5" rx="2" fill="#8f7a66"/>
-                    <rect x="53" y="280" width="6" height="11" fill="#8f7a66"/>
-                    <rect x="30" y="240" width="52" height="42" rx="6" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                    <rect x="34" y="244" width="44" height="33" rx="3.5" fill="url(#screenGrad)"/>
-                    <rect x="38" y="264" width="6" height="9" rx="1" fill="#7cc4f0"/>
-                    <rect x="46" y="258" width="6" height="15" rx="1" fill="#9fd6f5"/>
-                    <rect x="54" y="261" width="6" height="12" rx="1" fill="#6fb3e8"/>
-                    <circle cx="70" cy="251" r="3" fill="#fff"/>
-                    <!-- desk lamp -->
-                    <circle cx="134" cy="258" r="34" fill="url(#glowWarm)" class="lamp-lit"/>
-                    <ellipse cx="152" cy="294" rx="11" ry="4" fill="#c98f5e" stroke="#a97648" stroke-width="1.6"/>
-                    <path d="M152 292 L146 270 L136 262" stroke="#a97648" stroke-width="3" stroke-linecap="round" fill="none"/>
-                    <path d="M128 250 L146 244 L152 262 L132 266 Z" fill="#f7c873" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <!-- desk items -->
-                    <ellipse cx="100" cy="294" rx="9" ry="2.6" fill="#fff"/>
-                    <rect x="95" y="285" width="9" height="8" rx="2" fill="#fff" stroke="#b98d62" stroke-width="1.3"/>
-                    <path d="M104 288 q3 1.5 0 3.5" fill="none" stroke="#b98d62" stroke-width="1.3"/>
-                    <rect x="108" y="288" width="12" height="5" rx="1.5" fill="#fffaf0" stroke="#b98d62" stroke-width="1.2"/>
-                    <rect x="110" y="284" width="12" height="5" rx="1.5" fill="#fbe3c4" stroke="#b98d62" stroke-width="1.2"/>
-                    <!-- floor lamp -->
-                    <circle cx="176" cy="386" r="34" fill="url(#glowWarm)" class="lamp-lit"/>
-                    <ellipse cx="176" cy="486" rx="12" ry="4" fill="#b9855a" stroke="#966841" stroke-width="1.6"/>
-                    <path d="M176 484 V392" stroke="#966841" stroke-width="2.6"/>
-                    <path d="M162 392 H190 L185 362 H167 Z" fill="#f7c873" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <!-- plant & slippers -->
-                    <path d="M14 508 h26 l-4 24 h-18 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="27" cy="496" rx="7" ry="14" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.4"/>
-                    <ellipse cx="16" cy="500" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-24 16 500)"/>
-                    <ellipse cx="38" cy="500" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(24 38 500)"/>
-                    <ellipse cx="146" cy="514" rx="5" ry="3" fill="#f6c5d3" stroke="#c78f9d" stroke-width="1.2"/>
-                    <ellipse cx="156" cy="517" rx="5" ry="3" fill="#f6c5d3" stroke="#c78f9d" stroke-width="1.2"/>
-                  </g>
-                </svg>
-                <span class="room-tint" aria-hidden="true"></span>
-                <span class="room-outline" aria-hidden="true"></span>
-                <span class="room-label">
-                  <span class="rl-row"><span class="rl-emoji">👑</span><span class="rl-title">대표실</span><span class="rl-badge" data-room-count="all">0</span></span>
-                  <span class="rl-sub">흐엥 · 수석 비서실</span>
-                </span>
-              </button>
+            <!-- 사무실 -->
+            <button type="button" class="room-hot room--office" data-filter="task" data-room="office" data-name="사무실" aria-pressed="false" aria-label="사무실 — 오픈형 직원들 책상, 할 일 글 보기">
+              <svg class="room-svg" viewBox="0 0 708 300" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="708" height="300" fill="url(#tileStone)"/><ellipse cx="354" cy="110" rx="250" ry="80" fill="#fff8ec" opacity=".35"/><rect x="150" y="4" width="352" height="28" rx="5" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.2"/><rect x="154" y="7" width="344" height="8" rx="2.5" fill="#fff1d8" opacity=".38"/><rect x="160.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="167.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="174.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="181.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="188.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#d9c2ef" stroke="#8a6247" stroke-width=".8"/><rect x="195.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f9c3d0" stroke="#8a6247" stroke-width=".8"/><rect x="202.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#b8dcf7" stroke="#8a6247" stroke-width=".8"/><rect x="209.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="216.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="223.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="238" y="8" width="46" height="20" rx="3" fill="url(#steel)" stroke="#7f8fa2" stroke-width="1.4"/><rect x="244" y="13" width="20" height="4" rx="1.5" fill="#46505c"/><rect x="282" y="10" width="12" height="16" rx="1.5" fill="#fff" stroke="#b9c2ce" stroke-width="1"/><g transform="translate(322 18) scale(0.66)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="350" y="10" width="40" height="16" rx="2.5" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1"/><path d="M356 15h28M356 19h22" stroke="#c9a94a" stroke-width="1"/><rect x="404.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="411.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="418.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="425.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="432.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#d9c2ef" stroke="#8a6247" stroke-width=".8"/><rect x="439.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="446.0" y="16.5" width="5.4" height="10.5" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="453.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="460.0" y="14.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><g transform="translate(478 18) scale(0.66)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#8fd08a" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(26 56) scale(1.2)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(556 52) scale(1.1)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><ellipse cx="228" cy="94" rx="52" ry="6" fill="rgba(70,45,20,.14)"/><rect x="170" y="38" width="116" height="58" rx="7" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="176" y="42" width="104" height="8" rx="3.5" fill="#fff1d8" opacity=".38"/><rect x="176" y="88" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="270" y="88" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="206" y="45" width="44" height="10" rx="2.6" fill="#3d4a5c"/><rect x="210" y="48" width="36" height="4" rx="1.4" fill="#7fc3ef" opacity=".85"/><rect x="221" y="55" width="14" height="5" rx="2" fill="#55647a"/><rect x="206" y="64" width="36" height="12" rx="2.4" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M212 67v6M218 67v6M224 67v6M230 67v6M236 67v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="250" cy="70" rx="4" ry="5.6" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="270" cy="55" r="5" fill="#c59a76" stroke="#ffffff" stroke-width="1.4"/><circle cx="270" cy="55" r="2.4" fill="#fff" opacity=".75"/><rect x="178" y="64" width="20" height="16" rx="2.2" fill="#fffaf0" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-5 188 72)"/><rect x="180" y="76" width="14" height="11" rx="2" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1" transform="rotate(4 187 81)"/><g transform="translate(192 50) scale(0.5)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="206" y="100" width="44" height="12" rx="6" fill="#56606e" stroke="#353d48" stroke-width="1.8"/><rect x="209" y="108" width="38" height="16" rx="8" fill="#6b7788" stroke="#353d48" stroke-width="1.8"/><path d="M214 96 q14 -5 28 0" fill="none" stroke="#353d48" stroke-width="1.6"/><ellipse cx="354" cy="94" rx="52" ry="6" fill="rgba(70,45,20,.14)"/><rect x="296" y="38" width="116" height="58" rx="7" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="302" y="42" width="104" height="8" rx="3.5" fill="#fff1d8" opacity=".38"/><rect x="302" y="88" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="396" y="88" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="332" y="45" width="44" height="10" rx="2.6" fill="#3d4a5c"/><rect x="336" y="48" width="36" height="4" rx="1.4" fill="#7fc3ef" opacity=".85"/><rect x="347" y="55" width="14" height="5" rx="2" fill="#55647a"/><rect x="332" y="64" width="36" height="12" rx="2.4" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M338 67v6M344 67v6M350 67v6M356 67v6M362 67v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="376" cy="70" rx="4" ry="5.6" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="396" cy="55" r="5" fill="#fdba74" stroke="#ffffff" stroke-width="1.4"/><circle cx="396" cy="55" r="2.4" fill="#fff" opacity=".75"/><rect x="304" y="64" width="20" height="16" rx="2.2" fill="#fffaf0" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-5 314 72)"/><rect x="306" y="76" width="14" height="11" rx="2" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1" transform="rotate(4 313 81)"/><g transform="translate(318 50) scale(0.5)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="332" y="100" width="44" height="12" rx="6" fill="#56606e" stroke="#353d48" stroke-width="1.8"/><rect x="335" y="108" width="38" height="16" rx="8" fill="#6b7788" stroke="#353d48" stroke-width="1.8"/><path d="M340 96 q14 -5 28 0" fill="none" stroke="#353d48" stroke-width="1.6"/><ellipse cx="480" cy="94" rx="52" ry="6" fill="rgba(70,45,20,.14)"/><rect x="422" y="38" width="116" height="58" rx="7" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="428" y="42" width="104" height="8" rx="3.5" fill="#fff1d8" opacity=".38"/><rect x="428" y="88" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="522" y="88" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="458" y="45" width="44" height="10" rx="2.6" fill="#3d4a5c"/><rect x="462" y="48" width="36" height="4" rx="1.4" fill="#7fc3ef" opacity=".85"/><rect x="473" y="55" width="14" height="5" rx="2" fill="#55647a"/><rect x="458" y="64" width="36" height="12" rx="2.4" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M464 67v6M470 67v6M476 67v6M482 67v6M488 67v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="502" cy="70" rx="4" ry="5.6" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="522" cy="55" r="5" fill="#f9b8c8" stroke="#ffffff" stroke-width="1.4"/><circle cx="522" cy="55" r="2.4" fill="#fff" opacity=".75"/><rect x="430" y="64" width="20" height="16" rx="2.2" fill="#fffaf0" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-5 440 72)"/><rect x="432" y="76" width="14" height="11" rx="2" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1" transform="rotate(4 439 81)"/><g transform="translate(444 50) scale(0.5)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="458" y="100" width="44" height="12" rx="6" fill="#56606e" stroke="#353d48" stroke-width="1.8"/><rect x="461" y="108" width="38" height="16" rx="8" fill="#6b7788" stroke="#353d48" stroke-width="1.8"/><path d="M466 96 q14 -5 28 0" fill="none" stroke="#353d48" stroke-width="1.6"/><ellipse cx="228" cy="216" rx="52" ry="6" fill="rgba(70,45,20,.14)"/><rect x="170" y="160" width="116" height="58" rx="7" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="176" y="164" width="104" height="8" rx="3.5" fill="#fff1d8" opacity=".38"/><rect x="176" y="210" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="270" y="210" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="206" y="167" width="44" height="10" rx="2.6" fill="#3d4a5c"/><rect x="210" y="170" width="36" height="4" rx="1.4" fill="#7fc3ef" opacity=".85"/><rect x="221" y="177" width="14" height="5" rx="2" fill="#55647a"/><rect x="206" y="186" width="36" height="12" rx="2.4" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M212 189v6M218 189v6M224 189v6M230 189v6M236 189v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="250" cy="192" rx="4" ry="5.6" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="270" cy="177" r="5" fill="#b8dcf7" stroke="#ffffff" stroke-width="1.4"/><circle cx="270" cy="177" r="2.4" fill="#fff" opacity=".75"/><rect x="178" y="186" width="20" height="16" rx="2.2" fill="#fffaf0" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-5 188 194)"/><rect x="180" y="198" width="14" height="11" rx="2" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1" transform="rotate(4 187 203)"/><g transform="translate(192 172) scale(0.5)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="206" y="222" width="44" height="12" rx="6" fill="#56606e" stroke="#353d48" stroke-width="1.8"/><rect x="209" y="230" width="38" height="16" rx="8" fill="#6b7788" stroke="#353d48" stroke-width="1.8"/><path d="M214 218 q14 -5 28 0" fill="none" stroke="#353d48" stroke-width="1.6"/><ellipse cx="354" cy="216" rx="52" ry="6" fill="rgba(70,45,20,.14)"/><rect x="296" y="160" width="116" height="58" rx="7" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="302" y="164" width="104" height="8" rx="3.5" fill="#fff1d8" opacity=".38"/><rect x="302" y="210" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="396" y="210" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="332" y="167" width="44" height="10" rx="2.6" fill="#3d4a5c"/><rect x="336" y="170" width="36" height="4" rx="1.4" fill="#7fc3ef" opacity=".85"/><rect x="347" y="177" width="14" height="5" rx="2" fill="#55647a"/><rect x="332" y="186" width="36" height="12" rx="2.4" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M338 189v6M344 189v6M350 189v6M356 189v6M362 189v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="376" cy="192" rx="4" ry="5.6" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="396" cy="177" r="5" fill="#f7c9a8" stroke="#ffffff" stroke-width="1.4"/><circle cx="396" cy="177" r="2.4" fill="#fff" opacity=".75"/><rect x="304" y="186" width="20" height="16" rx="2.2" fill="#fffaf0" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-5 314 194)"/><rect x="306" y="198" width="14" height="11" rx="2" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1" transform="rotate(4 313 203)"/><g transform="translate(318 172) scale(0.5)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="332" y="222" width="44" height="12" rx="6" fill="#56606e" stroke="#353d48" stroke-width="1.8"/><rect x="335" y="230" width="38" height="16" rx="8" fill="#6b7788" stroke="#353d48" stroke-width="1.8"/><path d="M340 218 q14 -5 28 0" fill="none" stroke="#353d48" stroke-width="1.6"/><ellipse cx="480" cy="216" rx="52" ry="6" fill="rgba(70,45,20,.14)"/><rect x="422" y="160" width="116" height="58" rx="7" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><rect x="428" y="164" width="104" height="8" rx="3.5" fill="#fff1d8" opacity=".38"/><rect x="428" y="210" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="522" y="210" width="10" height="8" rx="2" fill="#8a5d36" opacity=".55"/><rect x="458" y="167" width="44" height="10" rx="2.6" fill="#3d4a5c"/><rect x="462" y="170" width="36" height="4" rx="1.4" fill="#7fc3ef" opacity=".85"/><rect x="473" y="177" width="14" height="5" rx="2" fill="#55647a"/><rect x="458" y="186" width="36" height="12" rx="2.4" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><path d="M464 189v6M470 189v6M476 189v6M482 189v6M488 189v6" stroke="#c8d0da" stroke-width=".9"/><ellipse cx="502" cy="192" rx="4" ry="5.6" fill="#f4f7fb" stroke="#b9c2ce" stroke-width="1.1"/><circle cx="522" cy="177" r="5" fill="#93c5fd" stroke="#ffffff" stroke-width="1.4"/><circle cx="522" cy="177" r="2.4" fill="#fff" opacity=".75"/><rect x="430" y="186" width="20" height="16" rx="2.2" fill="#fffaf0" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-5 440 194)"/><rect x="432" y="198" width="14" height="11" rx="2" fill="#ffe9a8" stroke="#d8bf6a" stroke-width="1.1" transform="rotate(4 439 203)"/><g transform="translate(444 172) scale(0.5)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="458" y="222" width="44" height="12" rx="6" fill="#56606e" stroke="#353d48" stroke-width="1.8"/><rect x="461" y="230" width="38" height="16" rx="8" fill="#6b7788" stroke="#353d48" stroke-width="1.8"/><path d="M466 218 q14 -5 28 0" fill="none" stroke="#353d48" stroke-width="1.6"/><rect x="180" y="272" width="348" height="22" rx="6" fill="#cba87f" stroke="#8f6239" stroke-width="2"/><rect x="186" y="278" width="336" height="10" rx="4" fill="#8a6a47" opacity=".75"/><g transform="translate(206 277) scale(0.82)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(262 277) scale(0.82)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(318 277) scale(0.82)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(374 277) scale(0.82)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(430 277) scale(0.82)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(486 277) scale(0.82)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="678" y="40" width="26" height="218" rx="5" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.2"/><rect x="682" y="44" width="8" height="210" rx="3" fill="#fff1d8" opacity=".32"/><rect x="684" y="52" width="16" height="18" rx="2.5" fill="#b8dcf7" stroke="#8a6247" stroke-width="1"/><g transform="translate(691 90) scale(0.56)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="684" y="108" width="16" height="18" rx="2.5" fill="#ffe9a8" stroke="#8a6247" stroke-width="1"/><rect x="684" y="136" width="16" height="18" rx="2.5" fill="#c7e6a8" stroke="#8a6247" stroke-width="1"/><g transform="translate(691 174) scale(0.56)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="684" y="192" width="16" height="18" rx="2.5" fill="#b8dcf7" stroke="#8a6247" stroke-width="1"/><rect x="684" y="220" width="16" height="18" rx="2.5" fill="#f9c3d0" stroke="#8a6247" stroke-width="1"/><g transform="translate(691 258) scale(0.56)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="566" y="238" width="24" height="30" rx="5" fill="#eef4fa" stroke="#9db0c4" stroke-width="1.6"/><circle cx="578" cy="245" r="6.5" fill="#b8dcf7" stroke="#83aecf" stroke-width="1.2"/>
+              </svg>
+              <span class="room-tint" aria-hidden="true"></span>
+              <span class="room-outline" aria-hidden="true"></span>
+              <span class="room-label">
+                <span class="rl-row"><span class="rl-emoji">💻</span><span class="rl-title">사무실</span><span class="rl-badge" data-room-count="task">0</span></span>
+                <span class="rl-sub">6명 직원 책상 · 할 일</span>
+              </span>
+            </button>
 
-              <!-- 2. 사무실 (직원들 오픈형 책상 · 할 일) -->
-              <button type="button" class="room-hot room--office" data-filter="task" data-room="office" data-name="사무실" aria-pressed="false" aria-label="사무실 — 직원들 책상, 할 일 글 보기">
-                <svg class="room-svg" viewBox="0 0 250 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                  <defs><clipPath id="clipOffice"><rect x="0" y="0" width="250" height="540" rx="16"/></clipPath></defs>
-                  <g clip-path="url(#clipOffice)">
-                    <rect x="0" y="0" width="250" height="152" fill="#faf0e0"/>
-                    <path d="M20 10V148M60 10V148M100 10V148M140 10V148M180 10V148M220 10V148" stroke="#f1e2cb" stroke-width="1.4"/>
-                    <rect x="0" y="0" width="250" height="9" fill="#efd9b6"/>
-                    <path d="M0 9H250" stroke="#c9a87c" stroke-width="1.2"/>
-                    <rect x="0" y="148" width="250" height="6" fill="#e3c59c" stroke="#b08a5c" stroke-width="1"/>
-                    <!-- whiteboard -->
-                    <rect x="14" y="50" width="84" height="62" rx="5" fill="#fff" stroke="#9db0c6" stroke-width="2.6"/>
-                    <rect x="19" y="55" width="74" height="52" fill="#fbfcfd"/>
-                    <rect x="28" y="62" width="14" height="13" fill="#ffe58a" stroke="#d8bf6a" stroke-width="1" transform="rotate(-4 35 68)"/>
-                    <rect x="48" y="66" width="13" height="12" fill="#f9b8c4" stroke="#cf8b97" stroke-width="1" transform="rotate(3 54 72)"/>
-                    <rect x="66" y="60" width="14" height="13" fill="#b9e3b0" stroke="#82b47c" stroke-width="1" transform="rotate(-3 73 66)"/>
-                    <rect x="40" y="84" width="14" height="12" fill="#b8dcf7" stroke="#83aecf" stroke-width="1" transform="rotate(2 47 90)"/>
-                    <path d="M64 72 h10 M74 72 v8 M34 96 h18" stroke="#a9b8c9" stroke-width="1.4" fill="none"/>
-                    <rect x="34" y="112" width="42" height="4" rx="2" fill="#cbd5e1"/>
-                    <!-- corkboard -->
-                    <rect x="148" y="52" width="88" height="58" rx="4" fill="#c99b68" stroke="#966841" stroke-width="2.4"/>
-                    <rect x="153" y="57" width="78" height="48" fill="#f6dfb9"/>
-                    <rect x="162" y="63" width="17" height="20" fill="#fffdf7" stroke="#c9b48f" stroke-width="1" transform="rotate(-3 170 73)"/>
-                    <rect x="186" y="66" width="16" height="19" fill="#ffe9a8" stroke="#c9b48f" stroke-width="1" transform="rotate(3 194 75)"/>
-                    <rect x="208" y="62" width="17" height="21" fill="#d9ecf8" stroke="#a9c4d6" stroke-width="1" transform="rotate(-2 216 72)"/>
-                    <circle cx="170" cy="66" r="2" fill="#e06c6c"/>
-                    <circle cx="194" cy="69" r="2" fill="#4f8fd0"/>
-                    <circle cx="216" cy="65" r="2" fill="#5aa86a"/>
-                    <path d="M166 73h9M166 77h9M190 76h9M190 80h7M212 72h9M212 76h9" stroke="#c2b190" stroke-width="1.2"/>
-                    <!-- clock -->
-                    <circle cx="228" cy="26" r="9" fill="#fff" stroke="#6f8299" stroke-width="2"/>
-                    <path d="M228 26V20M228 26L232 28" stroke="#6f8299" stroke-width="1.6" stroke-linecap="round"/>
-                    <!-- floor -->
-                    <rect x="0" y="154" width="250" height="386" fill="url(#woodOffice)"/>
-                    <rect x="0" y="154" width="250" height="12" fill="rgba(70,40,10,.10)"/>
+            <!-- 회의실 -->
+            <button type="button" class="room-hot room--meeting" data-filter="notice" data-room="meeting" data-name="회의실" aria-pressed="false" aria-label="회의실 — 회의 테이블과 공지 게시판, 공지 글 보기">
+              <svg class="room-svg" viewBox="0 0 388 254" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="388" height="254" fill="url(#woodLight)"/><ellipse cx="194" cy="134" rx="158" ry="84" fill="#f6e7d3" stroke="#dfc4a0" stroke-width="2"/><ellipse cx="194" cy="134" rx="142" ry="70" fill="none" stroke="#fffaf1" stroke-width="2.2" stroke-dasharray="7 7"/><rect x="26" y="4" width="336" height="30" rx="5" fill="#c99b68" stroke="#966841" stroke-width="2.2"/><rect x="31" y="8" width="326" height="22" fill="#f6dfb9"/><rect x="40" y="11" width="26" height="17" fill="#fffdf7" stroke="#c9b48f" stroke-width="1" transform="rotate(-3 53.0 19.5)"/><circle cx="53.0" cy="13.5" r="2" fill="#e06c6c"/><path d="M44 22 h16 M44 25 h11" stroke="#c2b190" stroke-width="1.1"/><rect x="74" y="12" width="24" height="16" fill="#ffe9a8" stroke="#c9b48f" stroke-width="1" transform="rotate(3 86.0 20.0)"/><circle cx="86.0" cy="14.5" r="2" fill="#4f8fd0"/><path d="M78 22 h14 M78 25 h9" stroke="#c2b190" stroke-width="1.1"/><rect x="108" y="10" width="27" height="18" fill="#d9ecf8" stroke="#c9b48f" stroke-width="1" transform="rotate(-2 121.5 19.0)"/><circle cx="121.5" cy="12.5" r="2" fill="#5aa86a"/><path d="M112 22 h17 M112 25 h12" stroke="#c2b190" stroke-width="1.1"/><rect x="146" y="12" width="25" height="16" fill="#f9d7e2" stroke="#c9b48f" stroke-width="1" transform="rotate(2 158.5 20.0)"/><circle cx="158.5" cy="14.5" r="2" fill="#e06c6c"/><path d="M150 22 h15 M150 25 h10" stroke="#c2b190" stroke-width="1.1"/><rect x="184" y="11" width="26" height="17" fill="#fffdf7" stroke="#c9b48f" stroke-width="1" transform="rotate(-3 197.0 19.5)"/><circle cx="197.0" cy="13.5" r="2" fill="#4f8fd0"/><path d="M188 22 h16 M188 25 h11" stroke="#c2b190" stroke-width="1.1"/><rect x="220" y="12" width="24" height="16" fill="#e6f4d9" stroke="#c9b48f" stroke-width="1" transform="rotate(3 232.0 20.0)"/><circle cx="232.0" cy="14.5" r="2" fill="#5aa86a"/><path d="M224 22 h14 M224 25 h9" stroke="#c2b190" stroke-width="1.1"/><rect x="256" y="10" width="27" height="18" fill="#ffe9a8" stroke="#c9b48f" stroke-width="1" transform="rotate(-2 269.5 19.0)"/><circle cx="269.5" cy="12.5" r="2" fill="#e06c6c"/><path d="M260 22 h17 M260 25 h12" stroke="#c2b190" stroke-width="1.1"/><rect x="294" y="12" width="25" height="16" fill="#d9ecf8" stroke="#c9b48f" stroke-width="1" transform="rotate(2 306.5 20.0)"/><circle cx="306.5" cy="14.5" r="2" fill="#4f8fd0"/><path d="M298 22 h15 M298 25 h10" stroke="#c2b190" stroke-width="1.1"/><rect x="326" y="11" width="22" height="17" fill="#fffdf7" stroke="#c9b48f" stroke-width="1" transform="rotate(-3 337.0 19.5)"/><circle cx="337.0" cy="13.5" r="2" fill="#5aa86a"/><path d="M330 22 h12 M330 25 h7" stroke="#c2b190" stroke-width="1.1"/><ellipse cx="194" cy="136" rx="112" ry="42" fill="#6b4b34" opacity=".22"/><ellipse cx="194" cy="132" rx="112" ry="42" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.6"/><ellipse cx="194" cy="124" rx="98" ry="28" fill="#fff3df" opacity=".22"/><ellipse cx="194" cy="132" rx="86" ry="27" fill="none" stroke="#f6e0c0" stroke-width="1.4" opacity=".55"/><g transform="translate(194 131) scale(0.62)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="130" y="120" width="16" height="11" rx="1.6" fill="#fffaf0" stroke="#c9b48f" stroke-width="1" transform="rotate(-6 138 125)"/><rect x="242" y="140" width="16" height="11" rx="1.6" fill="#fffaf0" stroke="#c9b48f" stroke-width="1" transform="rotate(5 250 145)"/><circle cx="118" cy="144" r="4.4" fill="#fff" stroke="#b98d62" stroke-width="1.1"/><circle cx="268" cy="122" r="4.4" fill="#fff" stroke="#b98d62" stroke-width="1.1"/><rect x="114.0" y="58.0" width="44" height="28" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="119.0" y="61.0" width="34" height="10.1" rx="6" fill="#f9eed8" opacity=".92"/><rect x="172.0" y="58.0" width="44" height="28" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="177.0" y="61.0" width="34" height="10.1" rx="6" fill="#f9eed8" opacity=".92"/><rect x="230.0" y="58.0" width="44" height="28" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="235.0" y="61.0" width="34" height="10.1" rx="6" fill="#f9eed8" opacity=".92"/><rect x="114.0" y="176.0" width="44" height="28" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="119.0" y="179.0" width="34" height="10.1" rx="6" fill="#f9eed8" opacity=".92"/><rect x="172.0" y="176.0" width="44" height="28" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="177.0" y="179.0" width="34" height="10.1" rx="6" fill="#f9eed8" opacity=".92"/><rect x="230.0" y="176.0" width="44" height="28" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="235.0" y="179.0" width="34" height="10.1" rx="6" fill="#f9eed8" opacity=".92"/><rect x="44.5" y="109.0" width="27" height="46" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="47.5" y="114.0" width="9.7" height="36" rx="5" fill="#f9eed8" opacity=".92"/><rect x="316.5" y="109.0" width="27" height="46" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="330.8" y="114.0" width="9.7" height="36" rx="5" fill="#f9eed8" opacity=".92"/><g transform="translate(24 224) scale(1.0)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(362 222) scale(1.0)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g>
+              </svg>
+              <span class="room-tint" aria-hidden="true"></span>
+              <span class="room-outline" aria-hidden="true"></span>
+              <span class="room-label">
+                <span class="rl-row"><span class="rl-emoji">📋</span><span class="rl-title">회의실</span><span class="rl-badge" data-room-count="notice">0</span></span>
+                <span class="rl-sub">공지 게시판</span>
+              </span>
+            </button>
 
-                    <!-- ===== ROW 1 DESKS (top 184) ===== -->
-                    <!-- col1 cx=45 -->
-                    <g>
-                      <ellipse cx="45" cy="248" rx="35" ry="6" fill="rgba(70,45,20,.14)"/>
-                      <rect x="30" y="222" width="30" height="40" rx="11" fill="#f9d9a0" stroke="#c29a5a" stroke-width="2.2"/>
-                      <ellipse cx="45" cy="250" rx="19" ry="6.5" fill="#f3cc8b" stroke="#c29a5a" stroke-width="2"/>
-                      <rect x="8" y="184" width="74" height="24" rx="6" fill="#f8ddb0" stroke="#a97648" stroke-width="2.4"/>
-                      <rect x="12" y="206" width="66" height="40" rx="5" fill="#eac18c" stroke="#a97648" stroke-width="2.2"/>
-                      <rect x="52" y="212" width="22" height="28" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.6"/>
-                      <circle cx="63" cy="226" r="2.2" fill="#a97648"/>
-                      <rect x="14" y="244" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="70" y="244" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="24" y="140" width="42" height="32" rx="5" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                      <rect x="28" y="144" width="34" height="24" rx="3" fill="url(#screenGrad)"/>
-                      <rect x="32" y="148" width="10" height="3" rx="1" fill="#7cc4f0"/>
-                      <rect x="32" y="153" width="16" height="2.5" rx="1" fill="#b9ddf5"/>
-                      <circle cx="55" cy="149" r="2" fill="#fff"/>
-                      <rect x="41" y="172" width="8" height="8" fill="#8e9bb0"/>
-                      <rect x="33" y="179" width="24" height="4" rx="2" fill="#8e9bb0"/>
-                      <rect x="29" y="191" width="32" height="6" rx="2" fill="#f0f3f7" stroke="#b9c2ce" stroke-width="1.2"/>
-                      <path d="M35 191v6M41 191v6M47 191v6M53 191v6" stroke="#c8d0da" stroke-width="1"/>
-                      <rect x="15" y="189" width="8" height="9" rx="2" fill="#fff" stroke="#a97648" stroke-width="1.4"/>
-                      <path d="M23 191 q3 1.5 0 3.5" fill="none" stroke="#a97648" stroke-width="1.3"/>
-                      <ellipse cx="70" cy="180" rx="3" ry="6" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/>
-                      <rect x="66" y="185" width="8" height="6" rx="1.5" fill="#e8b98c" stroke="#a97648" stroke-width="1.2"/>
-                    </g>
-                    <!-- col2 cx=125 -->
-                    <g>
-                      <ellipse cx="125" cy="248" rx="35" ry="6" fill="rgba(70,45,20,.14)"/>
-                      <rect x="110" y="222" width="30" height="40" rx="11" fill="#f6c5d3" stroke="#c0909c" stroke-width="2.2"/>
-                      <ellipse cx="125" cy="250" rx="19" ry="6.5" fill="#f2b7c8" stroke="#c0909c" stroke-width="2"/>
-                      <rect x="88" y="184" width="74" height="24" rx="6" fill="#f8ddb0" stroke="#a97648" stroke-width="2.4"/>
-                      <rect x="92" y="206" width="66" height="40" rx="5" fill="#eac18c" stroke="#a97648" stroke-width="2.2"/>
-                      <rect x="132" y="212" width="22" height="28" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.6"/>
-                      <circle cx="143" cy="226" r="2.2" fill="#a97648"/>
-                      <rect x="94" y="244" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="150" y="244" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="104" y="140" width="42" height="32" rx="5" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                      <rect x="108" y="144" width="34" height="24" rx="3" fill="url(#screenGrad)"/>
-                      <rect x="112" y="148" width="10" height="3" rx="1" fill="#7cc4f0"/>
-                      <rect x="112" y="153" width="16" height="2.5" rx="1" fill="#b9ddf5"/>
-                      <circle cx="135" cy="149" r="2" fill="#fff"/>
-                      <rect x="121" y="172" width="8" height="8" fill="#8e9bb0"/>
-                      <rect x="113" y="179" width="24" height="4" rx="2" fill="#8e9bb0"/>
-                      <rect x="109" y="191" width="32" height="6" rx="2" fill="#f0f3f7" stroke="#b9c2ce" stroke-width="1.2"/>
-                      <path d="M115 191v6M121 191v6M127 191v6M133 191v6" stroke="#c8d0da" stroke-width="1"/>
-                      <rect x="95" y="189" width="8" height="9" rx="2" fill="#fff" stroke="#a97648" stroke-width="1.4"/>
-                      <rect x="145" y="186" width="12" height="4" rx="1" fill="#b8dcf7" stroke="#83aecf" stroke-width="1"/>
-                      <rect x="144" y="182" width="12" height="4" rx="1" fill="#f9b8c4" stroke="#cf8b97" stroke-width="1"/>
-                      <rect x="146" y="178" width="12" height="4" rx="1" fill="#ffe58a" stroke="#d8bf6a" stroke-width="1"/>
-                    </g>
-                    <!-- col3 cx=205 -->
-                    <g>
-                      <ellipse cx="205" cy="248" rx="35" ry="6" fill="rgba(70,45,20,.14)"/>
-                      <rect x="190" y="222" width="30" height="40" rx="11" fill="#bcd9f7" stroke="#7797bd" stroke-width="2.2"/>
-                      <ellipse cx="205" cy="250" rx="19" ry="6.5" fill="#a9cdf3" stroke="#7797bd" stroke-width="2"/>
-                      <rect x="168" y="184" width="74" height="24" rx="6" fill="#f8ddb0" stroke="#a97648" stroke-width="2.4"/>
-                      <rect x="172" y="206" width="66" height="40" rx="5" fill="#eac18c" stroke="#a97648" stroke-width="2.2"/>
-                      <rect x="212" y="212" width="22" height="28" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.6"/>
-                      <circle cx="223" cy="226" r="2.2" fill="#a97648"/>
-                      <rect x="174" y="244" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="230" y="244" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="184" y="140" width="42" height="32" rx="5" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                      <rect x="188" y="144" width="34" height="24" rx="3" fill="url(#screenGrad)"/>
-                      <rect x="192" y="148" width="10" height="3" rx="1" fill="#7cc4f0"/>
-                      <rect x="192" y="153" width="16" height="2.5" rx="1" fill="#b9ddf5"/>
-                      <circle cx="215" cy="149" r="2" fill="#fff"/>
-                      <rect x="201" y="172" width="8" height="8" fill="#8e9bb0"/>
-                      <rect x="193" y="179" width="24" height="4" rx="2" fill="#8e9bb0"/>
-                      <rect x="189" y="191" width="32" height="6" rx="2" fill="#f0f3f7" stroke="#b9c2ce" stroke-width="1.2"/>
-                      <path d="M195 191v6M201 191v6M207 191v6M213 191v6" stroke="#c8d0da" stroke-width="1"/>
-                      <rect x="175" y="189" width="8" height="9" rx="2" fill="#fff" stroke="#a97648" stroke-width="1.4"/>
-                      <rect x="224" y="185" width="11" height="10" rx="1.5" fill="#ffe58a" stroke="#d8bf6a" stroke-width="1.2"/>
-                      <path d="M226 189h7M226 191h5" stroke="#c9a94a" stroke-width="1"/>
-                    </g>
+            <!-- 카페 -->
+            <button type="button" class="room-hot room--cafe" data-filter="memo" data-room="cafe" data-name="카페" aria-pressed="false" aria-label="카페 — 에스프레소 바와 푸딩 쇼케이스, 메모 글 보기">
+              <svg class="room-svg" viewBox="0 0 292 194" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="292" height="194" fill="url(#tileCafe)"/><rect x="4" y="34" width="40" height="152" rx="5" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.2"/><rect x="8" y="38" width="8" height="144" rx="3" fill="#fff1d8" opacity=".38"/><rect x="11" y="42" width="27" height="26" rx="4" fill="#4c5563" stroke="#2f3742" stroke-width="1.6"/><circle cx="19" cy="49" r="2.6" fill="#8fa0b4"/><circle cx="29" cy="49" r="2.6" fill="#8fa0b4"/><rect x="15" y="56" width="18" height="7" rx="1.6" fill="#2f3742"/><path d="M38 62 q5 3 1 8" fill="none" stroke="#c4ced9" stroke-width="1.4"/><rect x="11" y="82" width="25" height="26" rx="4" fill="#e3ecf3" stroke="#9db0c4" stroke-width="1.6"/><rect x="14" y="85" width="19" height="20" rx="2.5" fill="#c3d3e0"/><path d="M23 85 v-4 q0 -3 4 -3" fill="none" stroke="#7c8ea2" stroke-width="1.6"/><circle cx="23" cy="124" r="7.5" fill="#69737f" stroke="#3f4852" stroke-width="1.4"/><path d="M29 121 l4 -2" stroke="#3f4852" stroke-width="1.6"/><circle cx="17" cy="142" r="4.2" fill="#f9c3d0" stroke="#c78f9d" stroke-width="1.1"/><circle cx="27" cy="142" r="4.2" fill="#b8dcf7" stroke="#83aecf" stroke-width="1.1"/><circle cx="17" cy="157" r="4.2" fill="#f7d27a" stroke="#c9a94a" stroke-width="1.1"/><circle cx="27" cy="157" r="4.2" fill="#c7e6a8" stroke="#82b47c" stroke-width="1.1"/><rect x="12" y="166" width="24" height="12" rx="2.5" fill="#fffaf0" stroke="#b98d62" stroke-width="1.2"/><rect x="14.0" y="167.0" width="4.4" height="9" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="19.6" y="167.0" width="4.4" height="9" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="25.2" y="169.5" width="4.4" height="6.5" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="30.8" y="167.0" width="4.4" height="9" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="46" y="158" width="58" height="32" rx="4" fill="url(#steel)" stroke="#7f8fa2" stroke-width="1.8"/><path d="M75 158v32" stroke="#7f8fa2" stroke-width="1.4"/><path d="M70 166v10M80 166v10" stroke="#5f6d7e" stroke-width="1.6" stroke-linecap="round"/><rect x="51" y="162" width="6" height="6" rx="1.5" fill="#c94b4b"/><rect x="110" y="154" width="96" height="36" rx="5" fill="#eef8fc" stroke="#93aec2" stroke-width="2"/><rect x="114" y="158" width="88" height="28" rx="3" fill="#ffffff" opacity=".6"/><path d="M114 172 H202" stroke="#b9cfde" stroke-width="1.4"/><path d="M119 164 h12 l-1.5 9 h-9 z" fill="#fff3c9" stroke="#c9a94a" stroke-width=".9"/><path d="M119 164 h12 l-.8 4.5 h-10.4 z" fill="#c9893f"/><path d="M141 164 h12 l-1.5 9 h-9 z" fill="#fff3c9" stroke="#c9a94a" stroke-width=".9"/><path d="M141 164 h12 l-.8 4.5 h-10.4 z" fill="#c9893f"/><path d="M163 164 h12 l-1.5 9 h-9 z" fill="#ffe7b8" stroke="#c9a94a" stroke-width=".9"/><path d="M163 164 h12 l-.8 4.5 h-10.4 z" fill="#a86a2e"/><path d="M181 164 h12 l-1.5 9 h-9 z" fill="#fff3c9" stroke="#c9a94a" stroke-width=".9"/><path d="M181 164 h12 l-.8 4.5 h-10.4 z" fill="#c9893f"/><path d="M119 178 h12 l-1.5 9 h-9 z" fill="#ffe7b8" stroke="#c9a94a" stroke-width=".9"/><path d="M119 178 h12 l-.8 4.5 h-10.4 z" fill="#a86a2e"/><path d="M141 178 h12 l-1.5 9 h-9 z" fill="#fff3c9" stroke="#c9a94a" stroke-width=".9"/><path d="M141 178 h12 l-.8 4.5 h-10.4 z" fill="#c9893f"/><path d="M163 178 h12 l-1.5 9 h-9 z" fill="#fff3c9" stroke="#c9a94a" stroke-width=".9"/><path d="M163 178 h12 l-.8 4.5 h-10.4 z" fill="#c9893f"/><path d="M181 178 h12 l-1.5 9 h-9 z" fill="#ffe7b8" stroke="#c9a94a" stroke-width=".9"/><path d="M181 178 h12 l-.8 4.5 h-10.4 z" fill="#a86a2e"/><text x="158" y="186" text-anchor="middle" font-size="6.4" font-weight="800" fill="#7a8ea1">PUDDING</text><circle cx="190" cy="96" r="31" fill="#b99f86" opacity=".2"/><circle cx="190" cy="94" r="31" fill="url(#marbleTop)" stroke="#c2b6a4" stroke-width="2.2"/><path d="M171 84 q10 -8 22 -4 M186 110 q10 -2 17 -9" fill="none" stroke="#d9cfc0" stroke-width="1.3"/><g transform="translate(190 93) scale(0.6)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="172.0" y="40.0" width="36" height="24" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="177.0" y="43.0" width="26" height="8.6" rx="6" fill="#f9eed8" opacity=".92"/><rect x="172.0" y="126.0" width="36" height="24" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="177.0" y="129.0" width="26" height="8.6" rx="6" fill="#f9eed8" opacity=".92"/><rect x="136.0" y="77.0" width="24" height="36" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="139.0" y="82.0" width="8.6" height="26" rx="5" fill="#f9eed8" opacity=".92"/><rect x="220.0" y="77.0" width="24" height="36" rx="10" fill="#efdcb9" stroke="#b79a70" stroke-width="2"/><rect x="232.4" y="82.0" width="8.6" height="26" rx="5" fill="#f9eed8" opacity=".92"/><g transform="translate(272 34) scale(0.95)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g>
+              </svg>
+              <span class="room-tint" aria-hidden="true"></span>
+              <span class="room-outline" aria-hidden="true"></span>
+              <span class="room-label">
+                <span class="rl-row"><span class="rl-emoji">🍮</span><span class="rl-title">카페</span><span class="rl-badge" data-room-count="memo">0</span></span>
+                <span class="rl-sub">메모 · 푸딩</span>
+              </span>
+            </button>
 
-                    <!-- ===== ROW 2 DESKS (top 352) ===== -->
-                    <!-- col1 cx=45 -->
-                    <g>
-                      <ellipse cx="45" cy="416" rx="35" ry="6" fill="rgba(70,45,20,.14)"/>
-                      <rect x="30" y="390" width="30" height="40" rx="11" fill="#d9c9f2" stroke="#9683bd" stroke-width="2.2"/>
-                      <ellipse cx="45" cy="418" rx="19" ry="6.5" fill="#cbb8ec" stroke="#9683bd" stroke-width="2"/>
-                      <rect x="8" y="352" width="74" height="24" rx="6" fill="#f8ddb0" stroke="#a97648" stroke-width="2.4"/>
-                      <rect x="12" y="374" width="66" height="40" rx="5" fill="#eac18c" stroke="#a97648" stroke-width="2.2"/>
-                      <rect x="52" y="380" width="22" height="28" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.6"/>
-                      <circle cx="63" cy="394" r="2.2" fill="#a97648"/>
-                      <rect x="14" y="412" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="70" y="412" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="24" y="308" width="42" height="32" rx="5" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                      <rect x="28" y="312" width="34" height="24" rx="3" fill="url(#screenGrad)"/>
-                      <rect x="32" y="316" width="10" height="3" rx="1" fill="#7cc4f0"/>
-                      <rect x="32" y="321" width="16" height="2.5" rx="1" fill="#b9ddf5"/>
-                      <circle cx="55" cy="317" r="2" fill="#fff"/>
-                      <rect x="41" y="340" width="8" height="8" fill="#8e9bb0"/>
-                      <rect x="33" y="347" width="24" height="4" rx="2" fill="#8e9bb0"/>
-                      <rect x="29" y="359" width="32" height="6" rx="2" fill="#f0f3f7" stroke="#b9c2ce" stroke-width="1.2"/>
-                      <path d="M35 359v6M41 359v6M47 359v6M53 359v6" stroke="#c8d0da" stroke-width="1"/>
-                      <rect x="15" y="357" width="8" height="9" rx="2" fill="#fff" stroke="#a97648" stroke-width="1.4"/>
-                      <rect x="65" y="350" width="9" height="13" rx="2" fill="#d9e2ec" stroke="#8fa0b2" stroke-width="1.2"/>
-                      <path d="M67 355h5M67 358h5" stroke="#8fa0b2" stroke-width="1"/>
-                    </g>
-                    <!-- col2 cx=125 -->
-                    <g>
-                      <ellipse cx="125" cy="416" rx="35" ry="6" fill="rgba(70,45,20,.14)"/>
-                      <rect x="110" y="390" width="30" height="40" rx="11" fill="#f9c9a0" stroke="#c29a6a" stroke-width="2.2"/>
-                      <ellipse cx="125" cy="418" rx="19" ry="6.5" fill="#f4ba8a" stroke="#c29a6a" stroke-width="2"/>
-                      <rect x="88" y="352" width="74" height="24" rx="6" fill="#f8ddb0" stroke="#a97648" stroke-width="2.4"/>
-                      <rect x="92" y="374" width="66" height="40" rx="5" fill="#eac18c" stroke="#a97648" stroke-width="2.2"/>
-                      <rect x="132" y="380" width="22" height="28" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.6"/>
-                      <circle cx="143" cy="394" r="2.2" fill="#a97648"/>
-                      <rect x="94" y="412" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="150" y="412" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="104" y="308" width="42" height="32" rx="5" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                      <rect x="108" y="312" width="34" height="24" rx="3" fill="url(#screenGrad)"/>
-                      <rect x="112" y="316" width="10" height="3" rx="1" fill="#7cc4f0"/>
-                      <rect x="112" y="321" width="16" height="2.5" rx="1" fill="#b9ddf5"/>
-                      <circle cx="135" cy="317" r="2" fill="#fff"/>
-                      <rect x="121" y="340" width="8" height="8" fill="#8e9bb0"/>
-                      <rect x="113" y="347" width="24" height="4" rx="2" fill="#8e9bb0"/>
-                      <rect x="109" y="359" width="32" height="6" rx="2" fill="#f0f3f7" stroke="#b9c2ce" stroke-width="1.2"/>
-                      <path d="M115 359v6M121 359v6M127 359v6M133 359v6" stroke="#c8d0da" stroke-width="1"/>
-                      <rect x="95" y="357" width="8" height="9" rx="2" fill="#fff" stroke="#a97648" stroke-width="1.4"/>
-                      <rect x="144" y="352" width="10" height="11" rx="2" fill="#c9dcf7" stroke="#83aecf" stroke-width="1.2"/>
-                      <path d="M146 348v4M149 347v5M152 349v3" stroke="#e06c6c" stroke-width="1.6" stroke-linecap="round"/>
-                    </g>
-                    <!-- col3 cx=205 -->
-                    <g>
-                      <ellipse cx="205" cy="416" rx="35" ry="6" fill="rgba(70,45,20,.14)"/>
-                      <rect x="190" y="390" width="30" height="40" rx="11" fill="#e3c39b" stroke="#a97648" stroke-width="2.2"/>
-                      <ellipse cx="205" cy="418" rx="19" ry="6.5" fill="#d6b184" stroke="#a97648" stroke-width="2"/>
-                      <rect x="168" y="352" width="74" height="24" rx="6" fill="#f8ddb0" stroke="#a97648" stroke-width="2.4"/>
-                      <rect x="172" y="374" width="66" height="40" rx="5" fill="#eac18c" stroke="#a97648" stroke-width="2.2"/>
-                      <rect x="212" y="380" width="22" height="28" rx="3" fill="#f3d2a2" stroke="#a97648" stroke-width="1.6"/>
-                      <circle cx="223" cy="394" r="2.2" fill="#a97648"/>
-                      <rect x="174" y="412" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="230" y="412" width="6" height="9" fill="#cfa070" stroke="#a97648" stroke-width="1.2"/>
-                      <rect x="184" y="308" width="42" height="32" rx="5" fill="#6f8299" stroke="#4f5d72" stroke-width="2.2"/>
-                      <rect x="188" y="312" width="34" height="24" rx="3" fill="url(#screenGrad)"/>
-                      <rect x="192" y="316" width="10" height="3" rx="1" fill="#7cc4f0"/>
-                      <rect x="192" y="321" width="16" height="2.5" rx="1" fill="#b9ddf5"/>
-                      <circle cx="215" cy="317" r="2" fill="#fff"/>
-                      <rect x="201" y="340" width="8" height="8" fill="#8e9bb0"/>
-                      <rect x="193" y="347" width="24" height="4" rx="2" fill="#8e9bb0"/>
-                      <rect x="189" y="359" width="32" height="6" rx="2" fill="#f0f3f7" stroke="#b9c2ce" stroke-width="1.2"/>
-                      <path d="M195 359v6M201 359v6M207 359v6M213 359v6" stroke="#c8d0da" stroke-width="1"/>
-                      <rect x="175" y="357" width="8" height="9" rx="2" fill="#fff" stroke="#a97648" stroke-width="1.4"/>
-                      <rect x="224" y="351" width="9" height="12" rx="4" fill="#f6dfb9" stroke="#b98d62" stroke-width="1.2"/>
-                    </g>
+            <!-- 휴게실 -->
+            <button type="button" class="room-hot room--lounge" data-filter="all" data-room="lounge" data-name="휴게실" aria-pressed="true" aria-label="휴게실 — 소파와 포근한 쉼터, 전체 글 보기">
+              <svg class="room-svg" viewBox="0 0 404 194" preserveAspectRatio="none" aria-hidden="true">
+                <rect width="404" height="194" fill="url(#woodWarm)"/><rect x="84" y="22" width="286" height="156" rx="18" fill="#f7e6dc" stroke="#e3c3b4" stroke-width="2"/><rect x="94" y="32" width="266" height="136" rx="12" fill="none" stroke="#fffaf4" stroke-width="2.2" stroke-dasharray="6 6"/><rect x="90" y="38" width="16" height="48" rx="7" fill="#e4cda6" stroke="#b79a70" stroke-width="2"/><rect x="258" y="38" width="16" height="48" rx="7" fill="#e4cda6" stroke="#b79a70" stroke-width="2"/><rect x="104" y="30" width="156" height="24" rx="9" fill="#e4cda6" stroke="#b79a70" stroke-width="2"/><rect x="104" y="48" width="156" height="36" rx="9" fill="url(#sofaBeige)" stroke="#b79a70" stroke-width="2"/><path d="M156 50v32M208 50v32" stroke="#c9ab7f" stroke-width="1.8"/><rect x="112" y="52" width="40" height="26" rx="7" fill="#fff4e2" opacity=".55"/><circle cx="186" cy="124" r="32" fill="#6b4b34" opacity=".18"/><circle cx="186" cy="122" r="30" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2.4"/><circle cx="186" cy="122" r="20" fill="none" stroke="#f6e0c0" stroke-width="1.2" opacity=".45"/><circle cx="186" cy="120" r="7" fill="#fff" stroke="#c78f9d" stroke-width="1.2"/><circle cx="183" cy="118" r="2.6" fill="#f7c9d4"/><circle cx="189" cy="118" r="2.6" fill="#f7c9d4"/><circle cx="186" cy="122" r="2.6" fill="#f7c9d4"/><rect x="300" y="100" width="58" height="26" rx="11" fill="#e4cda6" stroke="#b79a70" stroke-width="2"/><rect x="300" y="120" width="58" height="36" rx="11" fill="url(#sofaBeige)" stroke="#b79a70" stroke-width="2"/><rect x="288" y="112" width="14" height="44" rx="7" fill="#e4cda6" stroke="#b79a70" stroke-width="2"/><rect x="355" y="112" width="14" height="44" rx="7" fill="#e4cda6" stroke="#b79a70" stroke-width="2"/><rect x="104" y="168" width="172" height="22" rx="5" fill="url(#deskWood)" stroke="#8a5d36" stroke-width="2"/><rect x="112.0" y="175.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><rect x="119.0" y="175.0" width="5.4" height="13" rx="1.1" fill="#a8d5e5" stroke="#8a6247" stroke-width=".8"/><rect x="126.0" y="177.5" width="5.4" height="10.5" rx="1.1" fill="#f7d27a" stroke="#8a6247" stroke-width=".8"/><rect x="133.0" y="175.0" width="5.4" height="13" rx="1.1" fill="#c7e6a8" stroke="#8a6247" stroke-width=".8"/><rect x="140.0" y="175.0" width="5.4" height="13" rx="1.1" fill="#d9c2ef" stroke="#8a6247" stroke-width=".8"/><rect x="147.0" y="175.0" width="5.4" height="13" rx="1.1" fill="#f9c3d0" stroke="#8a6247" stroke-width=".8"/><rect x="154.0" y="177.5" width="5.4" height="10.5" rx="1.1" fill="#b8dcf7" stroke="#8a6247" stroke-width=".8"/><rect x="161.0" y="175.0" width="5.4" height="13" rx="1.1" fill="#f6a6b2" stroke="#8a6247" stroke-width=".8"/><g transform="translate(196 178) scale(0.66)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#a7dc9f" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><rect x="216" y="172" width="24" height="14" rx="2" fill="#d9ecf8" stroke="#83aecf" stroke-width="1.1"/><rect x="246" y="173" width="22" height="12" rx="2" fill="#f9d7e2" stroke="#cf8b97" stroke-width="1.1"/><rect x="94" y="102" width="40" height="30" rx="10" fill="#e3ecf8" stroke="#8fa9cc" stroke-width="1.8" stroke-dasharray="4 3"/><rect x="100" y="107" width="28" height="20" rx="7" fill="#f2f7ff" stroke="#a9c0de" stroke-width="1.2"/><g transform="translate(30 168) scale(1.05)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g><g transform="translate(380 166) scale(1.05)"><ellipse cx="8.7" cy="2.3" rx="7.4" ry="4.0" transform="rotate(15 8.7 2.3)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="2.3" cy="8.7" rx="7.4" ry="4.0" transform="rotate(75 2.3 8.7)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-6.4" cy="6.4" rx="7.4" ry="4.0" transform="rotate(135 -6.4 6.4)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-8.7" cy="-2.3" rx="7.4" ry="4.0" transform="rotate(195 -8.7 -2.3)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="-2.3" cy="-8.7" rx="7.4" ry="4.0" transform="rotate(255 -2.3 -8.7)" fill="#6fb96c" stroke="#4f8f5c" stroke-width="1.2"/><ellipse cx="6.4" cy="-6.4" rx="7.4" ry="4.0" transform="rotate(315 6.4 -6.4)" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/><circle r="5.2" fill="#d9a878" stroke="#966841" stroke-width="1.5"/></g>
+              </svg>
+              <span class="room-tint" aria-hidden="true"></span>
+              <span class="room-outline" aria-hidden="true"></span>
+              <span class="invite-tag">＋ 추후 초대 자리</span>
+              <span class="room-label">
+                <span class="rl-row"><span class="rl-emoji">🛋️</span><span class="rl-title">휴게실</span><span class="rl-badge" data-room-count="all">0</span></span>
+                <span class="rl-sub">전체 모아보기</span>
+              </span>
+            </button>
 
-                    <!-- corner plants -->
-                    <path d="M6 500 h26 l-4 24 h-18 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="19" cy="488" rx="7" ry="14" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.4"/>
-                    <ellipse cx="9" cy="492" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-24 9 492)"/>
-                    <ellipse cx="29" cy="492" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(24 29 492)"/>
-                    <path d="M220 502 h26 l-4 24 h-18 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="233" cy="490" rx="7" ry="14" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.4"/>
-                    <ellipse cx="223" cy="494" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-24 223 494)"/>
-                    <ellipse cx="243" cy="494" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(24 243 494)"/>
-                  </g>
-                </svg>
-                <span class="room-tint" aria-hidden="true"></span>
-                <span class="room-outline" aria-hidden="true"></span>
-                <span class="room-label">
-                  <span class="rl-row"><span class="rl-emoji">💻</span><span class="rl-title">사무실</span><span class="rl-badge" data-room-count="task">0</span></span>
-                  <span class="rl-sub">직원들 책상 · 할 일</span>
-                </span>
-              </button>
-
-              <!-- 3. 휴게실 (전체 모아보기) -->
-              <button type="button" class="room-hot room--lounge" data-filter="all" data-room="lounge" data-name="휴게실" aria-pressed="true" aria-label="휴게실 — 소파와 포근한 쉼터, 전체 글 보기">
-                <svg class="room-svg" viewBox="0 0 228 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                  <defs><clipPath id="clipLounge"><rect x="0" y="0" width="228" height="540" rx="16"/></clipPath></defs>
-                  <g clip-path="url(#clipLounge)">
-                    <rect x="0" y="0" width="228" height="152" fill="#fde9e2"/>
-                    <rect x="0" y="110" width="228" height="42" fill="#f9d5cb"/>
-                    <path d="M14 114v34M34 114v34M54 114v34M74 114v34M94 114v34M114 114v34M134 114v34M154 114v34M174 114v34M194 114v34M214 114v34" stroke="#eebfb3" stroke-width="1.2"/>
-                    <rect x="0" y="0" width="228" height="9" fill="#f3d3c8"/>
-                    <path d="M0 9H228" stroke="#d9b3a6" stroke-width="1.2"/>
-                    <rect x="0" y="148" width="228" height="6" fill="#e8c1b3" stroke="#c79a8a" stroke-width="1"/>
-                    <!-- framed heart -->
-                    <rect x="86" y="52" width="56" height="44" rx="6" fill="#fffaf4" stroke="#c98f7a" stroke-width="2.4"/>
-                    <rect x="91" y="57" width="46" height="34" rx="3" fill="#fdede6"/>
-                    <path d="M114 85 C104 77 101 70 107 66.5 C111 64 114 68 114 69.5 C114 68 117 64 121 66.5 C127 70 124 77 114 85 Z" fill="#f59cb0" stroke="#c06f80" stroke-width="1.3"/>
-                    <path d="M98 64 l.8 1.8 1.8.8 -1.8.8 -.8 1.8 -.8 -1.8 -1.8 -.8 1.8 -.8 z" fill="#f6c453"/>
-                    <path d="M130 62 l.7 1.5 1.5.7 -1.5.7 -.7 1.5 -.7 -1.5 -1.5 -.7 1.5 -.7 z" fill="#f6c453"/>
-                    <!-- left wall shelf + books + trailing plant -->
-                    <rect x="12" y="92" width="58" height="6" rx="3" fill="#d9a878" stroke="#a97648" stroke-width="1.8"/>
-                    <path d="M18 98 l6 8 6 -8 M58 98 l6 8 6 -8" fill="none" stroke="#a97648" stroke-width="1.6"/>
-                    <rect x="18" y="70" width="7" height="22" fill="#a8d5e5" stroke="#7fa9ba" stroke-width="1"/>
-                    <rect x="26" y="68" width="7" height="24" fill="#f7d27a" stroke="#c9a94a" stroke-width="1"/>
-                    <rect x="34" y="72" width="6" height="20" fill="#f6a6b2" stroke="#c98b97" stroke-width="1"/>
-                    <ellipse cx="57" cy="74" rx="5" ry="9" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.3"/>
-                    <ellipse cx="49" cy="78" rx="4" ry="7" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.3" transform="rotate(-22 49 78)"/>
-                    <ellipse cx="64" cy="78" rx="4" ry="7" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.3" transform="rotate(22 64 78)"/>
-                    <rect x="48" y="82" width="16" height="10" rx="2" fill="#e8b98c" stroke="#a97648" stroke-width="1.6"/>
-                    <path d="M52 92 q-4 12 2 22" fill="none" stroke="#5da06a" stroke-width="1.6"/>
-                    <circle cx="51" cy="104" r="3" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1"/>
-                    <circle cx="55" cy="112" r="2.6" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1"/>
-                    <!-- hanging planter right -->
-                    <path d="M198 10 V44" stroke="#b08a5c" stroke-width="1.6"/>
-                    <path d="M186 44 h24 l-4 16 h-16 z" fill="#e8b98c" stroke="#a97648" stroke-width="1.8" stroke-linejoin="round"/>
-                    <ellipse cx="192" cy="60" rx="4" ry="6" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/>
-                    <ellipse cx="203" cy="62" rx="4" ry="6" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.2"/>
-                    <circle cx="188" cy="72" r="3" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1"/>
-                    <circle cx="208" cy="74" r="3" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1"/>
-                    <path d="M196 60 q-4 14 0 24 M204 60 q6 12 2 22" fill="none" stroke="#5da06a" stroke-width="1.5"/>
-                    <!-- floor -->
-                    <rect x="0" y="154" width="228" height="386" fill="url(#woodWarm)"/>
-                    <rect x="0" y="154" width="228" height="12" fill="rgba(70,40,10,.10)"/>
-                    <!-- striped rug -->
-                    <rect x="20" y="336" width="188" height="174" rx="16" fill="#fdf1e6" stroke="#e0b3a8" stroke-width="2.4"/>
-                    <path d="M22 360 h184 v22 h-184 z" fill="#f8cfc9"/>
-                    <path d="M22 404 h184 v22 h-184 z" fill="#cfe8e0"/>
-                    <path d="M22 448 h184 v22 h-184 z" fill="#f8cfc9"/>
-                    <path d="M22 492 h184 v16 h-184 z" fill="#cfe8e0"/>
-                    <rect x="20" y="336" width="188" height="174" rx="16" fill="none" stroke="#e0b3a8" stroke-width="2.4"/>
-                    <path d="M20 344 V502 M208 344 V502" stroke="#e0b3a8" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>
-                    <!-- sofa -->
-                    <ellipse cx="114" cy="332" rx="90" ry="10" fill="rgba(70,45,20,.16)"/>
-                    <rect x="40" y="212" width="148" height="76" rx="24" fill="#c9dcf7" stroke="#6f8fbd" stroke-width="2.6"/>
-                    <path d="M114 222 V280" stroke="#b3c9ea" stroke-width="2"/>
-                    <circle cx="88" cy="232" r="2" fill="#9db8de"/><circle cx="140" cy="232" r="2" fill="#9db8de"/>
-                    <rect x="34" y="278" width="160" height="44" rx="16" fill="#d9e7fb" stroke="#6f8fbd" stroke-width="2.6"/>
-                    <path d="M114 280 V320" stroke="#b3c9ea" stroke-width="2"/>
-                    <rect x="24" y="250" width="22" height="78" rx="11" fill="#bcd3f4" stroke="#6f8fbd" stroke-width="2.4"/>
-                    <rect x="182" y="250" width="22" height="78" rx="11" fill="#bcd3f4" stroke="#6f8fbd" stroke-width="2.4"/>
-                    <rect x="42" y="322" width="8" height="8" fill="#a97648"/>
-                    <rect x="178" y="322" width="8" height="8" fill="#a97648"/>
-                    <!-- throw pillows -->
-                    <rect x="52" y="246" width="28" height="28" rx="9" fill="#f9c3d0" stroke="#c58a97" stroke-width="2" transform="rotate(-8 66 260)"/>
-                    <rect x="150" y="248" width="28" height="28" rx="9" fill="#fbe3a6" stroke="#c9a25a" stroke-width="2" transform="rotate(8 164 262)"/>
-                    <!-- invite cushion -->
-                    <rect x="96" y="234" width="36" height="34" rx="10" fill="#fffaf0" stroke="#9db7d8" stroke-width="2" stroke-dasharray="4 3"/>
-                    <path d="M114 244 v14 M107 251 h14" stroke="#8fa9cc" stroke-width="2.4" stroke-linecap="round"/>
-                    <!-- low table -->
-                    <ellipse cx="116" cy="400" rx="46" ry="7" fill="rgba(70,45,20,.14)"/>
-                    <rect x="85" y="388" width="6" height="12" fill="#b9855a" stroke="#8a5a34" stroke-width="1.2"/>
-                    <rect x="141" y="388" width="6" height="12" fill="#b9855a" stroke="#8a5a34" stroke-width="1.2"/>
-                    <rect x="74" y="356" width="84" height="38" rx="16" fill="#f7d7ad" stroke="#a97648" stroke-width="2.4"/>
-                    <circle cx="102" cy="374" r="10" fill="#f9c3d0" stroke="#c58a97" stroke-width="1.8"/>
-                    <path d="M110 372 q6 2 2 6" fill="none" stroke="#c58a97" stroke-width="1.8"/>
-                    <path d="M97 364 q5 -3 10 0" fill="none" stroke="#c58a97" stroke-width="1.6"/>
-                    <circle cx="102" cy="363" r="2.4" fill="#fde8ec" stroke="#c58a97" stroke-width="1.2"/>
-                    <rect x="126" y="368" width="9" height="9" rx="2" fill="#fff" stroke="#b98d62" stroke-width="1.4"/>
-                    <path d="M135 370 q3 1.5 0 4" fill="none" stroke="#b98d62" stroke-width="1.3"/>
-                    <rect x="140" y="372" width="14" height="8" rx="2" fill="#b8dcf7" stroke="#83aecf" stroke-width="1.2"/>
-                    <!-- floor lamp left -->
-                    <circle cx="16" cy="236" r="36" fill="url(#glowWarm)" class="lamp-lit"/>
-                    <ellipse cx="16" cy="356" rx="12" ry="4" fill="#b9855a" stroke="#966841" stroke-width="1.6"/>
-                    <path d="M16 354 V240" stroke="#966841" stroke-width="2.6"/>
-                    <path d="M4 240 H28 L24 214 H8 Z" fill="#f7c873" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <!-- plants & slippers -->
-                    <path d="M188 486 h34 l-5 46 h-24 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="205" cy="470" rx="12" ry="18" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.5"/>
-                    <ellipse cx="193" cy="476" rx="8" ry="13" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-22 193 476)"/>
-                    <ellipse cx="217" cy="476" rx="8" ry="13" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(22 217 476)"/>
-                    <path d="M8 512 h18 l-3 22 h-12 z" fill="#e8b98c" stroke="#a97648" stroke-width="1.8" stroke-linejoin="round"/>
-                    <ellipse cx="17" cy="502" rx="5.5" ry="10" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.3"/>
-                    <ellipse cx="40" cy="516" rx="5.5" ry="3.2" fill="#f9c3d0" stroke="#c58a97" stroke-width="1.2"/>
-                    <ellipse cx="51" cy="519" rx="5.5" ry="3.2" fill="#f9c3d0" stroke="#c58a97" stroke-width="1.2"/>
-                  </g>
-                </svg>
-                <span class="room-tint" aria-hidden="true"></span>
-                <span class="room-outline" aria-hidden="true"></span>
-                <span class="invite-tag">＋ 추후 초대 자리</span>
-                <span class="room-label">
-                  <span class="rl-row"><span class="rl-emoji">🛋️</span><span class="rl-title">휴게실</span><span class="rl-badge" data-room-count="all">0</span></span>
-                  <span class="rl-sub">전체 모아보기</span>
-                </span>
-              </button>
-
-              <!-- 4. 회의실 (공지) -->
-              <button type="button" class="room-hot room--meeting" data-filter="notice" data-room="meeting" data-name="회의실" aria-pressed="false" aria-label="회의실 — 유리 회의 테이블과 공지 게시판, 공지 글 보기">
-                <svg class="room-svg" viewBox="0 0 250 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                  <defs><clipPath id="clipMeeting"><rect x="0" y="0" width="250" height="540" rx="16"/></clipPath></defs>
-                  <g clip-path="url(#clipMeeting)">
-                    <rect x="0" y="0" width="250" height="152" fill="#e9f2f9"/>
-                    <rect x="0" y="112" width="250" height="40" fill="#dbe8f3"/>
-                    <rect x="0" y="0" width="250" height="9" fill="#d7e5f1"/>
-                    <path d="M0 9H250" stroke="#a9c1d6" stroke-width="1.2"/>
-                    <rect x="0" y="148" width="250" height="6" fill="#c2d5e4" stroke="#8fb0c9" stroke-width="1"/>
-                    <!-- notice board -->
-                    <rect x="32" y="46" width="186" height="74" rx="6" fill="#c99b68" stroke="#966841" stroke-width="2.8"/>
-                    <rect x="38" y="52" width="174" height="62" fill="#f6dfb9"/>
-                    <rect x="46" y="58" width="24" height="26" fill="#fffdf7" stroke="#c9b48f" stroke-width="1.1" transform="rotate(-4 58 71)"/>
-                    <rect x="76" y="60" width="22" height="24" fill="#ffe9a8" stroke="#c9b48f" stroke-width="1.1" transform="rotate(3 87 72)"/>
-                    <rect x="104" y="58" width="24" height="26" fill="#fbd0da" stroke="#d09aa8" stroke-width="1.1" transform="rotate(-2 116 71)"/>
-                    <rect x="134" y="62" width="22" height="22" fill="#cfe4f6" stroke="#9dbed6" stroke-width="1.1" transform="rotate(4 145 73)"/>
-                    <rect x="164" y="58" width="24" height="26" fill="#cdebd9" stroke="#8fbfa6" stroke-width="1.1" transform="rotate(-3 176 71)"/>
-                    <rect x="192" y="64" width="14" height="22" fill="#fffdf7" stroke="#c9b48f" stroke-width="1.1" transform="rotate(2 199 75)"/>
-                    <circle cx="58" cy="61" r="2.2" fill="#e06c6c"/>
-                    <circle cx="87" cy="63" r="2.2" fill="#4f8fd0"/>
-                    <circle cx="116" cy="61" r="2.2" fill="#5aa86a"/>
-                    <circle cx="145" cy="66" r="2.2" fill="#e08a3c"/>
-                    <circle cx="176" cy="61" r="2.2" fill="#8a6fd0"/>
-                    <path d="M52 70h12M52 74h12M52 78h8M82 72h11M82 76h8M110 70h12M110 74h12M110 78h7M140 72h11M140 76h9M170 70h12M170 74h12M170 78h7M195 74h8M195 78h6" stroke="#c2b190" stroke-width="1.2"/>
-                    <rect x="186" y="108" width="36" height="14" rx="7" fill="#fff8ea" stroke="#966841" stroke-width="1.5"/>
-                    <text x="204" y="118.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="#7a5738">공지</text>
-                    <!-- floor -->
-                    <rect x="0" y="154" width="250" height="386" fill="url(#woodLight)"/>
-                    <rect x="0" y="154" width="250" height="12" fill="rgba(70,50,20,.09)"/>
-                    <!-- back chairs -->
-                    <rect x="71" y="250" width="30" height="30" rx="10" fill="#bfe0e8" stroke="#6f95a3" stroke-width="2.2"/>
-                    <rect x="149" y="250" width="30" height="30" rx="10" fill="#bfe0e8" stroke="#6f95a3" stroke-width="2.2"/>
-                    <rect x="12" y="280" width="26" height="38" rx="10" fill="#bfe0e8" stroke="#6f95a3" stroke-width="2.2"/>
-                    <rect x="212" y="280" width="26" height="38" rx="10" fill="#bfe0e8" stroke="#6f95a3" stroke-width="2.2"/>
-                    <!-- glass table -->
-                    <ellipse cx="125" cy="352" rx="92" ry="12" fill="rgba(50,70,95,.16)"/>
-                    <rect x="72" y="330" width="9" height="30" rx="3" fill="#c4d0dc" stroke="#8fa0b2" stroke-width="1.6"/>
-                    <rect x="169" y="330" width="9" height="30" rx="3" fill="#c4d0dc" stroke="#8fa0b2" stroke-width="1.6"/>
-                    <rect x="38" y="270" width="174" height="76" rx="18" fill="url(#glassTop)" stroke="#7fa6bd" stroke-width="2.6"/>
-                    <rect x="44" y="276" width="162" height="64" rx="13" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
-                    <path d="M60 342 L120 274" stroke="#fff" stroke-width="5" opacity=".28" stroke-linecap="round"/>
-                    <path d="M150 344 L210 280" stroke="#fff" stroke-width="5" opacity=".16" stroke-linecap="round"/>
-                    <!-- table items -->
-                    <rect x="117" y="306" width="16" height="14" rx="3" fill="#e8b98c" stroke="#a97648" stroke-width="1.8"/>
-                    <ellipse cx="125" cy="296" rx="6" ry="9" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.3"/>
-                    <ellipse cx="116" cy="299" rx="5" ry="7" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.3" transform="rotate(-24 116 299)"/>
-                    <ellipse cx="134" cy="299" rx="5" ry="7" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.3" transform="rotate(24 134 299)"/>
-                    <g transform="rotate(-6 68 310)">
-                      <rect x="52" y="298" width="32" height="22" rx="3" fill="#fffdf7" stroke="#8fa9bd" stroke-width="1.6"/>
-                      <path d="M58 304h20M58 309h16M58 314h18" stroke="#b9c9d8" stroke-width="1.3"/>
-                      <circle cx="55" cy="302" r="1.4" fill="#8fa9bd"/><circle cx="55" cy="307" r="1.4" fill="#8fa9bd"/><circle cx="55" cy="312" r="1.4" fill="#8fa9bd"/>
-                    </g>
-                    <path d="M88 304 L96 318" stroke="#e06c6c" stroke-width="2.6" stroke-linecap="round"/>
-                    <rect x="158" y="300" width="34" height="22" rx="3" fill="#fffdf7" stroke="#8fa9bd" stroke-width="1.6"/>
-                    <path d="M175 302v18M162 306h9M162 311h9M179 306h9M179 311h9" stroke="#b9c9d8" stroke-width="1.3"/>
-                    <circle cx="100" cy="332" r="6" fill="#fff" stroke="#8fa9bd" stroke-width="1.4"/>
-                    <circle cx="100" cy="332" r="3.2" fill="#b9855a"/>
-                    <circle cx="146" cy="332" r="6" fill="#fff" stroke="#8fa9bd" stroke-width="1.4"/>
-                    <circle cx="146" cy="332" r="3.2" fill="#b9855a"/>
-                    <!-- front chairs -->
-                    <rect x="70" y="344" width="32" height="32" rx="11" fill="#c9e4ec" stroke="#6f95a3" stroke-width="2.2"/>
-                    <rect x="148" y="344" width="32" height="32" rx="11" fill="#c9e4ec" stroke="#6f95a3" stroke-width="2.2"/>
-                    <rect x="74" y="376" width="6" height="10" fill="#8fa9bd"/>
-                    <rect x="92" y="376" width="6" height="10" fill="#8fa9bd"/>
-                    <rect x="152" y="376" width="6" height="10" fill="#8fa9bd"/>
-                    <rect x="170" y="376" width="6" height="10" fill="#8fa9bd"/>
-                    <!-- corner plants -->
-                    <path d="M10 494 h28 l-4 22 h-20 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="24" cy="482" rx="7" ry="14" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.4"/>
-                    <ellipse cx="14" cy="486" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-24 14 486)"/>
-                    <ellipse cx="34" cy="486" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(24 34 486)"/>
-                    <path d="M212 496 h28 l-4 22 h-20 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="226" cy="484" rx="7" ry="14" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.4"/>
-                    <ellipse cx="216" cy="488" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-24 216 488)"/>
-                    <ellipse cx="236" cy="488" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(24 236 488)"/>
-                  </g>
-                </svg>
-                <span class="room-tint" aria-hidden="true"></span>
-                <span class="room-outline" aria-hidden="true"></span>
-                <span class="room-label">
-                  <span class="rl-row"><span class="rl-emoji">📋</span><span class="rl-title">회의실</span><span class="rl-badge" data-room-count="notice">0</span></span>
-                  <span class="rl-sub">공지 게시판</span>
-                </span>
-              </button>
-
-              <!-- 5. 카페 (메모) -->
-              <button type="button" class="room-hot room--cafe" data-filter="memo" data-room="cafe" data-name="카페" aria-pressed="false" aria-label="카페 — 에스프레소 바와 푸딩 쇼케이스, 메모 글 보기">
-                <svg class="room-svg" viewBox="0 0 196 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                  <defs><clipPath id="clipCafe"><rect x="0" y="0" width="196" height="540" rx="16"/></clipPath></defs>
-                  <g clip-path="url(#clipCafe)">
-                    <rect x="0" y="0" width="196" height="152" fill="#fdf1dd"/>
-                    <rect x="0" y="110" width="196" height="42" fill="#f7e0bf"/>
-                    <path d="M14 114v34M34 114v34M54 114v34M74 114v34M94 114v34M114 114v34M134 114v34M154 114v34M174 114v34M190 114v34" stroke="#eccfa5" stroke-width="1.2"/>
-                    <rect x="0" y="0" width="196" height="9" fill="#f3dcb4"/>
-                    <path d="M0 9H196" stroke="#c9a87c" stroke-width="1.2"/>
-                    <rect x="0" y="148" width="196" height="6" fill="#e3c59c" stroke="#b08a5c" stroke-width="1"/>
-                    <!-- wall shelves -->
-                    <rect x="10" y="64" width="62" height="5" rx="2" fill="#d9a878" stroke="#a97648" stroke-width="1.6"/>
-                    <rect x="10" y="100" width="62" height="5" rx="2" fill="#d9a878" stroke="#a97648" stroke-width="1.6"/>
-                    <rect x="16" y="44" width="13" height="20" rx="4" fill="#f9d9de" stroke="#c58f97" stroke-width="1.3"/>
-                    <rect x="19" y="40" width="7" height="5" rx="1.5" fill="#c9a25a"/>
-                    <rect x="34" y="48" width="11" height="16" rx="2" fill="#fff" stroke="#b98d62" stroke-width="1.3"/>
-                    <path d="M34 54h11M34 59h11" stroke="#d9c3a2" stroke-width="1"/>
-                    <rect x="49" y="40" width="10" height="24" rx="3" fill="#f7c873" stroke="#b98d62" stroke-width="1.3"/>
-                    <rect x="52" y="35" width="4" height="6" fill="#b98d62"/>
-                    <ellipse cx="66" cy="52" rx="4" ry="8" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.2"/>
-                    <rect x="61" y="57" width="10" height="7" rx="2" fill="#e8b98c" stroke="#a97648" stroke-width="1.2"/>
-                    <rect x="15" y="84" width="9" height="16" rx="2" fill="#fff" stroke="#b98d62" stroke-width="1.2"/>
-                    <rect x="26" y="84" width="9" height="16" rx="2" fill="#fff" stroke="#b98d62" stroke-width="1.2"/>
-                    <rect x="40" y="82" width="16" height="18" rx="4" fill="#f6dfb9" stroke="#b98d62" stroke-width="1.4"/>
-                    <circle cx="45" cy="88" r="1.6" fill="#a97648"/><circle cx="51" cy="92" r="1.6" fill="#a97648"/><circle cx="47" cy="95" r="1.6" fill="#a97648"/>
-                    <!-- chalkboard -->
-                    <rect x="116" y="50" width="68" height="60" rx="6" fill="#4f6a5e" stroke="#b98d62" stroke-width="3.5"/>
-                    <text x="150" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#f4ead2" letter-spacing="1.5">MENU</text>
-                    <path d="M126 72H174M126 80H162M126 88H168" stroke="#e9e0c8" stroke-width="1.6" opacity=".75"/>
-                    <rect x="136" y="96" width="11" height="8" rx="2" fill="none" stroke="#f4ead2" stroke-width="1.5"/>
-                    <path d="M147 98 q4 2 0 4" fill="none" stroke="#f4ead2" stroke-width="1.4"/>
-                    <!-- pendant lamps -->
-                    <circle cx="34" cy="76" r="30" fill="url(#glowWarm)" class="lamp-lit"/>
-                    <circle cx="90" cy="76" r="30" fill="url(#glowWarm)" class="lamp-lit"/>
-                    <path d="M34 0 V56 M90 0 V56" stroke="#8a6a4d" stroke-width="1.8"/>
-                    <path d="M20 72 H48 L42 56 H26 Z" fill="#f7c873" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <path d="M76 72 H104 L98 56 H82 Z" fill="#f7c873" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <!-- floor -->
-                    <rect x="0" y="154" width="196" height="386" fill="url(#tileCafe)"/>
-                    <rect x="0" y="154" width="196" height="12" fill="rgba(70,50,25,.09)"/>
-                    <!-- coffee counter -->
-                    <ellipse cx="64" cy="352" rx="60" ry="7" fill="rgba(70,45,20,.14)"/>
-                    <rect x="8" y="230" width="112" height="116" rx="8" fill="#f6dcb2" stroke="#a97648" stroke-width="2.4"/>
-                    <rect x="16" y="240" width="30" height="96" rx="6" fill="#f0d0a2" stroke="#c69a68" stroke-width="1.6"/>
-                    <rect x="49" y="240" width="30" height="96" rx="6" fill="#f0d0a2" stroke="#c69a68" stroke-width="1.6"/>
-                    <rect x="82" y="240" width="30" height="96" rx="6" fill="#f0d0a2" stroke="#c69a68" stroke-width="1.6"/>
-                    <rect x="4" y="210" width="120" height="24" rx="7" fill="#fbe9c9" stroke="#a97648" stroke-width="2.6"/>
-                    <!-- espresso machine -->
-                    <rect x="18" y="170" width="44" height="42" rx="6" fill="#efc6be" stroke="#a87272" stroke-width="2.4"/>
-                    <rect x="20" y="170" width="40" height="5" rx="2" fill="#d9a8a0"/>
-                    <rect x="30" y="196" width="12" height="8" rx="2" fill="#b98a7a"/>
-                    <path d="M42 202 L54 206" stroke="#8a5a4a" stroke-width="2.6" stroke-linecap="round"/>
-                    <path d="M58 186 q8 6 3 16" fill="none" stroke="#b98a7a" stroke-width="2"/>
-                    <circle cx="24" cy="181" r="2" fill="#fff"/><circle cx="31" cy="181" r="2" fill="#fff"/>
-                    <rect x="22" y="208" width="30" height="4" rx="1.5" fill="#c9a89a"/>
-                    <!-- grinder & cups -->
-                    <rect x="70" y="180" width="16" height="32" rx="4" fill="#d9e2ec" stroke="#8fa0b2" stroke-width="2"/>
-                    <ellipse cx="78" cy="178" rx="8" ry="5" fill="#c4d0dc" stroke="#8fa0b2" stroke-width="1.6"/>
-                    <rect x="91" y="196" width="10" height="6" rx="1.5" fill="#fff" stroke="#b98d62" stroke-width="1.2"/>
-                    <rect x="91" y="202" width="10" height="6" rx="1.5" fill="#fff" stroke="#b98d62" stroke-width="1.2"/>
-                    <rect x="103" y="188" width="12" height="24" rx="4" fill="#f6dfb9" stroke="#b98d62" stroke-width="1.4"/>
-                    <circle cx="108" cy="196" r="1.6" fill="#a97648"/><circle cx="112" cy="203" r="1.6" fill="#a97648"/>
-                    <!-- pudding showcase -->
-                    <rect x="114" y="322" width="74" height="34" rx="5" fill="#f6dcb2" stroke="#a97648" stroke-width="2.2"/>
-                    <path d="M122 334h22M122 342h22M158 334h22M158 342h22" stroke="#c69a68" stroke-width="1.4"/>
-                    <rect x="112" y="262" width="78" height="64" rx="7" fill="rgba(224,244,250,.6)" stroke="#8fb3c4" stroke-width="2.4"/>
-                    <path d="M114 296 H188" stroke="#b9d2de" stroke-width="1.8"/>
-                    <!-- shelf 1 puddings -->
-                    <g>
-                      <ellipse cx="126" cy="294" rx="10" ry="2" fill="#fff"/>
-                      <rect x="118" y="282" width="16" height="11" rx="3" fill="#fbe08a" stroke="#b98a4a" stroke-width="1.3"/>
-                      <rect x="118" y="279" width="16" height="5" rx="2.5" fill="#9a5a34"/>
-                      <ellipse cx="150" cy="294" rx="10" ry="2" fill="#fff"/>
-                      <rect x="142" y="282" width="16" height="11" rx="3" fill="#fbe08a" stroke="#b98a4a" stroke-width="1.3"/>
-                      <rect x="142" y="279" width="16" height="5" rx="2.5" fill="#9a5a34"/>
-                      <ellipse cx="174" cy="294" rx="10" ry="2" fill="#fff"/>
-                      <rect x="166" y="282" width="16" height="11" rx="3" fill="#fbe08a" stroke="#b98a4a" stroke-width="1.3"/>
-                      <rect x="166" y="279" width="16" height="5" rx="2.5" fill="#9a5a34"/>
-                    </g>
-                    <!-- shelf 2 puddings & cake -->
-                    <g>
-                      <ellipse cx="126" cy="321" rx="10" ry="2" fill="#fff"/>
-                      <rect x="118" y="309" width="16" height="11" rx="3" fill="#fbe08a" stroke="#b98a4a" stroke-width="1.3"/>
-                      <rect x="118" y="306" width="16" height="5" rx="2.5" fill="#9a5a34"/>
-                      <ellipse cx="150" cy="321" rx="11" ry="2.2" fill="#fff"/>
-                      <rect x="141" y="309" width="18" height="11" rx="3" fill="#fff8ec" stroke="#c9b48f" stroke-width="1.3"/>
-                      <ellipse cx="150" cy="309" rx="9" ry="3" fill="#f9b8c2"/>
-                      <circle cx="150" cy="305" r="2.4" fill="#e06c6c"/>
-                      <ellipse cx="174" cy="321" rx="10" ry="2" fill="#fff"/>
-                      <rect x="166" y="309" width="16" height="11" rx="3" fill="#fbe08a" stroke="#b98a4a" stroke-width="1.3"/>
-                      <rect x="166" y="306" width="16" height="5" rx="2.5" fill="#9a5a34"/>
-                    </g>
-                    <path d="M120 270 L132 270 L122 322 L116 322 Z" fill="#fff" opacity=".35"/>
-                    <!-- cafe table A -->
-                    <ellipse cx="50" cy="478" rx="26" ry="5" fill="rgba(70,45,20,.14)"/>
-                    <rect x="8" y="418" width="20" height="28" rx="8" fill="#f7c3cf" stroke="#c58a97" stroke-width="2.2"/>
-                    <path d="M13 446 V470 M23 446 V470" stroke="#c58a97" stroke-width="2"/>
-                    <rect x="48" y="442" width="4" height="32" fill="#b9855a" stroke="#8a5a34" stroke-width="1.2"/>
-                    <ellipse cx="50" cy="474" rx="15" ry="4" fill="#b9855a" stroke="#8a5a34" stroke-width="1.6"/>
-                    <ellipse cx="50" cy="436" rx="28" ry="11" fill="#fbe6c0" stroke="#a97648" stroke-width="2.4"/>
-                    <ellipse cx="42" cy="434" rx="7" ry="2.5" fill="#fff"/>
-                    <rect x="38" y="428" width="8" height="7" rx="2" fill="#fff" stroke="#b98d62" stroke-width="1.3"/>
-                    <ellipse cx="42" cy="429.5" rx="3" ry="1.2" fill="#8a5a3a"/>
-                    <ellipse cx="60" cy="434" rx="8" ry="2.2" fill="#fff"/>
-                    <rect x="55" y="426" width="10" height="8" rx="2" fill="#fbe08a" stroke="#b98a4a" stroke-width="1.2"/>
-                    <rect x="55" y="424" width="10" height="4" rx="2" fill="#9a5a34"/>
-                    <rect x="72" y="426" width="20" height="28" rx="8" fill="#bfe0d8" stroke="#6f9a8e" stroke-width="2.2"/>
-                    <path d="M78 454 V476 M86 454 V476" stroke="#6f9a8e" stroke-width="2"/>
-                    <!-- cafe table B -->
-                    <ellipse cx="142" cy="510" rx="22" ry="4.5" fill="rgba(70,45,20,.14)"/>
-                    <rect x="106" y="462" width="18" height="26" rx="8" fill="#c7d9f7" stroke="#7f97c4" stroke-width="2.2"/>
-                    <path d="M111 488 V510 M120 488 V510" stroke="#7f97c4" stroke-width="2"/>
-                    <rect x="140" y="482" width="4" height="26" fill="#b9855a" stroke="#8a5a34" stroke-width="1.2"/>
-                    <ellipse cx="142" cy="508" rx="13" ry="3.5" fill="#b9855a" stroke="#8a5a34" stroke-width="1.6"/>
-                    <ellipse cx="142" cy="478" rx="24" ry="9.5" fill="#fbe6c0" stroke="#a97648" stroke-width="2.4"/>
-                    <ellipse cx="136" cy="476" rx="7" ry="2.2" fill="#fff"/>
-                    <path d="M130 474 L142 470 L144 476 Z" fill="#f9d9a0" stroke="#b98a4a" stroke-width="1.3" stroke-linejoin="round"/>
-                    <circle cx="138" cy="470" r="2.2" fill="#f9b8c2"/>
-                    <!-- plants -->
-                    <path d="M168 500 h26 l-4 34 h-18 z" fill="#e8b98c" stroke="#a97648" stroke-width="2" stroke-linejoin="round"/>
-                    <ellipse cx="181" cy="490" rx="7" ry="14" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.4"/>
-                    <ellipse cx="171" cy="494" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(-24 171 494)"/>
-                    <ellipse cx="191" cy="494" rx="5.5" ry="11" fill="#93cf8d" stroke="#4f8f5c" stroke-width="1.4" transform="rotate(24 191 494)"/>
-                    <path d="M6 506 h18 l-3 24 h-12 z" fill="#e8b98c" stroke="#a97648" stroke-width="1.8" stroke-linejoin="round"/>
-                    <ellipse cx="15" cy="496" rx="5.5" ry="10" fill="#7fbf7a" stroke="#4f8f5c" stroke-width="1.3"/>
-                  </g>
-                </svg>
-                <span class="room-tint" aria-hidden="true"></span>
-                <span class="room-outline" aria-hidden="true"></span>
-                <span class="room-label">
-                  <span class="rl-row"><span class="rl-emoji">🍮</span><span class="rl-title">카페</span><span class="rl-badge" data-room-count="memo">0</span></span>
-                  <span class="rl-sub">메모 · 푸딩</span>
-                </span>
-              </button>
-            </div>
+            <!-- walls, open doorways & building shell (decor layer) -->
+            <svg class="floor-walls" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="24" y="146" width="1152" height="26" rx="9" fill="url(#sillGrad)" stroke="#b3a086" stroke-width="1.5"/><path d="M40 153 H1160" stroke="#fff6e6" stroke-width="2" opacity=".6"/><path d="M24 170 H1176" stroke="#8d7b64" stroke-width="1.2" opacity=".7"/><path fill-rule="evenodd" d="M50 168 H1150 A14 14 0 0 1 1164 182 V682 A14 14 0 0 1 1150 696 H50 A14 14 0 0 1 36 682 V182 A14 14 0 0 1 50 168 Z M50 180 H1150 A4 4 0 0 1 1154 184 V682 A4 4 0 0 1 1150 686 H50 A4 4 0 0 1 46 682 V184 A4 4 0 0 1 50 180 Z" fill="#6b5f57" stroke="#443b35" stroke-width="1.4"/><rect x="434" y="180" width="12" height="156" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="434" y="390" width="12" height="42" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="46" y="420" width="400" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="434" y="480" width="12" height="206" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="738" y="480" width="12" height="206" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="446" y="480" width="190" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="692" y="480" width="88" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="836" y="480" width="318" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="434" y="336" width="12" height="54" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><rect x="434" y="432" width="12" height="48" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><rect x="636" y="480" width="56" height="12" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><rect x="780" y="480" width="56" height="12" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><path d="M 492 336 A 52 52 0 0 1 481 368" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(440 336) rotate(38)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M 492 480 A 52 52 0 0 0 481 448" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(440 480) rotate(-38)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M 688 486 A 52 52 0 0 0 663.6 442" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(636 486) rotate(-58)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M 832 486 A 52 52 0 0 0 807.6 442" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(780 486) rotate(-58)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M46 180 H434 M446 180 H1154 M46 432 H434 M46 686 H434 M750 492 H1154 M446 492 H738" stroke="#9a8b80" stroke-width="1.2" opacity=".55" fill="none"/>
+            </svg>
 
             <!-- ================= CHARACTERS (built by JS) ================= -->
             <div class="chars-layer" id="charsLayer" aria-label="비서실 직원들"></div>
@@ -2107,21 +1574,6 @@
 
             <div class="ambient-bubble" id="ambientBubble" aria-hidden="true"></div>
           </div>
-        </div>
-      </div>
-
-      <div class="room-foot">
-        <p class="room-hint">방을 누르면 해당 글을 모아보고, 직원들을 누르면 인사를 들을 수 있어요! <em>빈 곳을 누르면 전체로 돌아와요.</em></p>
-        <div class="room-tools">
-          <div class="room-chips" id="roomChips" role="group" aria-label="방으로 글 모아 보기">
-            <button type="button" class="room-chip room-chip--exec" data-filter="all" data-room="exec" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">👑</span>대표실 <span class="chip-sub">(흐엥 · 전체 <span class="chip-count"><b data-chip-count="all">0</b></span>)</span></button>
-            <button type="button" class="room-chip room-chip--task" data-filter="task" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">💻</span>사무실 <span class="chip-sub">(할 일 <span class="chip-count"><b data-chip-count="task">0</b></span>)</span></button>
-            <button type="button" class="room-chip room-chip--all" data-filter="all" aria-pressed="true"><span class="chip-emoji" aria-hidden="true">🛋️</span>휴게실 <span class="chip-sub">(전체 <span class="chip-count"><b data-chip-count="all">0</b></span>)</span></button>
-            <button type="button" class="room-chip room-chip--notice" data-filter="notice" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">📋</span>회의실 <span class="chip-sub">(공지 <span class="chip-count"><b data-chip-count="notice">0</b></span>)</span></button>
-            <button type="button" class="room-chip room-chip--memo" data-filter="memo" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">🍮</span>카페 <span class="chip-sub">(메모 <span class="chip-count"><b data-chip-count="memo">0</b></span>)</span></button>
-            <button type="button" class="room-chip room-chip--reset" id="roomReset" hidden>↺ 전체 보기</button>
-          </div>
-          <button type="button" class="meeting-btn" id="meetingBtn" aria-pressed="false" title="모든 직원을 회의실로 소집합니다">📢 회의 소집</button>
         </div>
       </div>
     </section>
@@ -2170,10 +1622,10 @@
         <section class="tips" aria-labelledby="tips-title">
           <h3 id="tips-title">비서실 사용법</h3>
           <ul>
-            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>다혜 <b>대표님</b>이 채용한 <b>흐엥(모몽가 수석 비서)</b>과 치이카와 직원들이 일하는 5개 방 비서실이에요.</span></li>
+            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>다혜 <b>대표님</b>이 채용한 <b>흐엥(우사기 수석 비서)</b>과 <b>쿠리만쥬 팀장 · 시사 대리 · 치이카와 · 하치와레 · 모몽가 · 카니 사원</b>이 일하는 오픈형 5개 방 비서실이에요.</span></li>
             <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span><b>사무실</b>은 할 일, <b>회의실</b>은 공지, <b>카페</b>는 메모만 모아 볼 수 있어요. <b>휴게실</b>과 <b>대표실</b>은 전체 보기!</span></li>
-            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>직원들은 <b>사무실 책상</b>에 앉아 일하다가 <b>카페·휴게실</b>로 쉬러 가고, 가끔 <b>전원 회의</b>를 해요. <b>📢 회의 소집</b> 버튼으로 언제든 직접 소집할 수 있어요!</span></li>
-            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span><b>직원들</b>을 누르면 이름·직급과 함께 각자의 시그니처 한마디를 들려줘요. <b>우사기 팀장</b>을 누르면 효과음도 나요!</span></li>
+            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>직원들은 <b>사무실 책상</b>에 앉아 일하다가 가끔 <b>카페·휴게실·회의실</b>로 쉬러 가요. <b>📢 회의 소집</b> 버튼으로 언제든 전원 회의를 열 수 있어요!</span></li>
+            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span><b>직원들</b>을 누르면 이름·직급과 함께 각자의 시그니처 한마디를 들려줘요. <b>흐엥(우사기)</b>을 누르면 효과음도 나요!</span></li>
             <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>창문 위 <b>시간대 버튼</b>으로 새벽·아침·점심·저녁·밤 분위기를 바꿀 수 있어요. <b>자동</b>은 지금 시각에 맞춰요.</span></li>
             <li><span class="tip-dot tip-dot--task" aria-hidden="true"></span><span><b>할 일</b>은 카드의 상태 버튼으로 진행 중 ↔ 완료를 바꿔요.</span></li>
             <li><span class="tip-dot tip-dot--memo" aria-hidden="true"></span><span><b>메모</b>는 잊지 않도록 짧게 남겨 두면 흐엥이 다음 확인 때 읽어요.</span></li>
@@ -2203,7 +1655,7 @@
   </main>
 
   <footer class="footer">
-    <b>5개 방 합동 비서실 · 치이카와 에디션</b> · 흐엥(모몽가) &amp; 우사기 팀장 · 치이카와 대리 · 하치와레 · 오데 · 시사 · 쿠리만쥬 · 다혜 대표님 · GitHub Pages + Supabase
+    <b>오픈형 5개 방 합동 비서실 · 치이카와 에디션</b> · 흐엥(우사기) &amp; 쿠리만쥬 팀장 · 시사 대리 · 치이카와 · 하치와레 · 모몽가 · 카니 · 다혜 대표님 · GitHub Pages + Supabase
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2981,41 +2433,41 @@
 
       /* Canon Chiikawa-style speech only: each employee speaks in their own iconic sounds. */
       var CANON_LINES = {
-        heuang:    ['귀여워해 줘~', '대표님! 나 좀 봐!', '칭찬해 줘~', '흐엥...'],
-        usagi:     ['야하!!', '우라!!', '얏하!!', '하아?', '푸루루루~!'],
-        chiikawa:  ['칫...', '음...', '우... 우와와앗!', '에...?!', '으응!'],
-        kurimanju: ['하아~...', '크으~...'],
-        ode:       ['푸딩...', '오데...', '맛있다...', '크림스튜...'],
+        heuang:    ['야하!!', '우라!!', '얏하!!', '하아?', '푸루루루~!'],
+        kurimanju: ['캬~!', '캬아~!', '캬~!!'],
         shisa:     ['시사!', '열심히 하겠습니다!', '라멘...', '오키나와!'],
+        momonga:   ['모몽가~!', '대단하지?', '날 수 있어~!', '모몽모몽~!'],
+        chiikawa:  ['칫...', '음...', '우... 우와와앗!', '에...?!', '으응!'],
+        kani:      ['우와~!', '여기 책 있어요!', '음... 열심히!', '모몽가~!'],
         hachiware: ['어떻게든 될 거야!', '우와~ 대단해!', '같이 하자!', '뭐야 뭐야?']
       };
 
       var CHARACTERS = [
-        { id: 'heuang',   name: '흐엥',     role: '수석 비서', badge: 'char-btn--secretary', avatar: '흐', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#3b82f6', sprite: 'sprites/heuang.png',    home: 'exec', x: 122, y: 506 },
-        { id: 'usagi',    name: '우사기',   role: '팀장',      badge: 'char-btn--leader',    avatar: '우', color: 'linear-gradient(135deg,#fbd97a,#f59e0b)', roleColor: '#f59e0b', sprite: 'sprites/usagi.png',    home: 'desk', x: 273, y: 414 },
-        { id: 'chiikawa', name: '치이카와', role: '대리',      badge: 'char-btn--deputy',    avatar: '치', color: 'linear-gradient(135deg,#f9b8c8,#ec4899)', roleColor: '#ec4899', sprite: 'sprites/chiikawa.png', home: 'desk', x: 353, y: 414 },
-        { id: 'hachiware',name: '하치와레', role: '사원',      badge: 'char-btn--staff',     avatar: '하', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#8b6f5a', sprite: 'sprites/hachiware.png',home: 'desk', x: 433, y: 414 },
-        { id: 'ode',      name: '오데',     role: '사원',      badge: 'char-btn--staff',     avatar: '오', color: 'linear-gradient(135deg,#c4b5fd,#8b5cf6)', roleColor: '#8b6f5a', sprite: 'sprites/ode.png',      home: 'desk', x: 273, y: 582 },
-        { id: 'shisa',    name: '시사',     role: '사원',      badge: 'char-btn--staff',     avatar: '시', color: 'linear-gradient(135deg,#fdba74,#f97316)', roleColor: '#8b6f5a', sprite: 'sprites/shisa.png',    home: 'desk', x: 353, y: 582 },
-        { id: 'kurimanju',name: '쿠리만쥬', role: '사원',      badge: 'char-btn--staff',     avatar: '쿠', color: 'linear-gradient(135deg,#c59a76,#8a5a3c)', roleColor: '#8b6f5a', sprite: 'sprites/kurimanju.png',home: 'desk', x: 433, y: 582 }
+        { id: 'heuang',   name: '흐엥',     role: '수석 비서', badge: 'char-btn--secretary', avatar: '흐', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#3b82f6', sprite: 'sprites/heuang.png',    home: 'exec', x: 236, y: 338 },
+        { id: 'kurimanju',name: '쿠리만쥬', role: '팀장',      badge: 'char-btn--leader',    avatar: '쿠', color: 'linear-gradient(135deg,#c59a76,#8a5a3c)', roleColor: '#f59e0b', sprite: 'sprites/kurimanju.png',home: 'desk', x: 674, y: 306 },
+        { id: 'shisa',    name: '시사',     role: '대리',      badge: 'char-btn--deputy',    avatar: '시', color: 'linear-gradient(135deg,#fdba74,#f97316)', roleColor: '#ec4899', sprite: 'sprites/shisa.png',    home: 'desk', x: 800, y: 306 },
+        { id: 'chiikawa', name: '치이카와', role: '사원',      badge: 'char-btn--staff',     avatar: '치', color: 'linear-gradient(135deg,#f9b8c8,#ec4899)', roleColor: '#8b6f5a', sprite: 'sprites/chiikawa.png', home: 'desk', x: 926, y: 306 },
+        { id: 'momonga',  name: '모몽가',   role: '사원',      badge: 'char-btn--staff',     avatar: '모', color: 'linear-gradient(135deg,#c4b5fd,#8b5cf6)', roleColor: '#8b6f5a', sprite: 'sprites/momonga.png',  home: 'desk', x: 674, y: 428 },
+        { id: 'kani',     name: '카니',     role: '사원',      badge: 'char-btn--staff',     avatar: '카', color: 'linear-gradient(135deg,#fbd0b5,#f97316)', roleColor: '#8b6f5a', sprite: 'sprites/kani.png',     home: 'desk', x: 800, y: 428 },
+        { id: 'hachiware',name: '하치와레', role: '사원',      badge: 'char-btn--staff',     avatar: '하', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#8b6f5a', sprite: 'sprites/hachiware.png',home: 'desk', x: 926, y: 428 }
       ];
 
       /* global design-canvas coordinates (1200 x 720) inside the 5-room floor */
       var ROAM_SPOTS = {
-        cafe:    [ { x: 1040, y: 546 }, { x: 1040, y: 630 }, { x: 1144, y: 654 } ],
-        lounge:  [ { x: 564, y: 492 }, { x: 636, y: 492 }, { x: 600, y: 650 } ],
-        meeting: [ { x: 847, y: 376 }, { x: 808, y: 554 }, { x: 886, y: 554 } ],
-        office:  [ { x: 353, y: 660 } ]
+        cafe:    [ { x: 704, y: 606 }, { x: 590, y: 630 }, { x: 716, y: 664 } ],
+        lounge:  [ { x: 990, y: 612 }, { x: 905, y: 640 }, { x: 1052, y: 584 } ],
+        meeting: [ { x: 108, y: 574 }, { x: 240, y: 632 }, { x: 372, y: 574 } ],
+        office:  [ { x: 548, y: 300 } ]
       };
 
       var MEETING_SPOTS = {
-        heuang:    { x: 847, y: 392 },
-        usagi:     { x: 808, y: 430 },
-        chiikawa:  { x: 886, y: 430 },
-        hachiware: { x: 742, y: 494 },
-        ode:       { x: 952, y: 494 },
-        shisa:     { x: 808, y: 556 },
-        kurimanju: { x: 886, y: 556 }
+        heuang:    { x: 240, y: 528 },
+        kurimanju: { x: 182, y: 528 },
+        shisa:     { x: 298, y: 528 },
+        chiikawa:  { x: 182, y: 628 },
+        hachiware: { x: 240, y: 628 },
+        momonga:   { x: 298, y: 628 },
+        kani:      { x: 372, y: 574 }
       };
 
       var LOC_LABEL = { exec: '대표실', desk: '사무실', office: '사무실', cafe: '카페', lounge: '휴게실', meeting: '회의실' };
@@ -3034,19 +2486,15 @@
       function canonLine(id, loc, isClick) {
         var pool = CANON_LINES[id] || ['...'];
         var pick = pool[Math.floor(Math.random() * pool.length)];
-        /* gentle context flavor, still only canon sounds */
-        if (loc === 'cafe' && id === 'ode') pick = '푸딩...';
-        else if (loc === 'cafe' && id === 'kurimanju') pick = Math.random() < 0.5 ? '하아~...' : '크으~...';
+        /* gentle context flavor, still only each character's own canon sounds */
+        if (loc === 'cafe' && id === 'kurimanju') pick = Math.random() < 0.5 ? '캬~!' : '캬아~!';
         else if (loc === 'cafe' && id === 'shisa') pick = Math.random() < 0.5 ? '라멘...' : '시사!';
-        else if (loc === 'lounge' && id === 'kurimanju') pick = '하아~...';
+        else if (loc === 'lounge' && id === 'kurimanju') pick = '캬~!!';
         else if (loc === 'lounge' && id === 'hachiware') pick = '같이 하자!';
-        else if (loc === 'lounge' && id === 'usagi') pick = '얏하!!';
-        else if (loc === 'lounge' && id === 'heuang') pick = '귀여워해 줘~';
         else if (loc === 'meeting' && id === 'shisa') pick = '열심히 하겠습니다!';
-        else if (loc === 'meeting' && id === 'heuang') pick = '대표님! 나 좀 봐!';
+        else if (loc === 'meeting' && id === 'heuang') pick = '얏하!!';
         else if (loc === 'meeting' && id === 'chiikawa') pick = '으응!';
-        else if (loc === 'desk' && id === 'heuang') pick = '칭찬해 줘~';
-        else if (loc === 'exec' && id === 'heuang') pick = Math.random() < 0.5 ? '대표님! 나 좀 봐!' : '칭찬해 줘~';
+        else if (loc === 'exec' && id === 'heuang') pick = Math.random() < 0.5 ? '얏하!!' : '푸루루루~!';
         if (pool.length > 1 && pick === lastLine[id]) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
         lastLine[id] = pick;
         return pick;
@@ -3098,31 +2546,37 @@
         clearTimeout(roamTimer);
         if (!ROSTER.length) return;
         if (meeting.on) {
-          roamTimer = setTimeout(roamTick, 4000);
+          roamTimer = setTimeout(roamTick, 6000);
           return;
         }
+        /* calm office: everyone rests in place; now and then ONE character strolls out */
         var away = ROSTER.filter(function (r) { return r.loc !== r.def.home; });
-        /* bring back those who have rested long enough */
-        away.forEach(function (r) {
-          if (Date.now() - r.awaySince > 8500 + Math.random() * 4000 && Math.random() < 0.8) sendHome(r);
-        });
+        for (var i = 0; i < away.length; i++) {
+          var a = away[i];
+          if (Date.now() - a.awaySince > 42000 + Math.random() * 20000) { sendHome(a); break; }
+        }
         var atHome = ROSTER.filter(function (r) { return r.loc === r.def.home; });
         var outCount = ROSTER.filter(function (r) { return r.loc !== r.def.home; }).length;
-        shuffle(atHome);
-        var want = Math.random() < 0.4 ? 2 : 1;
-        for (var i = 0; i < atHome.length && want > 0 && outCount < 3; i++) {
-          var r = atHome[i];
-          if (r.def.id === 'heuang' && Math.random() < 0.55) continue; /* 흐엥 checks in on rooms less often */
-          var destPool = r.def.id === 'heuang' ? ['office', 'cafe', 'lounge', 'meeting'] : ['cafe', 'lounge', 'meeting'];
-          shuffle(destPool);
-          for (var d = 0; d < destPool.length; d++) {
-            var dest = destPool[d];
-            if (dest === 'office' && outCount > 0) continue; /* 흐엥's office check-in is a solo visit */
-            var idx = pickFreeSpot(dest);
-            if (idx >= 0) { sendToSpot(r, dest, idx); want--; outCount++; break; }
+        if (outCount < 2 && atHome.length) {
+          shuffle(atHome);
+          var r = null;
+          for (var k = 0; k < atHome.length; k++) {
+            if (atHome[k].def.id === 'heuang' && Math.random() < 0.62) continue; /* 흐엥 mostly stays at her desk */
+            r = atHome[k];
+            break;
+          }
+          if (r) {
+            var destPool = r.def.id === 'heuang' ? ['office', 'cafe', 'lounge', 'meeting'] : ['cafe', 'lounge', 'meeting'];
+            shuffle(destPool);
+            for (var d = 0; d < destPool.length; d++) {
+              var dest = destPool[d];
+              if (dest === 'office' && outCount > 0) continue; /* 흐엥's office check-in is a solo visit */
+              var idx = pickFreeSpot(dest);
+              if (idx >= 0) { sendToSpot(r, dest, idx); break; }
+            }
           }
         }
-        roamTimer = setTimeout(roamTick, 5200 + Math.random() * 2800); /* every 5.2–8 s */
+        roamTimer = setTimeout(roamTick, 22000 + Math.random() * 8000); /* at most one step every 22–30 s */
       }
 
       function startMeeting(auto) {
@@ -3163,7 +2617,7 @@
         meeting.autoTimer = setTimeout(function () {
           if (!meeting.on && !document.hidden) startMeeting(true);
           else scheduleAutoMeeting();
-        }, 42000 + Math.random() * 26000); /* every 42–68 s */
+        }, 180000 + Math.random() * 120000); /* rare: every 3–5 min (button still summons everyone) */
       }
 
       function initCharacters() {
@@ -3193,8 +2647,6 @@
           btn.style.top = pctY(c.y);
           btn.style.zIndex = String(10 + Math.round(c.y));
           var img = el('img', { class: 'char-sprite', src: c.sprite, alt: '', draggable: 'false' });
-          img.style.animationDelay = (-(Math.random() * 3.2)).toFixed(2) + 's';
-          img.style.animationDuration = (3 + Math.random() * 0.9).toFixed(2) + 's';
           var plate = el('span', { class: 'char-plate' },
             el('span', { class: 'cp-name', text: c.name }),
             el('span', { class: 'cp-role', text: c.role })
@@ -3256,7 +2708,7 @@
           void bubble.offsetWidth;
           bubble.style.animation = '';
           placeBubble(rec);
-          if (id === 'usagi') playUsagiSound();
+          if (id === 'heuang') playUsagiSound(); /* 흐엥 = 우사기 모습: bouncy Usagi sound */
         }
 
         var closeBtn = $('#cbClose');
@@ -3335,13 +2787,13 @@
               popAmbient(rec);
             }
           }
-          ambientTimer = setTimeout(ambientTick, 5000 + Math.random() * 2200); /* every 5–7.2 s */
+          ambientTimer = setTimeout(ambientTick, 9000 + Math.random() * 5000); /* calm: every 9–14 s */
         }
         setTimeout(ambientTick, 2200);
 
         /* start roaming + automatic all-hands meetings */
         clearTimeout(roamTimer);
-        roamTimer = setTimeout(roamTick, 2600);
+        roamTimer = setTimeout(roamTick, 15000); /* let everyone settle calmly at their desks first */
         scheduleAutoMeeting();
       }
 

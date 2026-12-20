@@ -975,7 +975,7 @@
       function emptyState() {
         var copy = state.filter === 'all'
           ? ['아직 남긴 글이 없어요', '첫 할 일이나 메모를 왼쪽에서 남겨 보세요.']
-          : ['이 종류의 글은 아직 없어요', CATS[state.filter].label + '을(를) 새로 남겨 보세요.'];
+          : ['이 종류의 글은 아직 없어요', CATS[state.filter].label + (state.filter === 'task' ? '을' : '를') + ' 새로 남겨 보세요.'];
         return el('div', { class: 'empty' },
           el('div', { class: 'empty-ico', 'aria-hidden': 'true', html: ICONS.inbox }),
           el('div', { class: 'empty-title', text: copy[0] }),

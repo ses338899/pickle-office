@@ -1921,7 +1921,7 @@
       };
 
       var CHARACTERS = [
-        { id: 'heuang',   name: '흐엥',     role: '수석 비서', badge: 'char-btn--secretary', avatar: '흐', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#3b82f6', sprite: '../sprites/heuang.png',    home: 'exec', x: 236, y: 338 },
+        { id: 'heuang',   name: '흐엥',     role: '수석 비서', badge: 'char-btn--secretary', avatar: '흐', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#3b82f6', sprite: '../sprites/heuang.png',    home: 'exec', x: 236, y: 266 },
         { id: 'kurimanju',name: '쿠리만쥬', role: '팀장',      badge: 'char-btn--leader',    avatar: '쿠', color: 'linear-gradient(135deg,#c59a76,#8a5a3c)', roleColor: '#f59e0b', sprite: '../sprites/kurimanju.png',home: 'desk', x: 674, y: 306 },
         { id: 'shisa',    name: '시사',     role: '대리',      badge: 'char-btn--deputy',    avatar: '시', color: 'linear-gradient(135deg,#fdba74,#f97316)', roleColor: '#ec4899', sprite: '../sprites/shisa.png',    home: 'desk', x: 800, y: 306 },
         { id: 'chiikawa', name: '치이카와', role: '사원',      badge: 'char-btn--staff',     avatar: '치', color: 'linear-gradient(135deg,#f9b8c8,#ec4899)', roleColor: '#8b6f5a', sprite: '../sprites/chiikawa.png', home: 'desk', x: 926, y: 306 },
@@ -1932,20 +1932,20 @@
 
       /* global design-canvas coordinates (1200 x 720) inside the 5-room floor */
       var ROAM_SPOTS = {
-        cafe:    [ { x: 704, y: 606 }, { x: 590, y: 630 }, { x: 716, y: 664 } ],
-        lounge:  [ { x: 990, y: 612 }, { x: 905, y: 640 }, { x: 1052, y: 584 } ],
-        meeting: [ { x: 108, y: 574 }, { x: 240, y: 632 }, { x: 372, y: 574 } ],
+        cafe:    [ { x: 594, y: 605 }, { x: 678, y: 605 }, { x: 528, y: 596 } ],
+        lounge:  [ { x: 880, y: 578 }, { x: 984, y: 578 }, { x: 1079, y: 650 } ],
+        meeting: [ { x: 104, y: 589 }, { x: 240, y: 638 }, { x: 376, y: 589 } ],
         office:  [ { x: 548, y: 300 } ]
       };
 
       var MEETING_SPOTS = {
-        heuang:    { x: 240, y: 528 },
-        kurimanju: { x: 182, y: 528 },
-        shisa:     { x: 298, y: 528 },
-        chiikawa:  { x: 182, y: 628 },
-        hachiware: { x: 240, y: 628 },
-        momonga:   { x: 298, y: 628 },
-        kani:      { x: 372, y: 574 }
+        heuang:    { x: 240, y: 520 },
+        kurimanju: { x: 182, y: 520 },
+        shisa:     { x: 298, y: 520 },
+        chiikawa:  { x: 182, y: 638 },
+        hachiware: { x: 240, y: 638 },
+        momonga:   { x: 298, y: 638 },
+        kani:      { x: 376, y: 589 }
       };
 
       var LOC_LABEL = { exec: '대표실', desk: '사무실', office: '사무실', cafe: '카페', lounge: '휴게실', meeting: '회의실' };
@@ -1976,7 +1976,7 @@
       var WALK_SPEED = 125; /* design px per second (calm stroll) */
       var PATH_NODES = {
         /* 대표실 (exec) */
-        home_heuang: [236, 338], e_h1: [236, 386], e_h2: [350, 408], e_in: [418, 404],
+        home_heuang: [236, 266], e_h1: [332, 264], e_h2: [350, 408], e_in: [418, 404],
         d_exec: [440, 378],
         /* 사무실 (office) */
         o_exec: [482, 380], o_a: [500, 380], o_l1: [540, 322], o_l2: [540, 466],
@@ -1990,18 +1990,19 @@
         mt_108: [108, 486], mt_182: [182, 486], mt_240: [240, 486], mt_298: [298, 486],
         mt_364: [364, 486], mt_372: [372, 486],
         mb_182: [182, 662], mb_240: [240, 662], mb_298: [298, 662], mb_364: [364, 662],
-        meet_heuang: [240, 528], meet_kurimanju: [182, 528], meet_shisa: [298, 528],
-        meet_chiikawa: [182, 628], meet_hachiware: [240, 628], meet_momonga: [298, 628],
-        meet_kani: [372, 574],
-        roam_meeting_0: [108, 574], roam_meeting_1: [240, 632], roam_meeting_2: [372, 574],
+        meet_heuang: [240, 520], meet_kurimanju: [182, 520], meet_shisa: [298, 520],
+        meet_chiikawa: [182, 638], meet_hachiware: [240, 638], meet_momonga: [298, 638],
+        meet_kani: [376, 589],
+        roam_meeting_0: [104, 589], roam_meeting_1: [240, 638], roam_meeting_2: [376, 589],
         /* 카페 (cafe) */
         d_cafe: [664, 486], c_in: [650, 518], c_a: [560, 540], c_b: [548, 610],
         c_c: [640, 530], c_d: [672, 552], c_e: [712, 565], c_f: [716, 645],
-        roam_cafe_0: [704, 606], roam_cafe_1: [590, 630], roam_cafe_2: [716, 664],
+        roam_cafe_0: [594, 605], roam_cafe_1: [678, 605], roam_cafe_2: [528, 596],
         /* 휴게실 (lounge) */
         d_lounge: [808, 486], l_in: [820, 520], l_a: [820, 640], l_t1: [832, 507],
         l_t2: [1050, 507], l_t3: [1030, 585], l_t4: [995, 588], l_t5: [1052, 560],
-        roam_lounge_0: [990, 612], roam_lounge_1: [905, 640], roam_lounge_2: [1052, 584]
+        l_s1: [880, 600],
+        roam_lounge_0: [880, 578], roam_lounge_1: [984, 578], roam_lounge_2: [1079, 650]
       };
       var PATH_EDGES = [
         /* 대표실 ↔ 사무실 (door d_exec) */
@@ -2014,12 +2015,13 @@
         ['o_l2', 'o_cafe'], ['o_cafe', 'o_lounge'],
         ['o_cafe', 'home_momonga'], ['o_lounge', 'home_kani'], ['o_lounge', 'o_b3'], ['o_b3', 'home_hachiware'],
         /* 카페 ↔ 사무실 (door d_cafe) */
-        ['o_cafe', 'd_cafe'], ['d_cafe', 'c_in'], ['c_in', 'c_a'], ['c_a', 'c_b'], ['c_b', 'roam_cafe_1'],
-        ['c_in', 'c_c'], ['c_c', 'c_d'], ['c_d', 'c_e'], ['c_e', 'c_f'], ['c_f', 'roam_cafe_0'], ['c_f', 'roam_cafe_2'],
+        ['o_cafe', 'd_cafe'], ['d_cafe', 'c_in'], ['c_in', 'c_a'], ['c_a', 'c_b'], ['c_b', 'roam_cafe_0'],
+        ['c_in', 'c_c'], ['c_c', 'c_d'], ['c_d', 'c_e'], ['c_e', 'c_f'], ['c_f', 'roam_cafe_1'], ['c_a', 'roam_cafe_2'],
         /* 휴게실 ↔ 사무실 (door d_lounge) */
-        ['o_lounge', 'd_lounge'], ['d_lounge', 'l_in'], ['l_in', 'l_a'], ['l_a', 'roam_lounge_1'],
-        ['l_in', 'l_t1'], ['l_t1', 'l_t2'], ['l_t2', 'l_t3'], ['l_t3', 'l_t4'], ['l_t4', 'roam_lounge_0'],
-        ['l_t2', 'l_t5'], ['l_t5', 'roam_lounge_2'],
+        ['o_lounge', 'd_lounge'], ['d_lounge', 'l_in'], ['l_in', 'l_a'], ['l_in', 'l_t1'],
+        ['l_t1', 'l_t2'], ['l_t2', 'l_t3'], ['l_t3', 'l_t4'], ['l_t2', 'l_t5'],
+        ['l_a', 'l_s1'], ['l_s1', 'roam_lounge_0'],
+        ['l_t4', 'roam_lounge_1'], ['l_t5', 'roam_lounge_2'],
         /* 회의실 (meeting) */
         ['m_in', 'mt_372'], ['mt_372', 'mt_364'], ['mt_364', 'mt_298'], ['mt_298', 'mt_240'],
         ['mt_240', 'mt_182'], ['mt_182', 'mt_108'],

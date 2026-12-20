@@ -1625,7 +1625,17 @@
     .cal-dhead { display: flex; align-items: center; gap: 4px; line-height: 1; }
     .cal-dnum { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-dim); }
     .cal-cell.is-today .cal-dnum { color: #7dd3fc; }
+    .cal-cell.is-sun .cal-dnum,
+    .cal-cell.is-holiday .cal-dnum { color: #fda4af; }
     .cal-cell.is-selected .cal-dnum { color: #f4faff; }
+    .cal-hol {
+      display: block; min-width: 0; max-width: 100%;
+      font-size: 10px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em;
+      padding: 2px 5px; border-radius: 6px;
+      color: #fecdd3; background: rgba(244, 63, 94, .16); border: 1px solid rgba(244, 63, 94, .42);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cal-cell.is-selected .cal-hol { color: #fff1f2; background: rgba(244, 63, 94, .3); border-color: rgba(253, 164, 175, .7); }
     .cal-today-tag {
       font-size: 9px; font-weight: 800; letter-spacing: .01em;
       padding: 1px 5px; border-radius: 999px;
@@ -1648,6 +1658,7 @@
     .cal-cat--meet     { --cal-c: #f472b6; --cal-bg: rgba(244, 114, 182, .14); --cal-bd: rgba(244, 114, 182, .4);  --cal-tx: #f9a8d4; }
     .cal-cat--office   { --cal-c: #fbbf24; --cal-bg: rgba(251, 191, 36, .13);  --cal-bd: rgba(251, 191, 36, .4);  --cal-tx: #fcd34d; }
     .cal-chip { background: var(--cal-bg); border-color: var(--cal-bd); color: var(--cal-tx); }
+    .cal-leg--holiday { --cal-c: #fb7185; }
 
     .cal-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; padding: 0 2px; }
     .cal-leg { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-dim); }
@@ -1663,6 +1674,15 @@
     .cal-sel-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--text-faint); }
     .cal-sel-head h3 { margin: 2px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
     .cal-sel-head p { margin: 2px 0 0; font-size: 12px; color: var(--text-faint); }
+    .cal-sel-holiday {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 9px 11px; border-radius: 12px;
+      font-size: 12.5px; font-weight: 800; line-height: 1.35;
+      color: #fecdd3; background: rgba(244, 63, 94, .14); border: 1px solid rgba(244, 63, 94, .4);
+    }
+    .cal-sel-holiday[hidden] { display: none; }
+    .cal-sel-holiday-flag { font-family: var(--emoji); font-size: 14px; line-height: 1; }
+    .cal-sel-holiday-note { flex-basis: 100%; font-size: 11px; font-weight: 600; color: #fda4af; }
 
     .cal-events { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 2px; }
     .cal-empty { text-align: center; padding: 18px 10px; border: 1px dashed rgba(125, 170, 255, .22); border-radius: 14px; color: var(--text-faint); font-size: 12.5px; }
@@ -2375,7 +2395,7 @@
             <span class="chat-title-ico" aria-hidden="true">📅</span>
             <div>
               <h2 id="calTitle">캘린더</h2>
-              <p class="cal-sub">비서실 식구들과 함께 쓰는 월간 일정 — 날짜를 누르고 그날 일정을 적어 두세요.</p>
+              <p class="cal-sub">비서실 식구들과 함께 쓰는 월간 일정 — 날짜를 누르고 그날 일정을 적어 두세요. 한국 공휴일은 빨간 날로 함께 표시돼요.</p>
             </div>
           </div>
           <div class="cal-head-right">
@@ -2404,6 +2424,7 @@
               <span class="cal-leg cal-cat--school"><i aria-hidden="true"></i>학교</span>
               <span class="cal-leg cal-cat--meet"><i aria-hidden="true"></i>약속</span>
               <span class="cal-leg cal-cat--office"><i aria-hidden="true"></i>비서실</span>
+              <span class="cal-leg cal-leg--holiday"><i aria-hidden="true"></i>공휴일</span>
             </div>
           </div>
 
@@ -2413,6 +2434,7 @@
               <h3 id="calSelLabel">–</h3>
               <p id="calSelSub"></p>
             </div>
+            <div class="cal-sel-holiday" id="calSelHoliday" role="status" hidden></div>
             <div class="cal-events" id="calEvents" aria-live="polite"></div>
 
             <form class="cal-form" id="calForm" autocomplete="off" novalidate>
@@ -4066,6 +4088,122 @@
       }
       function calCatKey(cat) { return CAL_CATS[cat] ? CAL_CATS[cat].key : 'personal'; }
 
+      /* ---------- 대한민국 공휴일 (정적 데이터 · office_calendar 일정과 분리, 수정·삭제 대상 아님) ----------
+         출처: 우주항공청 월력요항(2026년·2027년), 「관공서의 공휴일에 관한 규정」,
+         인사혁신처 보도자료(2026-04-29, 노동절·제헌절 공휴일 지정),
+         한국천문연구원 달력자료(2025년, 2028년 잠정). 2028년은 월력요항 발표 전 잠정치. */
+      var KR_HOLIDAYS = (function () {
+        var map = {};
+        function add(k, name, opt) {
+          opt = opt || {};
+          map[k] = {
+            name: name,
+            full: opt.full || name,
+            forName: opt.forName || '',
+            tentative: !!opt.tentative
+          };
+        }
+        function addT(k, name, opt) {
+          opt = opt || {};
+          opt.tentative = true;
+          add(k, name, opt);
+        }
+        /* 2025년 */
+        add('2025-01-01', '신정');
+        add('2025-01-27', '임시공휴일', { full: '임시공휴일 (설 연휴)' });
+        add('2025-01-28', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        add('2025-01-29', '설날');
+        add('2025-01-30', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        add('2025-03-01', '삼일절');
+        add('2025-03-03', '대체공휴일', { forName: '삼일절' });
+        add('2025-05-05', '어린이날', { full: '어린이날 · 부처님오신날' });
+        add('2025-05-06', '대체공휴일', { forName: '어린이날' });
+        add('2025-06-03', '대통령선거일', { full: '제21대 대통령선거일' });
+        add('2025-06-06', '현충일');
+        add('2025-08-15', '광복절');
+        add('2025-10-03', '개천절');
+        add('2025-10-05', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        add('2025-10-06', '추석');
+        add('2025-10-07', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        add('2025-10-08', '대체공휴일', { forName: '추석' });
+        add('2025-10-09', '한글날');
+        add('2025-12-25', '성탄절');
+        /* 2026년 */
+        add('2026-01-01', '신정');
+        add('2026-02-16', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        add('2026-02-17', '설날');
+        add('2026-02-18', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        add('2026-03-01', '삼일절');
+        add('2026-03-02', '대체공휴일', { forName: '삼일절' });
+        add('2026-05-01', '노동절');
+        add('2026-05-05', '어린이날');
+        add('2026-05-24', '부처님오신날');
+        add('2026-05-25', '대체공휴일', { forName: '부처님오신날' });
+        add('2026-06-03', '지방선거일', { full: '제9회 전국동시지방선거일' });
+        add('2026-06-06', '현충일');
+        add('2026-07-17', '제헌절');
+        add('2026-08-15', '광복절');
+        add('2026-08-17', '대체공휴일', { forName: '광복절' });
+        add('2026-09-24', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        add('2026-09-25', '추석');
+        add('2026-09-26', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        add('2026-10-03', '개천절');
+        add('2026-10-05', '대체공휴일', { forName: '개천절' });
+        add('2026-10-09', '한글날');
+        add('2026-12-25', '성탄절');
+        /* 2027년 */
+        add('2027-01-01', '신정');
+        add('2027-02-06', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        add('2027-02-07', '설날');
+        add('2027-02-08', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        add('2027-02-09', '대체공휴일', { forName: '설날' });
+        add('2027-03-01', '삼일절');
+        add('2027-05-01', '노동절');
+        add('2027-05-03', '대체공휴일', { forName: '노동절' });
+        add('2027-05-05', '어린이날');
+        add('2027-05-13', '부처님오신날');
+        add('2027-06-06', '현충일');
+        add('2027-07-17', '제헌절');
+        add('2027-07-19', '대체공휴일', { forName: '제헌절' });
+        add('2027-08-15', '광복절');
+        add('2027-08-16', '대체공휴일', { forName: '광복절' });
+        add('2027-09-14', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        add('2027-09-15', '추석');
+        add('2027-09-16', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        add('2027-10-03', '개천절');
+        add('2027-10-04', '대체공휴일', { forName: '개천절' });
+        add('2027-10-09', '한글날');
+        add('2027-10-11', '대체공휴일', { forName: '한글날' });
+        add('2027-12-25', '성탄절');
+        add('2027-12-27', '대체공휴일', { forName: '성탄절' });
+        /* 2028년 (월력요항 발표 전 · 한국천문연구원 달력자료 기준 잠정) */
+        addT('2028-01-01', '신정');
+        addT('2028-01-26', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        addT('2028-01-27', '설날');
+        addT('2028-01-28', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        addT('2028-03-01', '삼일절');
+        addT('2028-04-12', '국회의원선거일');
+        addT('2028-05-01', '노동절');
+        addT('2028-05-02', '부처님오신날');
+        addT('2028-05-05', '어린이날');
+        addT('2028-06-06', '현충일');
+        addT('2028-07-17', '제헌절');
+        addT('2028-08-15', '광복절');
+        addT('2028-10-02', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        addT('2028-10-03', '추석·개천절', { full: '추석 · 개천절' });
+        addT('2028-10-04', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        addT('2028-10-05', '대체공휴일', { forName: '추석' });
+        addT('2028-10-09', '한글날');
+        addT('2028-12-25', '성탄절');
+        return map;
+      })();
+      function krHoliday(dateKey) { return KR_HOLIDAYS[dateKey] || null; }
+      function krHolidayTitle(h) {
+        if (!h) return '';
+        var s = (h.name === '대체공휴일' && h.forName) ? '대체공휴일(' + h.forName + ')' : (h.full || h.name);
+        return s;
+      }
+
       function calSortRows() {
         calState.events.sort(function (a, b) {
           var da = a.event_date || '', db2 = b.event_date || '';
@@ -4242,14 +4380,23 @@
           var isOther = cm !== m;
           var isToday = k === todayKey;
           var isSel = k === calState.selected;
-          var cls = 'cal-cell' + (isOther ? ' is-other' : '') + (isToday ? ' is-today' : '') + (isSel ? ' is-selected' : '');
-          var aria = (cm + 1) + '월 ' + cd + '일 ' + CAL_DOW[dObj.getDay()] + '요일' + (evs.length ? ', 일정 ' + evs.length + '개' : ', 일정 없음');
+          var dow = dObj.getDay();
+          var hol = krHoliday(k);
+          var cls = 'cal-cell' + (isOther ? ' is-other' : '') + (dow === 0 ? ' is-sun' : '') + (hol ? ' is-holiday' : '') + (isToday ? ' is-today' : '') + (isSel ? ' is-selected' : '');
+          var aria = (cm + 1) + '월 ' + cd + '일 ' + CAL_DOW[dow] + '요일' + (hol ? ', 공휴일 ' + krHolidayTitle(hol) : '') + (evs.length ? ', 일정 ' + evs.length + '개' : ', 일정 없음');
           var children = [
             el('span', { class: 'cal-dhead' },
               el('span', { class: 'cal-dnum', text: String(cd) }),
               isToday ? el('span', { class: 'cal-today-tag', text: '오늘' }) : null
             )
           ];
+          if (hol) {
+            children.push(el('span', {
+              class: 'cal-hol',
+              title: krHolidayTitle(hol) + ' 공휴일' + (hol.tentative ? ' · 2028년 잠정' : ''),
+              text: hol.name
+            }));
+          }
           if (evs.length) {
             var chips = el('span', { class: 'cal-chips' });
             evs.slice(0, 2).forEach(function (e) {
@@ -4357,6 +4504,24 @@
         if (titleEl) titleEl.textContent = (p.m + 1) + '월 ' + p.d + '일 (' + CAL_DOW[dObj.getDay()] + ')';
         var subEl = $('#calSelSub');
         if (subEl) subEl.textContent = p.y + '년' + (rel ? ' · ' + rel : '') + ' · 일정 ' + evs.length + '개';
+
+        var hol = krHoliday(sel);
+        var holBox = $('#calSelHoliday');
+        if (holBox) {
+          if (hol) {
+            var holDetail = hol.full + (hol.forName ? ' (' + hol.forName + ')' : '');
+            var holKids = [
+              el('span', { class: 'cal-sel-holiday-flag', 'aria-hidden': 'true', text: '🇰🇷' }),
+              el('span', { text: '공휴일 · ' + holDetail })
+            ];
+            if (hol.tentative) holKids.push(el('span', { class: 'cal-sel-holiday-note', text: '2028년 공휴일은 월력요항 발표 전 잠정 일정이에요.' }));
+            holBox.hidden = false;
+            holBox.replaceChildren.apply(holBox, holKids);
+          } else {
+            holBox.hidden = true;
+            holBox.replaceChildren();
+          }
+        }
 
         if (!calState.loaded) {
           box.replaceChildren(el('div', { class: 'cal-empty', text: '일정을 불러오는 중…' }));

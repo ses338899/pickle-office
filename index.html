@@ -159,6 +159,25 @@
     .sound-toggle.is-off .ico-on { display: none; }
     .sound-toggle.is-off .ico-off { display: block; }
 
+    .weather-pill {
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(125, 211, 252, .36);
+      background: rgba(125, 211, 252, .10);
+      color: #e0f2fe;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: color .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .weather-pill:hover { border-color: rgba(125, 211, 252, .65); background: rgba(125, 211, 252, .18); }
+    .weather-pill:focus-visible { outline: 2px solid rgba(125, 211, 252, .6); outline-offset: 2px; }
+    .weather-pill.is-loading { color: var(--text-dim); }
+    .weather-pill.is-error { color: #fca5a5; border-color: rgba(248, 113, 113, .35); background: rgba(248, 113, 113, .08); }
+
     .members { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .member {
       display: inline-flex; align-items: center; gap: 7px;
@@ -445,6 +464,38 @@
     .cloud.c3 { animation-duration: 52s; animation-delay: -22s; }
     .cloud.c4 { animation-duration: 64s; animation-delay: -6s; }
     .lamp-lit { opacity: var(--lamp-op); transition: opacity .5s ease; pointer-events: none; }
+
+    /* live weather overlays inside the panoramic window (Open-Meteo) */
+    .wx-layer { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+    .floorplan[data-weather="cloudy"] .wx-clouds,
+    .floorplan[data-weather="rain"] .wx-clouds,
+    .floorplan[data-weather="snow"] .wx-clouds { opacity: 1; }
+    .floorplan[data-weather="cloudy"] .wx-tint { opacity: .46; }
+    .floorplan[data-weather="rain"] .wx-tint { opacity: .66; }
+    .floorplan[data-weather="snow"] .wx-tint { opacity: .5; }
+    .floorplan[data-weather="rain"] .wx-rain,
+    .floorplan[data-weather="snow"] .wx-snow { opacity: 1; }
+    .floorplan[data-weather="cloudy"] .stars,
+    .floorplan[data-weather="rain"] .stars,
+    .floorplan[data-weather="snow"] .stars { opacity: calc(var(--star-op) * .2); }
+    .floorplan[data-weather="cloudy"] .clouds,
+    .floorplan[data-weather="rain"] .clouds,
+    .floorplan[data-weather="snow"] .clouds { opacity: max(var(--cloud-op), .55); }
+    .floorplan[data-weather="cloudy"] .moon-g,
+    .floorplan[data-weather="rain"] .moon-g,
+    .floorplan[data-weather="snow"] .moon-g { opacity: calc(var(--moon-op) * .3); }
+    .floorplan[data-weather="clear"] .wx-layer { opacity: 0; }
+    .wx-cloud { animation: wxCloudDrift 26s ease-in-out infinite alternate; }
+    .wx-cloud.wc2 { animation-duration: 34s; animation-delay: -9s; }
+    .wx-cloud.wc3 { animation-duration: 30s; animation-delay: -17s; }
+    .wx-cloud.wc4 { animation-duration: 38s; animation-delay: -5s; }
+    .wx-cloud.wc5 { animation-duration: 24s; animation-delay: -13s; }
+    .wx-cloud.wc6 { animation-duration: 32s; animation-delay: -21s; }
+    .wx-drop { animation: wxRainFall 1.15s linear infinite; }
+    .wx-flake { animation: wxSnowFall 5.5s linear infinite; }
+    @keyframes wxCloudDrift { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+    @keyframes wxRainFall { from { transform: translateY(-118px); } to { transform: translateY(118px); } }
+    @keyframes wxSnowFall { from { transform: translateY(-116px); } to { transform: translateY(116px); } }
 
     /* window strip */
     .window-strip {
@@ -1461,6 +1512,7 @@
         </span>
       </a>
       <div class="topbar-right">
+        <button type="button" class="weather-pill" id="weatherPill" data-city="seoul" aria-live="polite" title="실시간 날씨 — 눌러서 도시 바꾸기 (서울 → 대전 → 논산 → 부산)" aria-label="실시간 날씨">⏳ 날씨 확인 중… · 서울</button>
         <div id="conn" class="conn conn--checking" role="status" aria-live="polite" title="비서실 서버 연결 상태">
           <span class="conn-dot" aria-hidden="true"></span>
           <span id="conn-label">연결 확인 중</span>
@@ -1545,7 +1597,7 @@
         <span class="time-note" id="timeNote"></span>
       </div>
 
-      <div class="floorplan" id="room" data-time="night" data-active="all" data-active-room="" data-hover="" data-meeting="off">
+      <div class="floorplan" id="room" data-time="night" data-active="all" data-active-room="" data-hover="" data-meeting="off" data-weather="clear">
         <div class="floor-scroll" id="floorScroll">
           <div class="floor-inner" id="floorInner">
             <!-- shared svg defs (patterns / gradients used by the floorplan) -->
@@ -1639,6 +1691,11 @@
       <stop offset="0" class="stop-haze" stop-opacity="0"/>
       <stop offset="1" class="stop-haze" stop-opacity=".5"/>
     </linearGradient>
+    <linearGradient id="wxOvercast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5b75"/>
+      <stop offset=".55" stop-color="#8fa3be"/>
+      <stop offset="1" stop-color="#d7e0ec"/>
+    </linearGradient>
     <radialGradient id="sunWarm" cx=".5" cy=".5" r=".5">
       <stop offset="0" stop-color="#ffe7b0" stop-opacity=".92"/>
       <stop offset=".55" stop-color="#ffb46b" stop-opacity=".34"/>
@@ -1694,6 +1751,16 @@
     <g class="clouds">
       <g class="cloud"><ellipse cx="90" cy="40" rx="34" ry="11" fill="#ffffff"/><ellipse cx="72" cy="42" rx="20" ry="8" fill="#ffffff"/><ellipse cx="110" cy="42" rx="22" ry="8.5" fill="#ffffff"/><ellipse cx="88" cy="33" rx="18" ry="10" fill="#ffffff"/></g><g class="cloud c2"><ellipse cx="330" cy="30" rx="28.9" ry="9.3" fill="#ffffff"/><ellipse cx="314.7" cy="31.7" rx="17" ry="6.8" fill="#ffffff"/><ellipse cx="347" cy="31.7" rx="18.7" ry="7.2" fill="#ffffff"/><ellipse cx="328.3" cy="24.1" rx="15.3" ry="8.5" fill="#ffffff"/></g><g class="cloud c3"><ellipse cx="610" cy="44" rx="32.3" ry="10.4" fill="#ffffff"/><ellipse cx="592.9" cy="45.9" rx="19" ry="7.6" fill="#ffffff"/><ellipse cx="629" cy="45.9" rx="20.9" ry="8.1" fill="#ffffff"/><ellipse cx="608.1" cy="37.4" rx="17.1" ry="9.5" fill="#ffffff"/></g><g class="cloud c4"><ellipse cx="900" cy="30" rx="27.2" ry="8.8" fill="#ffffff"/><ellipse cx="885.6" cy="31.6" rx="16" ry="6.4" fill="#ffffff"/><ellipse cx="916" cy="31.6" rx="17.6" ry="6.8" fill="#ffffff"/><ellipse cx="898.4" cy="24.4" rx="14.4" ry="8" fill="#ffffff"/></g>
     </g>
+    <!-- live weather overlays: cloudy/rain/snow (toggled by .floorplan[data-weather]) -->
+    <rect class="wx-layer wx-tint" x="14" y="12" width="1124" height="106" fill="url(#wxOvercast)"/>
+    <g class="wx-layer wx-clouds" aria-hidden="true">
+      <g class="wx-cloud wc1" opacity=".9"><ellipse cx="130" cy="42" rx="52" ry="16" fill="#f4f8ff"/><ellipse cx="101.4" cy="46.0" rx="32.2" ry="12.5" fill="#e8effa"/><ellipse cx="160.2" cy="45.5" rx="34.3" ry="11.8" fill="#e8effa"/><ellipse cx="124.8" cy="33.2" rx="27.0" ry="13.1" fill="#fbfdff"/></g>
+      <g class="wx-cloud wc2" opacity=".9"><ellipse cx="372" cy="66" rx="46" ry="14" fill="#f4f8ff"/><ellipse cx="346.7" cy="69.5" rx="28.5" ry="10.9" fill="#e8effa"/><ellipse cx="398.7" cy="69.1" rx="30.4" ry="10.4" fill="#e8effa"/><ellipse cx="367.4" cy="58.3" rx="23.9" ry="11.5" fill="#fbfdff"/></g>
+      <g class="wx-cloud wc3" opacity=".9"><ellipse cx="640" cy="36" rx="58" ry="17" fill="#f4f8ff"/><ellipse cx="608.1" cy="40.2" rx="36.0" ry="13.3" fill="#e8effa"/><ellipse cx="673.6" cy="39.7" rx="38.3" ry="12.6" fill="#e8effa"/><ellipse cx="634.2" cy="26.6" rx="30.2" ry="13.9" fill="#fbfdff"/></g>
+      <g class="wx-cloud wc4" opacity=".9"><ellipse cx="918" cy="62" rx="50" ry="15" fill="#f4f8ff"/><ellipse cx="890.5" cy="65.8" rx="31.0" ry="11.7" fill="#e8effa"/><ellipse cx="947.0" cy="65.3" rx="33.0" ry="11.1" fill="#e8effa"/><ellipse cx="913.0" cy="53.8" rx="26.0" ry="12.3" fill="#fbfdff"/></g>
+      <g class="wx-cloud wc5" opacity=".9"><ellipse cx="1060" cy="36" rx="40" ry="13" fill="#f4f8ff"/><ellipse cx="1038.0" cy="39.2" rx="24.8" ry="10.1" fill="#e8effa"/><ellipse cx="1083.2" cy="38.9" rx="26.4" ry="9.6" fill="#e8effa"/><ellipse cx="1056.0" cy="28.9" rx="20.8" ry="10.7" fill="#fbfdff"/></g>
+      <g class="wx-cloud wc6" opacity=".9"><ellipse cx="520" cy="68" rx="34" ry="11" fill="#f4f8ff"/><ellipse cx="501.3" cy="70.8" rx="21.1" ry="8.6" fill="#e8effa"/><ellipse cx="539.7" cy="70.4" rx="22.4" ry="8.1" fill="#e8effa"/><ellipse cx="516.6" cy="62.0" rx="17.7" ry="9.0" fill="#fbfdff"/></g>
+    </g>
     <g class="sky-far v-far">
       <rect x="15" y="83" width="53" height="35" rx="3"/><rect x="74" y="70" width="37" height="48" rx="3"/><rect x="116" y="70" width="51" height="48" rx="3"/><rect x="170" y="66" width="52" height="52" rx="3"/><rect x="228" y="50" width="34" height="68" rx="3"/><rect x="265" y="87" width="51" height="31" rx="3"/><rect x="323" y="73" width="43" height="45" rx="3"/><rect x="369" y="58" width="57" height="60" rx="3"/><rect x="432" y="72" width="59" height="46" rx="3"/><rect x="494" y="57" width="39" height="61" rx="3"/><rect x="535" y="81" width="41" height="37" rx="3"/><rect x="583" y="74" width="51" height="44" rx="3"/><rect x="637" y="80" width="59" height="38" rx="3"/><rect x="698" y="72" width="35" height="46" rx="3"/><rect x="738" y="76" width="36" height="42" rx="3"/><rect x="776" y="44" width="55" height="74" rx="3"/><rect x="834" y="86" width="42" height="32" rx="3"/><rect x="880" y="76" width="42" height="42" rx="3"/><rect x="926" y="59" width="38" height="59" rx="3"/><rect x="966" y="53" width="51" height="65" rx="3"/><rect x="1022" y="73" width="57" height="45" rx="3"/><rect x="1084" y="81" width="37" height="37" rx="3"/><rect x="1125" y="81" width="12" height="37" rx="3"/>
     </g>
@@ -1706,6 +1773,79 @@
     </g>
     <g class="win-dots-near win-dots">
       <rect x="21" y="86" width="61" height="33" rx="2"/><rect x="100" y="102" width="61" height="17" rx="2"/><rect x="178" y="95" width="59" height="24" rx="2"/><rect x="259" y="78" width="54" height="41" rx="2"/><rect x="335" y="81" width="42" height="38" rx="2"/><rect x="392" y="81" width="42" height="38" rx="2"/><rect x="457" y="101" width="41" height="18" rx="2"/><rect x="523" y="88" width="42" height="31" rx="2"/><rect x="582" y="80" width="33" height="39" rx="2"/><rect x="629" y="74" width="40" height="45" rx="2"/><rect x="684" y="71" width="43" height="48" rx="2"/><rect x="745" y="84" width="39" height="35" rx="2"/><rect x="805" y="85" width="47" height="34" rx="2"/><rect x="880" y="73" width="50" height="46" rx="2"/><rect x="955" y="101" width="59" height="18" rx="2"/><rect x="1038" y="80" width="60" height="39" rx="2"/><rect x="1112" y="73" width="21" height="46" rx="2"/>
+    </g>
+    <!-- live weather precipitation (rain streaks / snowflakes) -->
+    <g class="wx-layer wx-rain" aria-hidden="true">
+      <line class="wx-drop" x1="35.3" y1="10.6" x2="30.8" y2="27.9" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.45s;animation-delay:-0.83s"/>
+      <line class="wx-drop" x1="78.3" y1="11.7" x2="73.8" y2="27.9" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:0.95s;animation-delay:-0.04s"/>
+      <line class="wx-drop" x1="127.0" y1="4.9" x2="122.5" y2="34.5" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.13s;animation-delay:-1.19s"/>
+      <line class="wx-drop" x1="160.6" y1="3.2" x2="156.1" y2="20.9" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.43s;animation-delay:-1.34s"/>
+      <line class="wx-drop" x1="213.2" y1="4.1" x2="208.7" y2="20.7" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.72" style="animation-duration:1.15s;animation-delay:-0.30s"/>
+      <line class="wx-drop" x1="256.8" y1="4.2" x2="252.3" y2="23.8" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:0.87s;animation-delay:-0.55s"/>
+      <line class="wx-drop" x1="293.0" y1="9.4" x2="288.5" y2="25.6" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:1.18s;animation-delay:-1.09s"/>
+      <line class="wx-drop" x1="343.2" y1="3.5" x2="338.7" y2="23.8" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:0.92s;animation-delay:-1.19s"/>
+      <line class="wx-drop" x1="379.8" y1="2.4" x2="375.3" y2="24.5" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:0.93s;animation-delay:-0.53s"/>
+      <line class="wx-drop" x1="431.1" y1="4.5" x2="426.6" y2="21.9" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.38s;animation-delay:-0.53s"/>
+      <line class="wx-drop" x1="463.7" y1="15.7" x2="459.2" y2="35.1" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.29s;animation-delay:-0.54s"/>
+      <line class="wx-drop" x1="517.7" y1="3.5" x2="513.2" y2="22.0" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:1.31s;animation-delay:-0.46s"/>
+      <line class="wx-drop" x1="555.5" y1="5.8" x2="551.0" y2="34.7" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.72" style="animation-duration:1.27s;animation-delay:-0.70s"/>
+      <line class="wx-drop" x1="599.0" y1="11.0" x2="594.5" y2="39.9" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:1.26s;animation-delay:-1.04s"/>
+      <line class="wx-drop" x1="641.8" y1="6.9" x2="637.3" y2="30.6" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:1.12s;animation-delay:-1.39s"/>
+      <line class="wx-drop" x1="688.0" y1="4.7" x2="683.5" y2="22.4" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.21s;animation-delay:-1.26s"/>
+      <line class="wx-drop" x1="728.6" y1="4.2" x2="724.1" y2="30.5" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:0.97s;animation-delay:-0.06s"/>
+      <line class="wx-drop" x1="774.8" y1="8.9" x2="770.3" y2="29.6" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:1.00s;animation-delay:-1.14s"/>
+      <line class="wx-drop" x1="816.6" y1="17.0" x2="812.1" y2="41.0" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:0.85s;animation-delay:-0.51s"/>
+      <line class="wx-drop" x1="858.0" y1="4.2" x2="853.5" y2="31.9" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.72" style="animation-duration:0.99s;animation-delay:-1.39s"/>
+      <line class="wx-drop" x1="899.6" y1="9.7" x2="895.1" y2="34.3" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.20s;animation-delay:-0.51s"/>
+      <line class="wx-drop" x1="952.8" y1="8.7" x2="948.3" y2="28.1" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:0.91s;animation-delay:-0.89s"/>
+      <line class="wx-drop" x1="995.0" y1="2.5" x2="990.5" y2="31.8" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.62" style="animation-duration:1.44s;animation-delay:-0.14s"/>
+      <line class="wx-drop" x1="1032.5" y1="10.5" x2="1028.0" y2="39.6" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:0.86s;animation-delay:-1.13s"/>
+      <line class="wx-drop" x1="1073.5" y1="14.6" x2="1069.0" y2="35.1" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.72" style="animation-duration:1.15s;animation-delay:-1.01s"/>
+      <line class="wx-drop" x1="1117.1" y1="9.4" x2="1112.6" y2="35.5" stroke="#bfe0ff" stroke-width="1.6" stroke-linecap="round" opacity="0.5" style="animation-duration:1.21s;animation-delay:-0.46s"/>
+    </g>
+    <g class="wx-layer wx-snow" aria-hidden="true">
+      <circle class="wx-flake" cx="28.4" cy="25.2" r="1.7" fill="#ffffff" opacity="0.65" style="animation-duration:7.94s;animation-delay:-0.79s"/>
+      <circle class="wx-flake" cx="57.8" cy="21.9" r="1.0" fill="#ffffff" opacity="0.65" style="animation-duration:7.70s;animation-delay:-7.47s"/>
+      <circle class="wx-flake" cx="70.3" cy="48.0" r="1.2" fill="#ffffff" opacity="0.8" style="animation-duration:6.93s;animation-delay:-6.72s"/>
+      <circle class="wx-flake" cx="107.7" cy="30.3" r="1.4" fill="#ffffff" opacity="0.65" style="animation-duration:6.55s;animation-delay:-5.20s"/>
+      <circle class="wx-flake" cx="125.5" cy="58.8" r="1.2" fill="#ffffff" opacity="0.8" style="animation-duration:5.81s;animation-delay:-6.69s"/>
+      <circle class="wx-flake" cx="154.8" cy="91.9" r="2.0" fill="#ffffff" opacity="0.92" style="animation-duration:8.33s;animation-delay:-8.01s"/>
+      <circle class="wx-flake" cx="181.5" cy="78.3" r="2.0" fill="#ffffff" opacity="0.65" style="animation-duration:4.96s;animation-delay:-2.07s"/>
+      <circle class="wx-flake" cx="211.5" cy="56.5" r="2.3" fill="#ffffff" opacity="0.65" style="animation-duration:7.83s;animation-delay:-3.86s"/>
+      <circle class="wx-flake" cx="240.0" cy="57.9" r="1.0" fill="#ffffff" opacity="0.65" style="animation-duration:5.50s;animation-delay:-4.23s"/>
+      <circle class="wx-flake" cx="263.2" cy="65.8" r="1.0" fill="#ffffff" opacity="0.8" style="animation-duration:5.85s;animation-delay:-6.97s"/>
+      <circle class="wx-flake" cx="288.1" cy="93.2" r="1.2" fill="#ffffff" opacity="0.8" style="animation-duration:6.60s;animation-delay:-1.31s"/>
+      <circle class="wx-flake" cx="308.1" cy="42.7" r="2.0" fill="#ffffff" opacity="0.92" style="animation-duration:8.33s;animation-delay:-5.62s"/>
+      <circle class="wx-flake" cx="347.9" cy="32.0" r="1.2" fill="#ffffff" opacity="0.92" style="animation-duration:7.64s;animation-delay:-6.12s"/>
+      <circle class="wx-flake" cx="366.6" cy="37.2" r="1.7" fill="#ffffff" opacity="0.92" style="animation-duration:7.65s;animation-delay:-4.60s"/>
+      <circle class="wx-flake" cx="397.4" cy="28.4" r="2.0" fill="#ffffff" opacity="0.92" style="animation-duration:6.51s;animation-delay:-6.39s"/>
+      <circle class="wx-flake" cx="409.9" cy="93.6" r="1.2" fill="#ffffff" opacity="0.65" style="animation-duration:6.32s;animation-delay:-7.96s"/>
+      <circle class="wx-flake" cx="442.7" cy="41.7" r="1.0" fill="#ffffff" opacity="0.8" style="animation-duration:6.48s;animation-delay:-4.47s"/>
+      <circle class="wx-flake" cx="463.7" cy="45.2" r="2.3" fill="#ffffff" opacity="0.92" style="animation-duration:6.82s;animation-delay:-6.56s"/>
+      <circle class="wx-flake" cx="491.1" cy="90.1" r="1.7" fill="#ffffff" opacity="0.8" style="animation-duration:4.64s;animation-delay:-2.52s"/>
+      <circle class="wx-flake" cx="516.1" cy="28.4" r="2.0" fill="#ffffff" opacity="0.65" style="animation-duration:6.23s;animation-delay:-4.92s"/>
+      <circle class="wx-flake" cx="541.8" cy="59.6" r="2.0" fill="#ffffff" opacity="0.65" style="animation-duration:6.96s;animation-delay:-3.89s"/>
+      <circle class="wx-flake" cx="582.3" cy="90.3" r="2.3" fill="#ffffff" opacity="0.8" style="animation-duration:5.21s;animation-delay:-4.63s"/>
+      <circle class="wx-flake" cx="596.4" cy="46.0" r="1.0" fill="#ffffff" opacity="0.92" style="animation-duration:7.54s;animation-delay:-5.49s"/>
+      <circle class="wx-flake" cx="633.9" cy="56.5" r="1.4" fill="#ffffff" opacity="0.8" style="animation-duration:6.98s;animation-delay:-3.28s"/>
+      <circle class="wx-flake" cx="654.6" cy="56.7" r="1.0" fill="#ffffff" opacity="0.8" style="animation-duration:8.02s;animation-delay:-6.04s"/>
+      <circle class="wx-flake" cx="673.3" cy="47.1" r="1.0" fill="#ffffff" opacity="0.65" style="animation-duration:5.06s;animation-delay:-6.64s"/>
+      <circle class="wx-flake" cx="706.7" cy="42.5" r="1.4" fill="#ffffff" opacity="0.92" style="animation-duration:7.67s;animation-delay:-7.00s"/>
+      <circle class="wx-flake" cx="735.8" cy="74.3" r="1.4" fill="#ffffff" opacity="0.65" style="animation-duration:6.19s;animation-delay:-7.77s"/>
+      <circle class="wx-flake" cx="760.3" cy="31.5" r="1.4" fill="#ffffff" opacity="0.92" style="animation-duration:7.58s;animation-delay:-0.48s"/>
+      <circle class="wx-flake" cx="788.1" cy="54.3" r="1.0" fill="#ffffff" opacity="0.92" style="animation-duration:4.77s;animation-delay:-4.86s"/>
+      <circle class="wx-flake" cx="816.3" cy="31.3" r="1.2" fill="#ffffff" opacity="0.65" style="animation-duration:8.18s;animation-delay:-1.58s"/>
+      <circle class="wx-flake" cx="845.8" cy="104.1" r="1.2" fill="#ffffff" opacity="0.92" style="animation-duration:5.42s;animation-delay:-0.61s"/>
+      <circle class="wx-flake" cx="865.6" cy="76.8" r="1.2" fill="#ffffff" opacity="0.8" style="animation-duration:8.12s;animation-delay:-4.29s"/>
+      <circle class="wx-flake" cx="892.2" cy="35.3" r="2.0" fill="#ffffff" opacity="0.8" style="animation-duration:5.14s;animation-delay:-7.61s"/>
+      <circle class="wx-flake" cx="917.6" cy="46.9" r="1.0" fill="#ffffff" opacity="0.92" style="animation-duration:5.37s;animation-delay:-6.49s"/>
+      <circle class="wx-flake" cx="949.3" cy="53.8" r="2.3" fill="#ffffff" opacity="0.65" style="animation-duration:7.31s;animation-delay:-5.95s"/>
+      <circle class="wx-flake" cx="968.3" cy="51.0" r="1.0" fill="#ffffff" opacity="0.92" style="animation-duration:5.61s;animation-delay:-5.01s"/>
+      <circle class="wx-flake" cx="1000.6" cy="85.2" r="1.4" fill="#ffffff" opacity="0.65" style="animation-duration:5.81s;animation-delay:-5.75s"/>
+      <circle class="wx-flake" cx="1025.2" cy="85.1" r="1.4" fill="#ffffff" opacity="0.8" style="animation-duration:7.64s;animation-delay:-2.16s"/>
+      <circle class="wx-flake" cx="1049.1" cy="25.5" r="1.0" fill="#ffffff" opacity="0.92" style="animation-duration:6.76s;animation-delay:-2.22s"/>
+      <circle class="wx-flake" cx="1077.5" cy="69.2" r="2.0" fill="#ffffff" opacity="0.92" style="animation-duration:7.14s;animation-delay:-3.00s"/>
+      <circle class="wx-flake" cx="1110.4" cy="19.9" r="2.0" fill="#ffffff" opacity="0.92" style="animation-duration:4.74s;animation-delay:-7.18s"/>
     </g>
     <!-- glass shine -->
     <path d="M170 12 L268 12 L188 118 L90 118 Z" fill="#ffffff" opacity=".055"/>
@@ -2211,6 +2351,135 @@
         });
 
         setInterval(applyTimeMode, 60000);
+      }
+
+      /* ---------- live weather (Open-Meteo, no API key) ---------- */
+      var WEATHER_KEY = 'office.weatherCity';
+      var WEATHER_REFRESH_MS = 15 * 60 * 1000;
+      var WEATHER_CITIES = [
+        { id: 'seoul',   name: '서울', lat: 37.5665, lon: 126.9780 },
+        { id: 'daejeon', name: '대전', lat: 36.3504, lon: 127.3845 },
+        { id: 'nonsan',  name: '논산', lat: 36.1872, lon: 127.0987 },
+        { id: 'busan',   name: '부산', lat: 35.1796, lon: 129.0756 }
+      ];
+      var weatherState = { city: 'seoul', code: null, temp: null, kind: 'clear', loading: false, error: false, reqSeq: 0 };
+
+      function weatherCityById(id) {
+        for (var i = 0; i < WEATHER_CITIES.length; i++) {
+          if (WEATHER_CITIES[i].id === id || WEATHER_CITIES[i].name === id) return WEATHER_CITIES[i];
+        }
+        return WEATHER_CITIES[0];
+      }
+
+      function weatherKind(code) {
+        code = Number(code);
+        if (!isFinite(code)) return 'clear';
+        if (code === 0 || code === 1) return 'clear';
+        if (code === 2 || code === 3 || code === 45 || code === 48) return 'cloudy';
+        if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) return 'rain';
+        return 'cloudy';
+      }
+
+      function weatherLabel(kind) {
+        if (kind === 'cloudy') return '☁️ 흐림';
+        if (kind === 'rain') return '🌧️ 비';
+        if (kind === 'snow') return '❄️ 눈';
+        return '☀️ 맑음';
+      }
+
+      function applyWeatherVisual(kind) {
+        var room = $('#room');
+        if (room) room.setAttribute('data-weather', kind || 'clear');
+      }
+
+      function renderWeatherPill() {
+        var pill = $('#weatherPill');
+        if (!pill) return;
+        var city = weatherCityById(weatherState.city);
+        pill.setAttribute('data-city', city.id);
+        pill.classList.toggle('is-loading', !!weatherState.loading && weatherState.code === null);
+        pill.classList.toggle('is-error', !!weatherState.error && weatherState.code === null);
+        if (weatherState.code !== null && weatherState.temp !== null) {
+          var t = Math.round(weatherState.temp);
+          if (t === 0) t = 0;
+          pill.textContent = weatherLabel(weatherState.kind) + ' ' + t + '°C · ' + city.name;
+          pill.title = '실시간 날씨 · ' + city.name + ' (Open-Meteo)' + (weatherState.error ? ' — 갱신 실패, 마지막 확인값' : '') + ' — 눌러서 도시 바꾸기';
+        } else if (weatherState.error) {
+          pill.textContent = '⚠️ 날씨 확인 실패 · ' + city.name;
+          pill.title = '날씨를 불러오지 못했어요 — 눌러서 다른 도시로 바꾸거나 잠시 후 다시 시도해 주세요';
+        } else {
+          pill.textContent = '⏳ 날씨 확인 중… · ' + city.name;
+          pill.title = '실시간 날씨를 불러오는 중 — 눌러서 도시 바꾸기 (서울 → 대전 → 논산 → 부산)';
+        }
+      }
+
+      function fetchWeather() {
+        var city = weatherCityById(weatherState.city);
+        var seq = ++weatherState.reqSeq;
+        weatherState.loading = true;
+        weatherState.error = false;
+        if (weatherState.code === null) renderWeatherPill();
+        var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat.toFixed(4)
+          + '&longitude=' + city.lon.toFixed(4)
+          + '&current=temperature_2m,weather_code&timezone=Asia%2FSeoul';
+        if (typeof window.fetch !== 'function') {
+          weatherState.loading = false; weatherState.error = true; renderWeatherPill(); return;
+        }
+        fetch(url, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (seq !== weatherState.reqSeq) return;
+            var cur = data && data.current;
+            var temp = cur ? Number(cur.temperature_2m) : NaN;
+            var code = cur ? Number(cur.weather_code) : NaN;
+            if (!isFinite(temp) || !isFinite(code)) throw new Error('invalid weather payload');
+            weatherState.temp = temp;
+            weatherState.code = code;
+            weatherState.kind = weatherKind(code);
+            weatherState.loading = false;
+            weatherState.error = false;
+            applyWeatherVisual(weatherState.kind);
+            renderWeatherPill();
+          })
+          .catch(function () {
+            if (seq !== weatherState.reqSeq) return;
+            weatherState.loading = false;
+            weatherState.error = true;
+            if (weatherState.code === null) applyWeatherVisual('clear');
+            renderWeatherPill();
+          });
+      }
+
+      function setWeatherCity(id) {
+        var city = weatherCityById(id);
+        weatherState.city = city.id;
+        try { localStorage.setItem(WEATHER_KEY, city.id); } catch (err) {}
+        weatherState.code = null; weatherState.temp = null; weatherState.kind = 'clear'; weatherState.error = false;
+        applyWeatherVisual('clear');
+        renderWeatherPill();
+        fetchWeather();
+      }
+
+      function initWeather() {
+        var saved = null;
+        try { saved = localStorage.getItem(WEATHER_KEY); } catch (err) {}
+        weatherState.city = weatherCityById(saved || 'seoul').id;
+        applyWeatherVisual('clear');
+        renderWeatherPill();
+        var pill = $('#weatherPill');
+        if (pill) pill.addEventListener('click', function () {
+          var idx = 0;
+          for (var i = 0; i < WEATHER_CITIES.length; i++) if (WEATHER_CITIES[i].id === weatherState.city) idx = i;
+          var next = WEATHER_CITIES[(idx + 1) % WEATHER_CITIES.length];
+          setWeatherCity(next.id);
+          toast(next.name + ' 날씨로 바꿨어요.');
+        });
+        fetchWeather();
+        setInterval(fetchWeather, WEATHER_REFRESH_MS);
       }
 
       /* ---------- sound (Web Audio, plays on user gesture) ---------- */
@@ -3891,6 +4160,7 @@
         updateCounter();
 
         initTime();
+        initWeather();
         initSound();
         initUnit();
 

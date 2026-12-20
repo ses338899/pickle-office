@@ -1130,6 +1130,40 @@
     .status-btn:disabled { opacity: .6; cursor: progress; }
     .status-hint { font-size: 12px; color: var(--text-faint); }
 
+    /* per-post edit / delete controls */
+    .msg-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+    .act-btn {
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: -.005em;
+      color: var(--text-dim); background: rgba(8, 18, 38, .55);
+      border: 1px solid var(--line); cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+    }
+    .act-btn:hover { color: var(--text); border-color: var(--line-strong); background: rgba(16, 35, 71, .85); }
+    .act-btn:active { transform: scale(.97); }
+    .act-btn:focus-visible { outline: 2px solid rgba(125, 211, 252, .6); outline-offset: 2px; }
+    .act-btn:disabled { opacity: .55; cursor: progress; }
+    .act-btn.act-del { color: #fca5a5; }
+    .act-btn.act-del:hover, .act-btn.act-danger { color: #fecaca; border-color: rgba(248, 113, 113, .45); background: rgba(248, 113, 113, .12); }
+    .act-btn.act-danger:hover, .act-btn.act-del:hover { border-color: var(--red); background: rgba(248, 113, 113, .22); }
+    .act-btn.act-save { color: #6ee7b7; border-color: rgba(52, 211, 153, .42); background: rgba(52, 211, 153, .12); }
+    .act-btn.act-save:hover { color: #a7f3d0; border-color: var(--green); background: rgba(52, 211, 153, .2); }
+    .del-confirm-text { font-size: 12px; font-weight: 600; color: #fca5a5; }
+    .msg-edit { margin: 12px 2px 0 44px; display: grid; gap: 8px; }
+    .msg-edit-input {
+      width: 100%; min-height: 88px; resize: vertical;
+      padding: 11px 13px; border-radius: 12px;
+      font-family: inherit; font-size: 14.5px; line-height: 1.6; color: var(--text);
+      background: rgba(6, 13, 31, .72); border: 1px solid var(--line-strong);
+      outline: none; transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .msg-edit-input:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(56, 189, 248, .18); }
+    .msg-edit-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .edit-count { font-size: 11.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+    .msg-edit-actions { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+
     .empty {
       display: flex; flex-direction: column; align-items: center; gap: 10px;
       padding: 52px 24px;
@@ -1235,7 +1269,8 @@
       .card { padding: 18px; border-radius: 20px; }
       .msg { padding: 16px 16px 16px 18px; }
       .msg-top { flex-wrap: wrap; }
-      .msg-body, .msg-foot { margin-left: 0; }
+      .msg-body, .msg-foot, .msg-edit { margin-left: 0; }
+      .msg-actions { width: 100%; justify-content: flex-end; }
       .feed-tools { width: 100%; justify-content: space-between; }
     }
 
@@ -2044,6 +2079,7 @@
             <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span><b>직원들</b>을 누르면 이름·직급과 함께 각자의 시그니처 한마디를 들려줘요. <b>흐엥(우사기)</b>을 누르면 효과음도 나요!</span></li>
             <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>창문 위 <b>시간대 버튼</b>으로 새벽·아침·점심·저녁·밤 분위기를 바꿀 수 있어요. <b>자동</b>은 지금 시각에 맞춰요.</span></li>
             <li><span class="tip-dot tip-dot--task" aria-hidden="true"></span><span><b>할 일</b>은 카드의 상태 버튼으로 진행 중 ↔ 완료를 바꿔요.</span></li>
+            <li><span class="tip-dot tip-dot--memo" aria-hidden="true"></span><span>카드의 <b>✏️ 수정</b>으로 내용을 고치고, <b>🗑️ 삭제</b>로 지울 수 있어요.</span></li>
             <li><span class="tip-dot tip-dot--memo" aria-hidden="true"></span><span><b>메모</b>는 잊지 않도록 짧게 남겨 두면 흐엥이 다음 확인 때 읽어요.</span></li>
             <li><span class="tip-dot tip-dot--notice" aria-hidden="true"></span><span><b>공지</b>는 모두가 꼭 봐야 할 소식을 남겨요.</span></li>
             <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>아래 <b>💬 실시간 채팅방</b> 탭에서는 비서실 식구들과 톡처럼 실시간으로 대화해요. <b>Enter</b>로 보내고 <b>Shift+Enter</b>로 줄을 바꿔요!</span></li>
@@ -2186,6 +2222,9 @@
         submitting: false,
         pending: {},
         newIds: {},
+        editingId: null,
+        editDraft: '',
+        confirmId: null,
         connection: 'checking',
         lastUpdated: null,
         realtimeOk: false,
@@ -2593,15 +2632,19 @@
       }
 
       /* ---------- rendering ---------- */
+      function activeMessages() {
+        return (state.messages || []).filter(function (m) { return m.status !== 'deleted'; });
+      }
+
       function roomCounts() {
-        var msgs = state.messages || [];
+        var msgs = activeMessages();
         var counts = { all: msgs.length, task: 0, memo: 0, notice: 0 };
         msgs.forEach(function (m) { if (counts[m.category] !== undefined) counts[m.category]++; });
         return counts;
       }
 
       function renderStats() {
-        var msgs = state.messages || [];
+        var msgs = activeMessages();
         var openTasks = 0, doneTasks = 0;
         msgs.forEach(function (m) {
           if (m.category === 'task') {
@@ -2701,17 +2744,91 @@
         );
 
         var top = el('div', { class: 'msg-top' }, who, meta);
-        var body = el('p', { class: 'msg-body', text: String(m.content || '') });
+        var idStr = String(m.id);
+        var pending = !!state.pending[idStr];
+        var editing = state.editingId === idStr;
+        var confirming = state.confirmId === idStr;
+        var body;
+
+        if (editing) {
+          var ta = el('textarea', {
+            class: 'msg-edit-input',
+            id: 'edit-input-' + idStr,
+            rows: '3',
+            maxlength: '2000',
+            'aria-label': sender + '의 글 내용 수정',
+            placeholder: '내용을 적어 주세요…'
+          });
+          ta.value = state.editDraft;
+          var editCount = el('span', { class: 'edit-count', text: String((state.editDraft || '').length) + ' / 2000' });
+          ta.addEventListener('input', function () {
+            state.editDraft = ta.value;
+            editCount.textContent = String(ta.value.length) + ' / 2000';
+          });
+          ta.addEventListener('keydown', function (ev) {
+            if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); saveEdit(m); }
+            else if (ev.key === 'Escape') { ev.preventDefault(); cancelEdit(); }
+          });
+          var cancelBtn = el('button', { type: 'button', class: 'act-btn', onclick: function () { cancelEdit(); } }, '취소');
+          var saveBtn = el('button', {
+            type: 'button',
+            class: 'act-btn act-save',
+            disabled: pending,
+            title: 'Ctrl + Enter로 저장',
+            onclick: function () { saveEdit(m); }
+          }, pending ? '저장 중…' : '저장');
+          body = el('div', { class: 'msg-edit' },
+            ta,
+            el('div', { class: 'msg-edit-foot' }, editCount, el('div', { class: 'msg-edit-actions' }, cancelBtn, saveBtn))
+          );
+        } else {
+          body = el('p', { class: 'msg-body', text: String(m.content || '') });
+        }
 
         var children = [top, body];
 
+        var actions = null;
+        if (confirming) {
+          actions = el('div', { class: 'msg-actions' },
+            el('span', { class: 'del-confirm-text', text: '정말 삭제할까요?' }),
+            el('button', {
+              type: 'button',
+              class: 'act-btn act-danger',
+              disabled: pending,
+              onclick: function () { softDelete(m); }
+            }, pending ? '삭제 중…' : '삭제'),
+            el('button', {
+              type: 'button',
+              class: 'act-btn',
+              disabled: pending,
+              onclick: function () { state.confirmId = null; render(); }
+            }, '취소')
+          );
+        } else if (!editing) {
+          actions = el('div', { class: 'msg-actions' },
+            el('button', {
+              type: 'button',
+              class: 'act-btn act-edit',
+              disabled: pending,
+              title: '이 글의 내용을 고치기',
+              onclick: function () { startEdit(m); }
+            }, '✏️ 수정'),
+            el('button', {
+              type: 'button',
+              class: 'act-btn act-del',
+              disabled: pending,
+              title: '이 글을 삭제하기',
+              onclick: function () { state.confirmId = idStr; state.editingId = null; state.editDraft = ''; render(); }
+            }, '🗑️ 삭제')
+          );
+        }
+
         if (isTask) {
-          var pending = !!state.pending[String(m.id)];
           var btn = el('button', {
             type: 'button',
             class: 'status-btn ' + (done ? 'is-done' : 'is-open'),
             'aria-pressed': done ? 'true' : 'false',
-            disabled: pending,
+            disabled: pending || confirming || editing,
             title: done ? '완료됨 — 눌러서 진행 중으로 되돌리기' : '진행 중 — 눌러서 완료로 표시',
             onclick: function () { toggleStatus(m); }
           },
@@ -2720,7 +2837,9 @@
           );
 
           var hint = el('span', { class: 'status-hint', text: pending ? '저장 중…' : (done ? '다시 누르면 진행 중으로 돌아가요' : '누르면 완료로 바뀌어요') });
-          children.push(el('div', { class: 'msg-foot' }, btn, hint));
+          children.push(el('div', { class: 'msg-foot' }, btn, hint, actions));
+        } else if (actions) {
+          children.push(el('div', { class: 'msg-foot' }, actions));
         }
 
         var cls = 'msg msg--' + cat + (isTask && done ? ' is-done' : '') + (state.newIds[String(m.id)] ? ' is-new' : '');
@@ -2751,7 +2870,7 @@
       function renderFeed() {
         var feed = $('#feed');
         if (!feed) return;
-        var list = (state.messages || []).filter(function (m) {
+        var list = activeMessages().filter(function (m) {
           return state.filter === 'all' || m.category === state.filter;
         });
 
@@ -2770,6 +2889,13 @@
         list.forEach(function (m) { frag.append(msgCard(m)); });
         feed.replaceChildren(frag);
         state.newIds = {};
+        if (state.editingId) {
+          var editInput = $('#edit-input-' + state.editingId, feed);
+          if (editInput) {
+            editInput.focus();
+            try { editInput.setSelectionRange(editInput.value.length, editInput.value.length); } catch (e) {}
+          }
+        }
       }
 
       function updateTimeLabels() {
@@ -2931,6 +3057,9 @@
         if (f !== 'all' && !CATS[f]) f = 'all';
         state.filter = f;
         state.activeRoom = null;
+        state.editingId = null;
+        state.editDraft = '';
+        state.confirmId = null;
         renderTabs();
         renderRoom();
         renderFeed();
@@ -2969,6 +3098,95 @@
             }
             render();
             toast(next === 'done' ? '완료로 표시했어요.' : '진행 중으로 되돌렸어요.');
+          })
+          .catch(function (err) {
+            delete state.pending[id];
+            m.status = prev;
+            render();
+            toast(friendlyError(err), 'error');
+          });
+      }
+
+      function replaceMessage(id, row) {
+        for (var i = 0; i < state.messages.length; i++) {
+          if (String(state.messages[i].id) === id) { state.messages[i] = row; return true; }
+        }
+        return false;
+      }
+
+      function startEdit(m) {
+        var id = String(m.id);
+        if (state.pending[id]) return;
+        state.confirmId = null;
+        state.editingId = id;
+        state.editDraft = String(m.content || '');
+        render();
+      }
+
+      function cancelEdit() {
+        if (!state.editingId) return;
+        state.editingId = null;
+        state.editDraft = '';
+        render();
+      }
+
+      function saveEdit(m) {
+        var id = String(m.id);
+        if (state.pending[id]) return;
+        var next = String(state.editDraft == null ? '' : state.editDraft).trim();
+        if (!next) {
+          toast('내용을 적어 주세요.', 'error');
+          var emptyBox = $('#edit-input-' + id);
+          if (emptyBox) { shake(emptyBox); emptyBox.focus(); }
+          return;
+        }
+        if (next.length > 2000) { toast('내용은 2000자까지 남길 수 있어요.', 'error'); return; }
+        if (next === String(m.content || '')) { cancelEdit(); return; }
+        if (!db) { toast('지금은 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.', 'error'); return; }
+
+        var prev = m.content;
+        state.pending[id] = true;
+        m.content = next;
+        render();
+
+        /* PATCH /rest/v1/office_messages?id=eq.<id>  { "content": newContent } */
+        db.from(TABLE).update({ content: next }).eq('id', m.id).select('id, created_at, sender, role, category, content, status').single()
+          .then(function (res) {
+            if (res.error) throw res.error;
+            delete state.pending[id];
+            if (state.editingId === id) { state.editingId = null; state.editDraft = ''; }
+            if (res.data) replaceMessage(id, res.data);
+            render();
+            toast('글을 수정했어요.');
+          })
+          .catch(function (err) {
+            delete state.pending[id];
+            m.content = prev;
+            render();
+            toast(friendlyError(err), 'error');
+          });
+      }
+
+      function softDelete(m) {
+        var id = String(m.id);
+        if (state.pending[id]) return;
+        if (!db) { toast('지금은 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.', 'error'); return; }
+
+        var prev = m.status;
+        state.pending[id] = true;
+        state.confirmId = null;
+        if (state.editingId === id) { state.editingId = null; state.editDraft = ''; }
+        render();
+
+        /* soft delete: PATCH /rest/v1/office_messages?id=eq.<id>  { "status": "deleted" } */
+        db.from(TABLE).update({ status: 'deleted' }).eq('id', m.id).select('id, created_at, sender, role, category, content, status').single()
+          .then(function (res) {
+            if (res.error) throw res.error;
+            delete state.pending[id];
+            if (res.data) replaceMessage(id, res.data);
+            else m.status = 'deleted';
+            render();
+            toast('글을 삭제했어요.');
           })
           .catch(function (err) {
             delete state.pending[id];

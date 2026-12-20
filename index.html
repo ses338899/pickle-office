@@ -1597,7 +1597,16 @@
     .cal-weekdays .cal-wk--sun { color: #fda4af; }
     .cal-weekdays .cal-wk--sat { color: #93c5fd; }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+      touch-action: pan-y;
+      -webkit-user-select: none; user-select: none;
+    }
+    .cal-grid.is-swiping { cursor: grabbing; }
+    @keyframes calSlideNext { from { opacity: .2; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes calSlidePrev { from { opacity: .2; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+    .cal-grid.is-slide-next { animation: calSlideNext .22s cubic-bezier(.2, .7, .2, 1) both; }
+    .cal-grid.is-slide-prev { animation: calSlidePrev .22s cubic-bezier(.2, .7, .2, 1) both; }
     .cal-cell {
       appearance: none; -webkit-appearance: none;
       position: relative;
@@ -4721,6 +4730,24 @@
           });
       }
 
+      var CAL_SWIPE_MIN = 50;
+      var calSwipe = null;
+      var calIgnoreClickUntil = 0;
+      var calSlideTimer = null;
+
+      function calSlideGrid(delta) {
+        var grid = $('#calGrid');
+        if (!grid) return;
+        grid.classList.remove('is-slide-next', 'is-slide-prev');
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        void grid.offsetWidth; /* restart the animation when flipping months quickly */
+        grid.classList.add(delta > 0 ? 'is-slide-next' : 'is-slide-prev');
+        clearTimeout(calSlideTimer);
+        calSlideTimer = setTimeout(function () {
+          grid.classList.remove('is-slide-next', 'is-slide-prev');
+        }, 240);
+      }
+
       function calShiftMonth(delta) {
         var y = calState.viewYear, m = calState.viewMonth + delta;
         if (m < 0) { m = 11; y--; }
@@ -4728,6 +4755,7 @@
         calState.viewYear = y;
         calState.viewMonth = m;
         renderCalendar();
+        calSlideGrid(delta);
       }
 
       function calSelectDate(k) {
@@ -4771,10 +4799,61 @@
 
         var grid = $('#calGrid');
         if (grid) grid.addEventListener('click', function (ev) {
+          if (Date.now() < calIgnoreClickUntil) return; /* a swipe just flipped the month */
           var b = ev.target.closest ? ev.target.closest('.cal-cell') : null;
           if (!b) return;
           calSelectDate(b.getAttribute('data-date'));
         });
+
+        /* horizontal swipe on the month grid → next / previous month */
+        function calSwipeEnd(ev, cancelled) {
+          if (!calSwipe || (ev && ev.pointerId !== calSwipe.id)) return;
+          var s = calSwipe;
+          calSwipe = null;
+          if (grid) {
+            grid.classList.remove('is-swiping');
+            grid.style.transform = '';
+          }
+          if (cancelled || s.axis !== 'x') return;
+          var dx = ev ? ev.clientX - s.x : 0;
+          var dy = ev ? ev.clientY - s.y : 0;
+          var dt = Date.now() - s.t;
+          var horiz = Math.abs(dx) > Math.abs(dy);
+          var far = Math.abs(dx) >= CAL_SWIPE_MIN && horiz;
+          var flick = Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 320;
+          if (!far && !flick) return;
+          calIgnoreClickUntil = Date.now() + 450;
+          calShiftMonth(dx < 0 ? 1 : -1);
+        }
+
+        window.addEventListener('pointerdown', function (ev) {
+          if (!grid || calSwipe) return;
+          if (ev.target !== grid && !(grid.contains && grid.contains(ev.target))) return;
+          if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+          calSwipe = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: Date.now(), axis: null };
+        });
+
+        window.addEventListener('pointermove', function (ev) {
+          if (!calSwipe || ev.pointerId !== calSwipe.id) return;
+          var dx = ev.clientX - calSwipe.x;
+          var dy = ev.clientY - calSwipe.y;
+          if (!calSwipe.axis) {
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+            calSwipe.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+            if (calSwipe.axis === 'y') return; /* vertical scroll wins — do not flip months */
+            if (grid) {
+              grid.classList.remove('is-slide-next', 'is-slide-prev');
+              grid.classList.add('is-swiping');
+            }
+          }
+          if (calSwipe.axis !== 'x' || !grid) return;
+          var limit = Math.min(96, grid.clientWidth * 0.3);
+          var off = Math.max(-limit, Math.min(limit, dx * 0.4));
+          grid.style.transform = 'translateX(' + off.toFixed(1) + 'px)';
+        });
+
+        window.addEventListener('pointerup', function (ev) { calSwipeEnd(ev, false); });
+        window.addEventListener('pointercancel', function (ev) { calSwipeEnd(ev, true); });
 
         var form = $('#calForm');
         if (form) form.addEventListener('submit', handleCalSubmit);

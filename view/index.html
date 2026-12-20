@@ -1939,13 +1939,13 @@
       };
 
       var MEETING_SPOTS = {
-        heuang:    { x: 240, y: 520 },
+        heuang:    { x: 104, y: 589 },
         kurimanju: { x: 182, y: 520 },
-        shisa:     { x: 298, y: 520 },
-        chiikawa:  { x: 182, y: 638 },
-        hachiware: { x: 240, y: 638 },
-        momonga:   { x: 298, y: 638 },
-        kani:      { x: 376, y: 589 }
+        shisa:     { x: 240, y: 520 },
+        chiikawa:  { x: 298, y: 520 },
+        hachiware: { x: 182, y: 638 },
+        momonga:   { x: 240, y: 638 },
+        kani:      { x: 298, y: 638 }
       };
 
       var LOC_LABEL = { exec: '대표실', desk: '사무실', office: '사무실', cafe: '카페', lounge: '휴게실', meeting: '회의실' };
@@ -1990,9 +1990,9 @@
         mt_108: [108, 486], mt_182: [182, 486], mt_240: [240, 486], mt_298: [298, 486],
         mt_364: [364, 486], mt_372: [372, 486],
         mb_182: [182, 662], mb_240: [240, 662], mb_298: [298, 662], mb_364: [364, 662],
-        meet_heuang: [240, 520], meet_kurimanju: [182, 520], meet_shisa: [298, 520],
-        meet_chiikawa: [182, 638], meet_hachiware: [240, 638], meet_momonga: [298, 638],
-        meet_kani: [376, 589],
+        meet_heuang: [104, 589], meet_kurimanju: [182, 520], meet_shisa: [240, 520],
+        meet_chiikawa: [298, 520], meet_hachiware: [182, 638], meet_momonga: [240, 638],
+        meet_kani: [298, 638],
         roam_meeting_0: [104, 589], roam_meeting_1: [240, 638], roam_meeting_2: [376, 589],
         /* 카페 (cafe) */
         d_cafe: [664, 486], c_in: [650, 518], c_a: [560, 540], c_b: [548, 610],
@@ -2026,10 +2026,10 @@
         ['m_in', 'mt_372'], ['mt_372', 'mt_364'], ['mt_364', 'mt_298'], ['mt_298', 'mt_240'],
         ['mt_240', 'mt_182'], ['mt_182', 'mt_108'],
         ['mt_364', 'mb_364'], ['mb_364', 'mb_298'], ['mb_298', 'mb_240'], ['mb_240', 'mb_182'],
-        ['mt_182', 'meet_kurimanju'], ['mt_240', 'meet_heuang'], ['mt_298', 'meet_shisa'],
-        ['mt_372', 'meet_kani'], ['mt_372', 'roam_meeting_2'], ['mt_108', 'roam_meeting_0'],
-        ['mb_182', 'meet_chiikawa'], ['mb_240', 'meet_hachiware'], ['mb_240', 'roam_meeting_1'],
-        ['mb_298', 'meet_momonga']
+        ['mt_182', 'meet_kurimanju'], ['mt_240', 'meet_shisa'], ['mt_298', 'meet_chiikawa'],
+        ['mt_108', 'meet_heuang'], ['mt_108', 'roam_meeting_0'], ['mt_372', 'roam_meeting_2'],
+        ['mb_182', 'meet_hachiware'], ['mb_240', 'meet_momonga'], ['mb_240', 'roam_meeting_1'],
+        ['mb_298', 'meet_kani']
       ];
       ROAM_SPOTS && Object.keys(ROAM_SPOTS).forEach(function (dest) {
         ROAM_SPOTS[dest].forEach(function (s, i) { PATH_NODES['roam_' + dest + '_' + i] = [s.x, s.y]; });

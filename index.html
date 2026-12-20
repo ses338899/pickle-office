@@ -4838,9 +4838,11 @@
           var dx = ev.clientX - calSwipe.x;
           var dy = ev.clientY - calSwipe.y;
           if (!calSwipe.axis) {
-            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-            calSwipe.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-            if (calSwipe.axis === 'y') return; /* vertical scroll wins — do not flip months */
+            var ax = Math.abs(dx), ay = Math.abs(dy);
+            if (ax < 10 && ay < 10) return;
+            if (ay > ax) { calSwipe.axis = 'y'; return; } /* vertical scroll wins — do not flip months */
+            if (ax < 12 || ax <= ay * 1.15) return; /* wait until the pull is clearly horizontal */
+            calSwipe.axis = 'x';
             if (grid) {
               grid.classList.remove('is-slide-next', 'is-slide-prev');
               grid.classList.add('is-swiping');

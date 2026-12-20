@@ -1563,7 +1563,7 @@
     .cal-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .cal-body { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); }
-    .cal-main { padding: 18px 20px 20px; min-width: 0; }
+    .cal-main { padding: 18px 20px 20px; min-width: 0; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
     .cal-toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .cal-nav {
       appearance: none; -webkit-appearance: none;
@@ -4730,7 +4730,8 @@
           });
       }
 
-      var CAL_SWIPE_MIN = 50;
+      var CAL_SWIPE_MIN = 32;        /* slow drag: 32px to flip */
+      var CAL_SWIPE_FLICK_MIN = 22;  /* quick flick: 22px is enough */
       var calSwipe = null;
       var calIgnoreClickUntil = 0;
       var calSlideTimer = null;
@@ -4805,57 +4806,131 @@
           calSelectDate(b.getAttribute('data-date'));
         });
 
-        /* horizontal swipe on the month grid → next / previous month */
-        function calSwipeEnd(ev, cancelled) {
-          if (!calSwipe || (ev && ev.pointerId !== calSwipe.id)) return;
+        /* horizontal swipe on the calendar (weekday header + month grid) → next / previous month
+           Direction: right→left (dx < 0) = next month (+1); left→right (dx > 0) = previous month (-1).
+           Touch uses touchstart/touchmove/touchend/touchcancel directly; touchmove is registered with
+           { passive: false } so a clearly horizontal pull can call preventDefault() and stop the page /
+           WebView from taking the gesture over (which fires touchcancel/pointercancel and breaks the swipe).
+           Mouse/pen drags use Pointer Events with pointerType !== 'touch' only, so touch never runs twice. */
+        var region = $('.cal-main') || (grid ? grid.parentNode : null);
+
+        function calSwipeStart(src, id, x, y, target) {
+          if (calSwipe || !region) return;
+          if (target !== region && !(region.contains && region.contains(target))) return;
+          calSwipe = { src: src, id: id, x: x, y: y, t: Date.now(), axis: null };
+        }
+
+        function calSwipeMove(x, y, ev) {
+          if (!calSwipe || !grid) return;
+          var dx = x - calSwipe.x;
+          var dy = y - calSwipe.y;
+          var ax = Math.abs(dx);
+          var ay = Math.abs(dy);
+          if (!calSwipe.axis) {
+            if (ax < 10 && ay < 10) return;
+            if (ay > ax * 1.2) { calSwipe.axis = 'y'; return; } /* vertical scroll passes through untouched */
+            if (!(ax > 10 && ax > ay * 1.1)) return;             /* wait until the pull is clearly horizontal */
+            calSwipe.axis = 'x';
+            grid.classList.remove('is-slide-next', 'is-slide-prev');
+            grid.classList.add('is-swiping');
+          }
+          if (calSwipe.axis !== 'x') return;
+          if (ev && ev.cancelable !== false && ev.preventDefault) ev.preventDefault(); /* keep it from scrolling/cancelling */
+          var limit = Math.min(96, grid.clientWidth * 0.3);
+          var off = Math.max(-limit, Math.min(limit, dx * 0.4));
+          grid.style.transform = 'translateX(' + off.toFixed(1) + 'px)';
+        }
+
+        function calSwipeEnd(x, y, cancelled) {
+          if (!calSwipe) return;
           var s = calSwipe;
           calSwipe = null;
           if (grid) {
             grid.classList.remove('is-swiping');
             grid.style.transform = '';
           }
-          if (cancelled || s.axis !== 'x') return;
-          var dx = ev ? ev.clientX - s.x : 0;
-          var dy = ev ? ev.clientY - s.y : 0;
+          if (cancelled || s.axis !== 'x' || x == null || y == null) return;
+          var dx = x - s.x;
+          var dy = y - s.y;
           var dt = Date.now() - s.t;
-          var horiz = Math.abs(dx) > Math.abs(dy);
-          var far = Math.abs(dx) >= CAL_SWIPE_MIN && horiz;
-          var flick = Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 320;
+          var ax = Math.abs(dx);
+          var ay = Math.abs(dy);
+          var far = ax >= CAL_SWIPE_MIN && ax > ay;
+          var flick = ax >= CAL_SWIPE_FLICK_MIN && ax > ay * 1.1 && dt < 350;
           if (!far && !flick) return;
-          calIgnoreClickUntil = Date.now() + 450;
-          calShiftMonth(dx < 0 ? 1 : -1);
+          calIgnoreClickUntil = Date.now() + 500;
+          calShiftMonth(dx < 0 ? 1 : -1); /* right→left = next month, left→right = previous month */
         }
 
-        window.addEventListener('pointerdown', function (ev) {
-          if (!grid || calSwipe) return;
-          if (ev.target !== grid && !(grid.contains && grid.contains(ev.target))) return;
+        function calTouchById(list, id) {
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].identifier === id) return list[i];
+          }
+          return null;
+        }
+
+        /* --- touch (Android WebView / Chrome / iOS) --- */
+        window.addEventListener('touchstart', function (ev) {
+          if (ev.touches.length !== 1) {
+            if (calSwipe && calSwipe.src === 'touch') calSwipeEnd(null, null, true);
+            return;
+          }
+          var t = ev.changedTouches[0];
+          calSwipeStart('touch', t.identifier, t.clientX, t.clientY, ev.target);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', function (ev) {
+          if (!calSwipe || calSwipe.src !== 'touch') return;
+          var t = calTouchById(ev.changedTouches, calSwipe.id) || calTouchById(ev.touches, calSwipe.id);
+          if (!t) return;
+          calSwipeMove(t.clientX, t.clientY, ev);
+        }, { passive: false });
+
+        window.addEventListener('touchend', function (ev) {
+          if (!calSwipe || calSwipe.src !== 'touch') return;
+          var t = calTouchById(ev.changedTouches, calSwipe.id);
+          if (!t) return;
+          calSwipeEnd(t.clientX, t.clientY, false);
+        }, { passive: true });
+
+        window.addEventListener('touchcancel', function (ev) {
+          if (!calSwipe || calSwipe.src !== 'touch') return;
+          calSwipeEnd(null, null, true);
+        }, { passive: true });
+
+        /* --- mouse / pen drag (Pointer Events, never touch) --- */
+        if (region) region.addEventListener('pointerdown', function (ev) {
+          if (ev.pointerType === 'touch') return; /* touch is handled above */
           if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-          calSwipe = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: Date.now(), axis: null };
+          calSwipeStart('pointer', ev.pointerId, ev.clientX, ev.clientY, ev.target);
         });
 
         window.addEventListener('pointermove', function (ev) {
-          if (!calSwipe || ev.pointerId !== calSwipe.id) return;
-          var dx = ev.clientX - calSwipe.x;
-          var dy = ev.clientY - calSwipe.y;
-          if (!calSwipe.axis) {
-            var ax = Math.abs(dx), ay = Math.abs(dy);
-            if (ax < 10 && ay < 10) return;
-            if (ay > ax) { calSwipe.axis = 'y'; return; } /* vertical scroll wins — do not flip months */
-            if (ax < 12 || ax <= ay * 1.15) return; /* wait until the pull is clearly horizontal */
-            calSwipe.axis = 'x';
-            if (grid) {
-              grid.classList.remove('is-slide-next', 'is-slide-prev');
-              grid.classList.add('is-swiping');
-            }
-          }
-          if (calSwipe.axis !== 'x' || !grid) return;
-          var limit = Math.min(96, grid.clientWidth * 0.3);
-          var off = Math.max(-limit, Math.min(limit, dx * 0.4));
-          grid.style.transform = 'translateX(' + off.toFixed(1) + 'px)';
+          if (!calSwipe || calSwipe.src !== 'pointer' || ev.pointerId !== calSwipe.id) return;
+          calSwipeMove(ev.clientX, ev.clientY, ev);
         });
 
-        window.addEventListener('pointerup', function (ev) { calSwipeEnd(ev, false); });
-        window.addEventListener('pointercancel', function (ev) { calSwipeEnd(ev, true); });
+        window.addEventListener('pointerup', function (ev) {
+          if (!calSwipe || calSwipe.src !== 'pointer' || ev.pointerId !== calSwipe.id) return;
+          calSwipeEnd(ev.clientX, ev.clientY, false);
+        });
+
+        window.addEventListener('pointercancel', function (ev) {
+          if (!calSwipe || calSwipe.src !== 'pointer' || ev.pointerId !== calSwipe.id) return;
+          calSwipeEnd(null, null, true);
+        });
+
+        window.addEventListener('blur', function () {
+          if (calSwipe) calSwipeEnd(null, null, true);
+        });
+
+        /* a swipe that just flipped the month must not also select a date or press a button */
+        if (region) region.addEventListener('click', function (ev) {
+          if (Date.now() < calIgnoreClickUntil) {
+            ev.preventDefault();
+            ev.stopPropagation();
+          }
+        }, true);
 
         var form = $('#calForm');
         if (form) form.addEventListener('submit', handleCalSubmit);

@@ -1681,8 +1681,6 @@
       color: #fecdd3; background: rgba(244, 63, 94, .14); border: 1px solid rgba(244, 63, 94, .4);
     }
     .cal-sel-holiday[hidden] { display: none; }
-    .cal-sel-holiday-flag { font-family: var(--emoji); font-size: 14px; line-height: 1; }
-    .cal-sel-holiday-note { flex-basis: 100%; font-size: 11px; font-weight: 600; color: #fda4af; }
 
     .cal-events { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 2px; }
     .cal-empty { text-align: center; padding: 18px 10px; border: 1px dashed rgba(125, 170, 255, .22); border-radius: 14px; color: var(--text-faint); font-size: 12.5px; }
@@ -4510,15 +4508,12 @@
         if (holBox) {
           if (hol) {
             var holDetail = hol.full + (hol.forName ? ' (' + hol.forName + ')' : '');
-            var holKids = [
-              el('span', { class: 'cal-sel-holiday-flag', 'aria-hidden': 'true', text: '🇰🇷' }),
-              el('span', { text: '공휴일 · ' + holDetail })
-            ];
-            if (hol.tentative) holKids.push(el('span', { class: 'cal-sel-holiday-note', text: '2028년 공휴일은 월력요항 발표 전 잠정 일정이에요.' }));
+            holBox.title = hol.tentative ? '2028년 공휴일은 월력요항 발표 전 잠정 일정이에요.' : '';
             holBox.hidden = false;
-            holBox.replaceChildren.apply(holBox, holKids);
+            holBox.replaceChildren(el('span', { text: holDetail }));
           } else {
             holBox.hidden = true;
+            holBox.title = '';
             holBox.replaceChildren();
           }
         }

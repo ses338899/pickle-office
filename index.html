@@ -3238,15 +3238,15 @@
       var meeting = { on: false, timer: null, autoTimer: null };
       var lastLine = {};
 
-      /* Canon Chiikawa-style speech only: each employee speaks in their own iconic sounds. */
+      /* Canon Chiikawa-style speech: each employee's exact lines (user-provided). */
       var CANON_LINES = {
-        heuang:    ['야하!!', '우라!!', '얏하!!', '하아?', '푸루루루~!'],
-        kurimanju: ['캬~!', '캬아~!', '캬~!!'],
-        shisa:     ['열심히 하겠습니다!', '수고 많으십니다!', '저, 해볼게요!', '으쌰!', '감사합니다!'],
-        momonga:   ['귀여워해 줘~', '칭찬해 줘~', '나, 귀엽지?', '흐흥~', '이것 좀 줘~!'],
-        chiikawa:  ['칫...', '음...', '우... 우와와앗!', '에...?!', '으응!'],
-        kani:      ['어서 오세요~', '이 책, 추천해요!', '천천히 보세요~', '고마워요...', '다행이다~!'],
-        hachiware: ['어떻게든 될 거야!', '우와~ 대단해!', '같이 하자!', '뭐야 뭐야?']
+        chiikawa:  ['읏챠... 읏챠...', '싫어..', '와아...앙'],
+        hachiware: ['어떻게든 되어라!', '벌써 아침이네'],
+        heuang:    ['우웅~', '야하!', '우나!'],
+        momonga:   ['날 귀여워 해라!', '시러~ 시러 시러'],
+        kurimanju: ['캬아악~', '캬~'],
+        shisa:     ['사부님!', '야햐~'],
+        kani:      ['(으어어엉)', '(으오어엇)']
       };
 
       var CHARACTERS = [
@@ -3293,15 +3293,6 @@
       function canonLine(id, loc, isClick) {
         var pool = CANON_LINES[id] || ['...'];
         var pick = pool[Math.floor(Math.random() * pool.length)];
-        /* gentle context flavor, still only each character's own canon sounds */
-        if (loc === 'cafe' && id === 'kurimanju') pick = Math.random() < 0.5 ? '캬~!' : '캬아~!';
-        else if (loc === 'cafe' && id === 'shisa') pick = Math.random() < 0.5 ? '저, 해볼게요!' : '감사합니다!';
-        else if (loc === 'lounge' && id === 'kurimanju') pick = '캬~!!';
-        else if (loc === 'lounge' && id === 'hachiware') pick = '같이 하자!';
-        else if (loc === 'meeting' && id === 'shisa') pick = '열심히 하겠습니다!';
-        else if (loc === 'meeting' && id === 'heuang') pick = '얏하!!';
-        else if (loc === 'meeting' && id === 'chiikawa') pick = '으응!';
-        else if (loc === 'exec' && id === 'heuang') pick = Math.random() < 0.5 ? '얏하!!' : '푸루루루~!';
         if (pool.length > 1 && pick === lastLine[id]) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
         lastLine[id] = pick;
         return pick;

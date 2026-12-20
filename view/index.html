@@ -1644,10 +1644,10 @@
       var CANON_LINES = {
         heuang:    ['야하!!', '우라!!', '얏하!!', '하아?', '푸루루루~!'],
         kurimanju: ['캬~!', '캬아~!', '캬~!!'],
-        shisa:     ['시사!', '열심히 하겠습니다!', '라멘...', '오키나와!'],
-        momonga:   ['모몽가~!', '대단하지?', '날 수 있어~!', '모몽모몽~!'],
+        shisa:     ['열심히 하겠습니다!', '수고 많으십니다!', '저, 해볼게요!', '으쌰!', '감사합니다!'],
+        momonga:   ['귀여워해 줘~', '칭찬해 줘~', '나, 귀엽지?', '흐흥~', '이것 좀 줘~!'],
         chiikawa:  ['칫...', '음...', '우... 우와와앗!', '에...?!', '으응!'],
-        kani:      ['우와~!', '여기 책 있어요!', '음... 열심히!', '모몽가~!'],
+        kani:      ['어서 오세요~', '이 책, 추천해요!', '천천히 보세요~', '고마워요...', '다행이다~!'],
         hachiware: ['어떻게든 될 거야!', '우와~ 대단해!', '같이 하자!', '뭐야 뭐야?']
       };
 
@@ -1697,7 +1697,7 @@
         var pick = pool[Math.floor(Math.random() * pool.length)];
         /* gentle context flavor, still only each character's own canon sounds */
         if (loc === 'cafe' && id === 'kurimanju') pick = Math.random() < 0.5 ? '캬~!' : '캬아~!';
-        else if (loc === 'cafe' && id === 'shisa') pick = Math.random() < 0.5 ? '라멘...' : '시사!';
+        else if (loc === 'cafe' && id === 'shisa') pick = Math.random() < 0.5 ? '저, 해볼게요!' : '감사합니다!';
         else if (loc === 'lounge' && id === 'kurimanju') pick = '캬~!!';
         else if (loc === 'lounge' && id === 'hachiware') pick = '같이 하자!';
         else if (loc === 'meeting' && id === 'shisa') pick = '열심히 하겠습니다!';

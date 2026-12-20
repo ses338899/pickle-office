@@ -360,8 +360,8 @@
       --star-op: .6; --cloud-op: .22;
     }
     .room[data-time="morning"] {
-      --sky-1: #2b62ad; --sky-2: #6fa6e3; --sky-3: #f5c7a4; --sky-4: #ffcf8f;
-      --haze: #ffd2a2;
+      --sky-1: #2b62ad; --sky-2: #6aa2e2; --sky-3: #f2b9b4; --sky-4: #ffcd8e;
+      --haze: #ffc7a0;
       --wall-1: #33507f; --wall-2: #21375f; --wall-3: #162848;
       --ceil-1: #1e3159; --ceil-2: #2d4a7f;
       --floor-1: #2a446b; --floor-2: #101d36;
@@ -420,6 +420,9 @@
     .room-art .dots { fill: url(#cityDots); opacity: var(--win-lit-op); transition: opacity .5s ease; }
     .room-art .crowns { opacity: var(--crown-op); transition: opacity .5s ease; }
     .room-art .lamp-lit { opacity: var(--lamp-op); transition: opacity .5s ease; }
+    .room-art .lamp-shade { transition: filter .5s ease; }
+    .room[data-time="morning"] .room-art .lamp-shade { filter: brightness(.8) saturate(.85); }
+    .room[data-time="noon"] .room-art .lamp-shade { filter: brightness(.55) saturate(.5); }
     .room-art .cove-lit { opacity: var(--cove-op); transition: opacity .5s ease; }
     .room-art .shaft { fill: var(--shaft-color); opacity: var(--shaft-op); transition: opacity .5s ease; }
     .room-art .tint { fill: var(--tint-color); opacity: var(--tint-op); transition: opacity .5s ease; }
@@ -1204,18 +1207,18 @@
 
               <!-- suns for morning / noon / evening -->
               <g class="sun-g sun-morning">
-                <circle cx="752" cy="424" r="96" fill="#ffcf8f" opacity=".35"/>
-                <circle cx="752" cy="424" r="36" fill="#ffe2b0"/>
-                <circle cx="752" cy="424" r="22" fill="#fff3d6"/>
+                <circle cx="782" cy="330" r="88" fill="#ffcf9a" opacity=".38"/>
+                <circle cx="782" cy="330" r="36" fill="#ffe2b0"/>
+                <circle cx="782" cy="330" r="22" fill="#fff3d6"/>
               </g>
               <g class="sun-g sun-noon">
                 <circle cx="1090" cy="118" r="110" fill="#fff6d8" opacity=".35"/>
                 <circle cx="1090" cy="118" r="30" fill="#fffbe8"/>
               </g>
               <g class="sun-g sun-evening">
-                <circle cx="996" cy="398" r="104" fill="#ff9a5f" opacity=".42"/>
-                <circle cx="996" cy="398" r="40" fill="#ffb066"/>
-                <circle cx="996" cy="398" r="26" fill="#ffd08a"/>
+                <circle cx="946" cy="318" r="96" fill="#ff9a5f" opacity=".42"/>
+                <circle cx="946" cy="318" r="38" fill="#ffb066"/>
+                <circle cx="946" cy="318" r="25" fill="#ffd08a"/>
               </g>
 
               <!-- clouds -->
@@ -1376,7 +1379,7 @@
             <ellipse class="lamp-lit" cx="472" cy="304" rx="156" ry="150" fill="url(#lampGlow)"/>
             <ellipse cx="472" cy="470" rx="26" ry="7" fill="#10203f" stroke="#2f5596" stroke-width="2"/>
             <rect x="469" y="268" width="6" height="202" fill="#2f5596"/>
-            <path d="M444 214 Q472 200 500 214 L510 266 Q472 280 434 266 Z" fill="url(#shadeGrad)" stroke="#fde68a" stroke-opacity=".55" stroke-width="1.5"/>
+            <path class="lamp-shade" d="M444 214 Q472 200 500 214 L510 266 Q472 280 434 266 Z" fill="url(#shadeGrad)" stroke="#fde68a" stroke-opacity=".55" stroke-width="1.5"/>
             <ellipse class="lamp-lit" cx="472" cy="270" rx="14" ry="6" fill="#fff7d6" opacity=".9"/>
 
             <!-- plant -->
@@ -1458,7 +1461,7 @@
               <ellipse cx="1046" cy="428" rx="22" ry="6" fill="#1d3f74"/>
               <path d="M1046 426 L1040 352 L1004 330" fill="none" stroke="#3b66a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="1040" cy="352" r="4" fill="#7dd3fc"/>
-              <path d="M978 316 L1016 308 L1024 342 L986 352 Z" fill="url(#shadeGrad)" stroke="#fde68a" stroke-opacity=".5" stroke-width="1.5"/>
+              <path class="lamp-shade" d="M978 316 L1016 308 L1024 342 L986 352 Z" fill="url(#shadeGrad)" stroke="#fde68a" stroke-opacity=".5" stroke-width="1.5"/>
               <ellipse class="lamp-lit" cx="950" cy="392" rx="126" ry="72" fill="url(#lampGlow)"/>
               <polygon class="lamp-lit" points="980,346 1022,340 1014,446 842,432" fill="url(#coneGrad)" opacity=".55"/>
 

@@ -1576,6 +1576,21 @@
           </div>
         </div>
       </div>
+
+      <div class="room-foot">
+        <p class="room-hint">방을 누르면 해당 글을 모아보고, 직원들을 누르면 인사를 들을 수 있어요! <em>빈 곳을 누르면 전체로 돌아와요.</em></p>
+        <div class="room-tools">
+          <div class="room-chips" id="roomChips" role="group" aria-label="방으로 글 모아 보기">
+            <button type="button" class="room-chip room-chip--exec" data-filter="all" data-room="exec" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">👑</span>대표실 <span class="chip-sub">(흐엥 · 전체 <span class="chip-count"><b data-chip-count="all">0</b></span>)</span></button>
+            <button type="button" class="room-chip room-chip--task" data-filter="task" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">💻</span>사무실 <span class="chip-sub">(할 일 <span class="chip-count"><b data-chip-count="task">0</b></span>)</span></button>
+            <button type="button" class="room-chip room-chip--all" data-filter="all" aria-pressed="true"><span class="chip-emoji" aria-hidden="true">🛋️</span>휴게실 <span class="chip-sub">(전체 <span class="chip-count"><b data-chip-count="all">0</b></span>)</span></button>
+            <button type="button" class="room-chip room-chip--notice" data-filter="notice" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">📋</span>회의실 <span class="chip-sub">(공지 <span class="chip-count"><b data-chip-count="notice">0</b></span>)</span></button>
+            <button type="button" class="room-chip room-chip--memo" data-filter="memo" aria-pressed="false"><span class="chip-emoji" aria-hidden="true">🍮</span>카페 <span class="chip-sub">(메모 <span class="chip-count"><b data-chip-count="memo">0</b></span>)</span></button>
+            <button type="button" class="room-chip room-chip--reset" id="roomReset" hidden>↺ 전체 보기</button>
+          </div>
+          <button type="button" class="meeting-btn" id="meetingBtn" aria-pressed="false" title="모든 직원을 회의실로 소집합니다">📢 회의 소집</button>
+        </div>
+      </div>
     </section>
 
     <div class="layout">

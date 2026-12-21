@@ -1511,10 +1511,12 @@
     .chat-counter { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     @media (max-width: 680px) {
-      .mode-bar { width: 100%; margin-top: 18px; }
-      .mode-btn { flex: 1 1 0; padding: 9px 10px; gap: 8px; justify-content: center; min-width: 0; }
+      .mode-bar { width: 100%; margin-top: 18px; padding: 4px; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+      .mode-bar::-webkit-scrollbar { display: none; }
+      .mode-btn { flex: 1 0 auto; padding: 8px 9px; gap: 5px; justify-content: center; min-width: 0; }
       .mode-sub { display: none; }
-      .mode-emoji { font-size: 17px; }
+      .mode-emoji { font-size: 16px; }
+      .mode-title { font-size: 12.5px; }
       .mode-count { margin-left: 2px; }
       .chat-panel { margin-top: 16px; }
       .chat-card { border-radius: 20px; }
@@ -1763,6 +1765,213 @@
       .cal-chip { font-size: 9px; padding: 1px 3px; }
       .cal-today-tag { display: none; }
       .cal-grid, .cal-weekdays { gap: 4px; }
+    }
+
+    /* ---------- news board tab (📌 이슈 게시판) ---------- */
+    .news-panel { margin-top: 24px; }
+    .news-panel[hidden] { display: none; }
+    .news-card {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(16, 35, 71, .82), rgba(8, 19, 43, .82));
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 80px -44px rgba(2, 8, 23, 1), inset 0 1px 0 rgba(255, 255, 255, .06);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+    .news-card::before {
+      content: ""; position: absolute; right: -130px; top: -150px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, .16), transparent 62%);
+      pointer-events: none;
+    }
+    .news-head {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px 18px; flex-wrap: wrap;
+      padding: 18px 22px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .news-head-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .news-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+    .news-sub { margin: 3px 0 0; font-size: 12px; color: var(--text-faint); }
+    .news-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .news-toolbar {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px 14px; flex-wrap: wrap;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 13, 31, .3);
+    }
+    .news-filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .news-filter {
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: -.01em;
+      color: var(--text-dim);
+      background: rgba(8, 18, 38, .55);
+      border: 1px solid var(--line);
+      cursor: pointer; white-space: nowrap;
+      transition: color .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .news-filter:hover { color: var(--text); border-color: var(--line-strong); background: rgba(16, 35, 71, .85); }
+    .news-filter:focus-visible { outline: 2px solid rgba(125, 211, 252, .6); outline-offset: 2px; }
+    .news-filter.is-active {
+      color: #f4faff;
+      background: linear-gradient(180deg, rgba(56, 189, 248, .24), rgba(37, 99, 235, .22));
+      border-color: rgba(56, 189, 248, .55);
+      box-shadow: 0 0 22px -10px rgba(56, 189, 248, .8);
+    }
+    .news-filter .nf-count {
+      font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--text-faint);
+      padding: 1px 6px; border-radius: 999px;
+      background: rgba(6, 13, 31, .65); border: 1px solid var(--line);
+    }
+    .news-filter.is-active .nf-count { color: #7dd3fc; border-color: rgba(56, 189, 248, .45); }
+
+    .news-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .news-updated { font-size: 11.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; margin-right: 2px; }
+    .news-tool-btn {
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 34px; padding: 0 11px; border-radius: 11px;
+      font-size: 12.5px; font-weight: 800;
+      color: var(--text-dim); background: rgba(8, 18, 38, .6);
+      border: 1px solid var(--line); cursor: pointer; white-space: nowrap;
+      transition: color .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .news-tool-btn:hover { color: var(--text); border-color: var(--line-strong); background: rgba(16, 35, 71, .85); }
+    .news-tool-btn:focus-visible { outline: 2px solid rgba(125, 211, 252, .6); outline-offset: 2px; }
+    .news-tool-btn--write { color: #7dd3fc; border-color: rgba(56, 189, 248, .4); background: rgba(56, 189, 248, .1); }
+    .news-tool-btn--write:hover { background: rgba(56, 189, 248, .2); border-color: var(--sky); }
+    .news-tool-btn--write[aria-expanded="true"] { color: #04263b; background: #7dd3fc; border-color: #7dd3fc; }
+
+    .news-form {
+      position: relative; z-index: 1;
+      padding: 14px 20px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(6, 13, 31, .38);
+    }
+    .news-form[hidden] { display: none; }
+    .news-form .field { margin-bottom: 10px; gap: 5px; }
+    .news-form .label { font-size: 11.5px; }
+    .news-form .input { font-size: 13.5px; padding: 9px 11px; border-radius: 11px; }
+    .news-form select.input { appearance: none; -webkit-appearance: none; cursor: pointer; }
+    .news-form select.input option { background: #0b1733; color: #eaf1ff; }
+    .news-form textarea.news-summary-input { min-height: 54px; resize: vertical; line-height: 1.5; }
+    .news-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .news-form-actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .submit.news-submit { flex: 1; width: auto; margin-top: 0; padding: 11px 14px; font-size: 14px; }
+
+    .news-list {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      max-height: min(62vh, 620px);
+      overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+      padding: 4px 0;
+    }
+    .news-item { border-bottom: 1px solid var(--line); }
+    .news-item:last-child { border-bottom: 0; }
+    .news-item.is-new { animation: rise .35s cubic-bezier(.2, .7, .2, 1) both; }
+    .news-row {
+      appearance: none; -webkit-appearance: none;
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 12px 20px;
+      background: transparent; border: 0; color: var(--text);
+      text-align: left; cursor: pointer;
+      transition: background .14s ease;
+    }
+    .news-row:hover { background: rgba(125, 170, 255, .06); }
+    .news-row:focus-visible { outline: 2px solid rgba(125, 211, 252, .55); outline-offset: -2px; }
+    .news-item.is-open { background: rgba(56, 189, 248, .05); }
+    .news-item.is-open .news-row:hover { background: rgba(56, 189, 248, .07); }
+
+    .news-cat {
+      flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 76px; padding: 4px 8px; border-radius: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
+      white-space: nowrap;
+      color: var(--nc-tx); background: var(--nc-bg); border: 1px solid var(--nc-bd);
+    }
+    .news-main { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; }
+    .news-title {
+      flex: 1 1 auto; min-width: 0;
+      font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; color: #e8f0ff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .news-item.is-open .news-title { color: #f4faff; }
+    .news-meta { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .news-author { font-weight: 700; color: var(--text-dim); }
+    .news-dot { color: var(--text-faint); }
+    .news-caret { flex: none; width: 16px; text-align: center; font-size: 11px; color: var(--text-faint); }
+
+    .news-body { padding: 0 20px 14px 106px; }
+    .news-body[hidden] { display: none; }
+    .news-summary {
+      margin: 0; padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px; line-height: 1.65; color: #dbe7ff;
+      background: rgba(8, 18, 38, .55); border: 1px solid var(--line);
+      white-space: pre-line; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .news-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+    .news-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; text-decoration: none;
+      color: #7dd3fc; background: rgba(56, 189, 248, .12);
+      border: 1px solid rgba(56, 189, 248, .42);
+      transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .news-link:hover { background: rgba(56, 189, 248, .22); border-color: var(--sky); box-shadow: 0 0 22px -10px rgba(56, 189, 248, .8); }
+    .news-link:focus-visible { outline: 2px solid rgba(125, 211, 252, .6); outline-offset: 2px; }
+
+    .news-empty { padding: 34px 18px; text-align: center; color: var(--text-faint); font-size: 12.5px; }
+    .news-empty-ico { font-family: var(--emoji); font-size: 24px; margin-bottom: 6px; }
+    .news-empty-title { font-size: 13.5px; font-weight: 800; color: var(--text-dim); }
+    .news-empty-desc { font-size: 12px; margin-top: 3px; }
+    .news-skeleton {
+      height: 46px; margin: 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(100deg, rgba(16, 35, 71, .35) 30%, rgba(31, 61, 116, .5) 50%, rgba(16, 35, 71, .35) 70%);
+      background-size: 220% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+
+    .news-cat--issue { --nc: #fb7185; --nc-bg: rgba(251, 113, 133, .13); --nc-bd: rgba(251, 113, 133, .42); --nc-tx: #fda4af; }
+    .news-cat--trend { --nc: #a78bfa; --nc-bg: rgba(167, 139, 250, .14); --nc-bd: rgba(167, 139, 250, .4); --nc-tx: #c4b5fd; }
+    .news-cat--news  { --nc: #38bdf8; --nc-bg: rgba(56, 189, 248, .13); --nc-bd: rgba(56, 189, 248, .4); --nc-tx: #7dd3fc; }
+    .news-cat--it    { --nc: #34d399; --nc-bg: rgba(52, 211, 153, .13); --nc-bd: rgba(52, 211, 153, .4); --nc-tx: #6ee7b7; }
+
+    @media (max-width: 680px) {
+      .news-panel { margin-top: 16px; }
+      .news-card { border-radius: 20px; }
+      .news-head { padding: 14px 16px 12px; }
+      .news-toolbar { padding: 10px 12px; }
+      .news-filters { gap: 5px; flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+      .news-filters::-webkit-scrollbar { display: none; }
+      .news-filter { padding: 6px 9px; font-size: 11.5px; }
+      .news-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "cat main caret";
+        align-items: start; gap: 5px 8px;
+        padding: 11px 14px;
+      }
+      .news-cat { grid-area: cat; min-width: 0; margin-top: 1px; }
+      .news-main { grid-area: main; flex-direction: column; align-items: flex-start; gap: 3px; }
+      .news-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; }
+      .news-meta { font-size: 11px; }
+      .news-caret { grid-area: caret; margin-top: 2px; }
+      .news-body { padding: 0 14px 14px 14px; }
+      .news-form { padding: 12px 14px 14px; }
+      .news-form-row { grid-template-columns: 1fr; gap: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2270,6 +2479,14 @@
         </span>
         <span class="mode-count" id="calCount" title="보고 있는 달의 일정 수">–</span>
       </button>
+      <button type="button" class="mode-btn" id="modeNews" data-mode="news" role="tab" aria-selected="false" aria-controls="newsPanel" tabindex="-1" aria-label="이슈 게시판">
+        <span class="mode-emoji" aria-hidden="true">📌</span>
+        <span class="mode-text">
+          <span class="mode-title">이슈 게시판</span>
+          <span class="mode-sub">실시간 이슈 · 트렌드 · 유행</span>
+        </span>
+        <span class="mode-count" id="newsCount" title="이슈 게시판 글 수">–</span>
+      </button>
     </div>
 
     <div class="mode-panel" id="boardPanel" role="tabpanel" aria-labelledby="modeBoard">
@@ -2328,6 +2545,7 @@
             <li><span class="tip-dot tip-dot--notice" aria-hidden="true"></span><span><b>공지</b>는 모두가 꼭 봐야 할 소식을 남겨요.</span></li>
             <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>아래 <b>💬 실시간 채팅방</b> 탭에서는 비서실 식구들과 톡처럼 실시간으로 대화해요. <b>Enter</b>로 보내고 <b>Shift+Enter</b>로 줄을 바꿔요!</span></li>
             <li><span class="tip-dot tip-dot--task" aria-hidden="true"></span><span>아래 <b>📅 캘린더</b> 탭에서는 날짜별 일정(개인·학교·약속·비서실)을 함께 적어 두고, 카드의 <b>✏️ 수정</b>·<b>🗑️ 삭제</b>로 바꾸거나 지울 수 있어요.</span></li>
+            <li><span class="tip-dot tip-dot--room" aria-hidden="true"></span><span>아래 <b>📌 이슈 게시판</b> 탭에서는 오늘의 실시간 이슈·트렌드·요즘 유행을 한 줄씩 모아 봐요. 글을 누르면 짧은 요약과 <b>원문 링크</b>가 펼쳐져요!</span></li>
           </ul>
         </section>
       </aside>
@@ -2487,6 +2705,79 @@
         </div>
       </div>
     </section>
+
+    <section class="news-panel" id="newsPanel" role="tabpanel" aria-labelledby="modeNews" aria-label="이슈 게시판" hidden>
+      <div class="news-card">
+        <div class="news-head">
+          <div class="news-head-title">
+            <span class="chat-title-ico" aria-hidden="true">📌</span>
+            <div>
+              <h2 id="newsTitle">이슈 게시판</h2>
+              <p class="news-sub">오늘의 실시간 이슈·트렌드·요즘 유행을 한 줄씩 정리한 작은 게시판 — 글을 누르면 짧은 요약이 펼쳐져요.</p>
+            </div>
+          </div>
+          <div class="news-head-right">
+            <span id="newsConn" class="conn conn--checking" role="status" aria-live="polite" title="이슈 게시판 연결 상태">
+              <span class="conn-dot" aria-hidden="true"></span>
+              <span id="newsConn-label">연결 확인 중</span>
+            </span>
+            <span class="chat-count-pill" title="지금 게시판에 올라와 있는 글">글 <b id="newsTotal">0</b></span>
+          </div>
+        </div>
+
+        <div class="news-toolbar">
+          <div class="news-filters" id="newsFilters" role="group" aria-label="카테고리 필터">
+            <button type="button" class="news-filter is-active" data-cat="all" aria-pressed="true">전체 <span class="nf-count" data-nfcount="all">0</span></button>
+            <button type="button" class="news-filter" data-cat="이슈·트렌드" aria-pressed="false">이슈·트렌드 <span class="nf-count" data-nfcount="이슈·트렌드">0</span></button>
+            <button type="button" class="news-filter" data-cat="요즘 유행" aria-pressed="false">요즘 유행 <span class="nf-count" data-nfcount="요즘 유행">0</span></button>
+            <button type="button" class="news-filter" data-cat="뉴스" aria-pressed="false">뉴스 <span class="nf-count" data-nfcount="뉴스">0</span></button>
+            <button type="button" class="news-filter" data-cat="IT·디자인" aria-pressed="false">IT·디자인 <span class="nf-count" data-nfcount="IT·디자인">0</span></button>
+          </div>
+          <div class="news-tools">
+            <span class="news-updated" id="newsUpdated"></span>
+            <button type="button" class="news-tool-btn" id="newsRefresh" title="새로고침" aria-label="새로고침">↻</button>
+            <button type="button" class="news-tool-btn news-tool-btn--write" id="newsComposeToggle" aria-expanded="false" aria-controls="newsForm">＋ 글 올리기</button>
+          </div>
+        </div>
+
+        <form class="news-form" id="newsForm" autocomplete="off" novalidate hidden>
+          <div class="news-form-row">
+            <div class="field">
+              <label class="label" for="newsCategory">카테고리</label>
+              <select class="input" id="newsCategory" name="newsCategory">
+                <option value="이슈·트렌드">이슈·트렌드</option>
+                <option value="요즘 유행">요즘 유행</option>
+                <option value="뉴스">뉴스</option>
+                <option value="IT·디자인">IT·디자인</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="newsAuthorInput">작성자</label>
+              <input class="input" id="newsAuthorInput" name="newsAuthor" type="text" maxlength="24" value="대표" placeholder="대표" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="newsTitleInput">제목</label>
+            <input class="input" id="newsTitleInput" name="newsTitle" type="text" maxlength="80" placeholder="한 줄 제목" />
+          </div>
+          <div class="field">
+            <label class="label" for="newsSummaryInput">요약 (2~3줄)</label>
+            <textarea class="input news-summary-input" id="newsSummaryInput" name="newsSummary" rows="2" maxlength="240" placeholder="핵심만 2~3줄로 짧게 적어 주세요…"></textarea>
+          </div>
+          <div class="field">
+            <label class="label" for="newsUrlInput">원문 링크 (선택)</label>
+            <input class="input" id="newsUrlInput" name="newsUrl" type="url" maxlength="300" placeholder="https://…" />
+          </div>
+          <div class="news-form-actions">
+            <button type="submit" class="submit news-submit" id="newsSubmitBtn">
+              <span class="news-submit-label">게시판에 올리기</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="news-list" id="newsList" role="list" aria-live="polite" aria-busy="true" aria-label="이슈 게시판 글 목록"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -2511,6 +2802,7 @@
       var TABLE = 'office_messages';
       var CHAT_TABLE = 'office_chat';
       var CAL_TABLE = 'office_calendar';
+      var NEWS_TABLE = 'office_news';
       var POLL_MS = 30000;
       var TIME_KEY = 'office.timeMode';
       var SOUND_KEY = 'office.sound';
@@ -2610,6 +2902,30 @@
         viewMonth: null,
         selected: null,
         lastUpdated: null
+      };
+
+      /* ---------- news board (office_news) ---------- */
+      var NEWS_CATS = {
+        '이슈·트렌드': { key: 'issue' },
+        '요즘 유행':   { key: 'trend' },
+        '뉴스':        { key: 'news' },
+        'IT·디자인':   { key: 'it' }
+      };
+      var NEWS_FILTERS = ['all', '이슈·트렌드', '요즘 유행', '뉴스', 'IT·디자인'];
+      var newsState = {
+        rows: [],
+        loaded: false,
+        loading: false,
+        submitting: false,
+        realtimeOk: false,
+        connection: 'checking',
+        filter: 'all',
+        openId: null,
+        confirmId: null,
+        pending: {},
+        newIds: {},
+        lastUpdated: null,
+        composing: false
       };
 
       /* ---------- dom helpers ---------- */
@@ -3993,14 +4309,16 @@
       }
 
       function applyMode(mode) {
-        if (mode !== 'chat' && mode !== 'calendar') mode = 'board';
+        if (mode !== 'chat' && mode !== 'calendar' && mode !== 'news') mode = 'board';
         state.uiMode = mode;
         var boardPanel = $('#boardPanel');
         var chatPanel = $('#chatPanel');
         var calPanel = $('#calendarPanel');
+        var newsPanel = $('#newsPanel');
         if (boardPanel) boardPanel.hidden = mode !== 'board';
         if (chatPanel) chatPanel.hidden = mode !== 'chat';
         if (calPanel) calPanel.hidden = mode !== 'calendar';
+        if (newsPanel) newsPanel.hidden = mode !== 'news';
         $all('.mode-btn').forEach(function (b) {
           var on = b.getAttribute('data-mode') === mode;
           b.classList.toggle('is-active', on);
@@ -4016,17 +4334,20 @@
         } else if (mode === 'calendar') {
           renderCalendar();
           if (!calState.loaded) loadCalendar({ silent: false });
+        } else if (mode === 'news') {
+          renderNews();
+          if (!newsState.loaded) loadNews({ silent: false });
         }
       }
 
       function setMode(mode) {
-        if (mode !== 'chat' && mode !== 'calendar') mode = 'board';
+        if (mode !== 'chat' && mode !== 'calendar' && mode !== 'news') mode = 'board';
         try { localStorage.setItem(MODE_KEY, mode); } catch (err) {}
         applyMode(mode);
       }
 
       function initMode() {
-        var MODES = ['board', 'chat', 'calendar'];
+        var MODES = ['board', 'chat', 'calendar', 'news'];
         var bar = $('#modeBar');
         if (bar) {
           bar.addEventListener('click', function (e) {
@@ -4945,6 +5266,436 @@
         loadCalendar({ silent: true });
       }
 
+      /* ---------- news board tab (office_news) ---------- */
+      var NEWS_AUTHOR_KEY = 'office.newsAuthor';
+      function newsActiveRows() {
+        return (newsState.rows || []).filter(function (r) { return r && r.status !== 'deleted'; });
+      }
+      function newsSortRows() {
+        newsState.rows.sort(function (a, b) {
+          var ta = Date.parse(a.created_at) || 0, tb = Date.parse(b.created_at) || 0;
+          if (tb !== ta) return tb - ta;
+          return (Number(b.id) || 0) - (Number(a.id) || 0);
+        });
+      }
+      function newsDateLabel(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return (d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+      function newsSafeUrl(u) {
+        u = String(u || '').trim();
+        return /^https?:\/\//i.test(u) ? u : '';
+      }
+      function newsCatOf(row) {
+        return NEWS_CATS[row && row.category] ? row.category : '이슈·트렌드';
+      }
+
+      var NEWS_CONN = {
+        checking: ['연결 확인 중', 'conn conn--checking'],
+        realtime: ['실시간 연결됨', 'conn conn--ok'],
+        polling: ['연결됨 · 자동 새로고침', 'conn conn--ok'],
+        offline: ['연결 끊김', 'conn conn--off']
+      };
+      function setNewsConnection(mode) {
+        if (newsState.connection === mode) return;
+        newsState.connection = mode;
+        var info = NEWS_CONN[mode] || NEWS_CONN.checking;
+        var box = $('#newsConn');
+        if (box) box.className = info[1];
+        var lab = $('#newsConn-label');
+        if (lab) lab.textContent = info[0];
+      }
+
+      function replaceNewsRow(id, row) {
+        for (var i = 0; i < newsState.rows.length; i++) {
+          if (String(newsState.rows[i].id) === id) { newsState.rows[i] = row; newsSortRows(); return true; }
+        }
+        return false;
+      }
+
+      function upsertNewsRow(row, opts) {
+        opts = opts || {};
+        if (!row || row.id === undefined || row.id === null) return;
+        var id = String(row.id);
+        var idx = -1;
+        for (var i = 0; i < newsState.rows.length; i++) {
+          if (String(newsState.rows[i].id) === id) { idx = i; break; }
+        }
+        if (idx >= 0) {
+          newsState.rows[idx] = Object.assign({}, newsState.rows[idx], row);
+        } else {
+          newsState.rows.push(row);
+          if (newsState.loaded && !opts.silent) newsState.newIds[id] = true;
+        }
+        newsSortRows();
+        renderNews();
+      }
+
+      function loadNews(opts) {
+        opts = opts || {};
+        if (!db) {
+          newsState.loaded = true;
+          setNewsConnection('offline');
+          renderNews();
+          return Promise.resolve(false);
+        }
+        if (newsState.loading) return Promise.resolve(false);
+        newsState.loading = true;
+        return db.from(NEWS_TABLE)
+          .select('id, created_at, title, summary, category, source_url, author, status')
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .then(function (res) {
+            if (res.error) throw res.error;
+            var rows = res.data || [];
+            var sig = function (list) {
+              return JSON.stringify(list.map(function (r) { return [r.id, r.status, r.created_at, r.title, r.summary, r.category, r.source_url, r.author]; }));
+            };
+            var before = sig(newsState.rows);
+            var after = sig(rows);
+            newsState.lastUpdated = new Date();
+            if (!newsState.loaded || before !== after) {
+              var prev = {};
+              newsState.rows.forEach(function (r) { prev[String(r.id)] = true; });
+              if (newsState.loaded) {
+                rows.forEach(function (r) { if (!prev[String(r.id)] && r.status !== 'deleted') newsState.newIds[String(r.id)] = true; });
+              }
+              newsState.rows = rows;
+              newsSortRows();
+            }
+            newsState.loaded = true;
+            newsState.loading = false;
+            if (newsState.connection !== 'realtime') {
+              setNewsConnection(newsState.realtimeOk ? 'realtime' : 'polling');
+            }
+            if (before !== after || !opts.silent) renderNews();
+            return true;
+          })
+          .catch(function (err) {
+            newsState.loading = false;
+            newsState.loaded = true;
+            setNewsConnection('offline');
+            renderNews();
+            if (!opts.silent) toast(friendlyError(err), 'error');
+            return false;
+          });
+      }
+
+      /* ---------- news board realtime ---------- */
+      var newsChannel = null;
+      function subscribeNewsRealtime() {
+        if (!db || typeof db.channel !== 'function') return;
+        try {
+          newsChannel = db.channel('office_news_changes');
+          newsChannel.on('postgres_changes', { event: '*', schema: 'public', table: NEWS_TABLE }, function (payload) {
+            if (!payload) return;
+            if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+              if (payload.new) upsertNewsRow(payload.new);
+            } else if (payload.eventType === 'DELETE') {
+              var oldId = payload.old && payload.old.id;
+              if (oldId !== undefined && oldId !== null) {
+                newsState.rows = newsState.rows.filter(function (r) { return String(r.id) !== String(oldId); });
+                renderNews();
+              }
+            }
+          });
+          newsChannel.subscribe(function (status) {
+            if (status === 'SUBSCRIBED') {
+              newsState.realtimeOk = true;
+              setNewsConnection('realtime');
+            } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+              newsState.realtimeOk = false;
+              setNewsConnection(newsState.loaded ? (newsState.connection === 'offline' ? 'offline' : 'polling') : 'checking');
+            }
+          });
+        } catch (err) {
+          newsState.realtimeOk = false;
+        }
+      }
+
+      /* ---------- news board rendering ---------- */
+      function renderNewsTabs() {
+        var active = newsActiveRows();
+        var cnt = $('#newsCount');
+        if (cnt) cnt.textContent = newsState.loaded ? String(active.length) : '–';
+        var total = $('#newsTotal');
+        if (total) total.textContent = newsState.loaded ? String(active.length) : '–';
+        var counts = { all: active.length };
+        NEWS_FILTERS.forEach(function (f) { if (f !== 'all') counts[f] = 0; });
+        active.forEach(function (r) {
+          var c = newsCatOf(r);
+          counts[c] = (counts[c] || 0) + 1;
+        });
+        $all('[data-nfcount]').forEach(function (b) {
+          var k = b.getAttribute('data-nfcount');
+          b.textContent = newsState.loaded ? String(counts[k] || 0) : '–';
+        });
+        $all('#newsFilters .news-filter').forEach(function (b) {
+          var on = b.getAttribute('data-cat') === newsState.filter;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var upd = $('#newsUpdated');
+        if (upd) {
+          if (newsState.lastUpdated) {
+            var d = newsState.lastUpdated;
+            upd.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' 업데이트';
+          } else {
+            upd.textContent = '';
+          }
+        }
+      }
+
+      function newsItem(row) {
+        var idStr = String(row.id);
+        var cat = newsCatOf(row);
+        var catKey = NEWS_CATS[cat].key;
+        var open = newsState.openId === idStr;
+        var pending = !!newsState.pending[idStr];
+        var confirming = newsState.confirmId === idStr;
+
+        var rowBtn = el('button', {
+          type: 'button',
+          class: 'news-row',
+          'aria-expanded': open ? 'true' : 'false',
+          'aria-controls': 'newsBody-' + idStr,
+          onclick: function () { toggleNewsItem(idStr); }
+        },
+          el('span', { class: 'news-cat news-cat--' + catKey, text: cat }),
+          el('span', { class: 'news-main' },
+            el('span', { class: 'news-title', text: String(row.title || '') }),
+            el('span', { class: 'news-meta' },
+              el('span', { class: 'news-author', text: String(row.author || '흐엥') }),
+              el('span', { class: 'news-dot', 'aria-hidden': 'true', text: '·' }),
+              el('span', { class: 'news-date', text: newsDateLabel(row.created_at) })
+            )
+          ),
+          el('span', { class: 'news-caret', 'aria-hidden': 'true', text: open ? '▴' : '▾' })
+        );
+
+        var foot = el('div', { class: 'news-foot' });
+        var url = newsSafeUrl(row.source_url);
+        if (url) {
+          foot.append(el('a', {
+            class: 'news-link',
+            href: url,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            onclick: function (ev) { ev.stopPropagation(); }
+          }, '원문 보기 ↗'));
+        }
+        if (confirming) {
+          foot.append(el('span', { class: 'del-confirm-text', text: '정말 삭제할까요?' }));
+          foot.append(el('button', {
+            type: 'button',
+            class: 'act-btn act-danger',
+            disabled: pending,
+            onclick: function () { softDeleteNews(row); }
+          }, pending ? '삭제 중…' : '삭제'));
+          foot.append(el('button', {
+            type: 'button',
+            class: 'act-btn',
+            disabled: pending,
+            onclick: function () { newsState.confirmId = null; renderNews(); }
+          }, '취소'));
+        } else {
+          foot.append(el('button', {
+            type: 'button',
+            class: 'act-btn act-del',
+            disabled: pending,
+            title: '이 글을 게시판에서 지우기',
+            onclick: function () { newsState.confirmId = idStr; renderNews(); }
+          }, '🗑️ 삭제'));
+        }
+
+        var body = el('div', { class: 'news-body', id: 'newsBody-' + idStr, hidden: !open },
+          el('p', { class: 'news-summary', text: String(row.summary || '') }),
+          foot
+        );
+
+        var cls = 'news-item news-cat--' + catKey + (open ? ' is-open' : '') + (newsState.newIds[idStr] ? ' is-new' : '');
+        return el('article', { class: cls, 'data-id': row.id, role: 'listitem' }, rowBtn, body);
+      }
+
+      function renderNews() {
+        renderNewsTabs();
+        var box = $('#newsList');
+        if (!box) return;
+        box.setAttribute('aria-busy', newsState.loaded ? 'false' : 'true');
+        if (!newsState.loaded) {
+          box.replaceChildren(el('div', { class: 'news-skeleton' }), el('div', { class: 'news-skeleton' }), el('div', { class: 'news-skeleton' }));
+          return;
+        }
+        var active = newsActiveRows();
+        var rows = newsState.filter === 'all' ? active : active.filter(function (r) { return newsCatOf(r) === newsState.filter; });
+        if (!rows.length) {
+          var title = newsState.filter === 'all' ? '아직 올라온 글이 없어요' : "'" + newsState.filter + "' 글은 아직 없어요";
+          var desc = newsState.filter === 'all' ? '흐엥이나 뮤즈가 새 글을 올리면 여기에 바로 나타나요.' : '다른 카테고리를 눌러 보거나 ＋ 글 올리기로 직접 올려 보세요.';
+          box.replaceChildren(el('div', { class: 'news-empty' },
+            el('div', { class: 'news-empty-ico', 'aria-hidden': 'true', text: '📭' }),
+            el('div', { class: 'news-empty-title', text: title }),
+            el('div', { class: 'news-empty-desc', text: desc })
+          ));
+          newsState.newIds = {};
+          return;
+        }
+        var frag = document.createDocumentFragment();
+        rows.forEach(function (r) { frag.append(newsItem(r)); });
+        box.replaceChildren(frag);
+        newsState.newIds = {};
+      }
+
+      function toggleNewsItem(idStr) {
+        newsState.openId = newsState.openId === idStr ? null : idStr;
+        newsState.confirmId = null;
+        renderNews();
+      }
+
+      function softDeleteNews(row) {
+        var idStr = String(row.id);
+        if (newsState.pending[idStr]) return;
+        if (!db) { toast('지금은 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.', 'error'); return; }
+        var prev = row.status;
+        newsState.pending[idStr] = true;
+        newsState.confirmId = null;
+        renderNews();
+        /* soft delete: PATCH /rest/v1/office_news?id=eq.<id>  { "status": "deleted" } */
+        db.from(NEWS_TABLE).update({ status: 'deleted' }).eq('id', row.id)
+          .select('id, created_at, title, summary, category, source_url, author, status')
+          .single()
+          .then(function (res) {
+            if (res.error) throw res.error;
+            delete newsState.pending[idStr];
+            if (res.data) replaceNewsRow(idStr, res.data); else row.status = 'deleted';
+            if (newsState.openId === idStr) newsState.openId = null;
+            renderNews();
+            toast('글을 삭제했어요.');
+          })
+          .catch(function (err) {
+            delete newsState.pending[idStr];
+            row.status = prev;
+            renderNews();
+            toast(friendlyError(err), 'error');
+          });
+      }
+
+      function renderNewsForm() {
+        var form = $('#newsForm');
+        if (form) form.hidden = !newsState.composing;
+        var toggle = $('#newsComposeToggle');
+        if (toggle) toggle.setAttribute('aria-expanded', newsState.composing ? 'true' : 'false');
+        var btn = $('#newsSubmitBtn');
+        if (btn) {
+          btn.disabled = !!newsState.submitting;
+          var lab = btn.querySelector('.news-submit-label');
+          if (lab) lab.textContent = newsState.submitting ? '올리는 중…' : '게시판에 올리기';
+        }
+      }
+
+      function handleNewsSubmit(ev) {
+        if (ev) ev.preventDefault();
+        if (newsState.submitting) return;
+        var titleInput = $('#newsTitleInput');
+        var summaryInput = $('#newsSummaryInput');
+        var catSelect = $('#newsCategory');
+        var urlInput = $('#newsUrlInput');
+        var authorInput = $('#newsAuthorInput');
+        if (!titleInput || !summaryInput) return;
+        var title = String(titleInput.value || '').trim();
+        var summary = String(summaryInput.value || '').trim();
+        var category = String((catSelect && catSelect.value) || '이슈·트렌드');
+        var url = String((urlInput && urlInput.value) || '').trim();
+        var author = String((authorInput && authorInput.value) || '').trim() || '대표';
+        if (!NEWS_CATS[category]) category = '이슈·트렌드';
+        if (!title) { shake(titleInput); titleInput.focus(); toast('제목을 적어 주세요.', 'error'); return; }
+        if (title.length > 80) { shake(titleInput); toast('제목은 80자까지 적을 수 있어요.', 'error'); return; }
+        if (!summary) { shake(summaryInput); summaryInput.focus(); toast('요약을 적어 주세요.', 'error'); return; }
+        if (summary.length > 240) { shake(summaryInput); toast('요약은 240자까지 적을 수 있어요.', 'error'); return; }
+        if (url && !/^https?:\/\//i.test(url)) { shake(urlInput); urlInput.focus(); toast('원문 링크는 http:// 또는 https://로 시작해야 해요.', 'error'); return; }
+        if (author.length > 24) author = author.slice(0, 24);
+        if (!db) { toast('지금은 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.', 'error'); return; }
+
+        try { localStorage.setItem(NEWS_AUTHOR_KEY, author); } catch (err) {}
+
+        var row = { title: title, summary: summary, category: category, source_url: url || null, author: author, status: 'active' };
+        newsState.submitting = true;
+        renderNewsForm();
+        db.from(NEWS_TABLE).insert(row)
+          .select('id, created_at, title, summary, category, source_url, author, status')
+          .single()
+          .then(function (res) {
+            if (res.error) throw res.error;
+            newsState.submitting = false;
+            if (res.data) {
+              upsertNewsRow(res.data, { silent: true });
+              newsState.openId = String(res.data.id);
+              newsState.filter = 'all';
+              renderNews();
+            }
+            newsState.composing = false;
+            titleInput.value = '';
+            summaryInput.value = '';
+            if (urlInput) urlInput.value = '';
+            renderNewsForm();
+            renderNews();
+            toast('이슈 게시판에 올렸어요.');
+          })
+          .catch(function (err) {
+            newsState.submitting = false;
+            renderNewsForm();
+            toast(friendlyError(err), 'error');
+          });
+      }
+
+      function initNews() {
+        var savedAuthor = null;
+        try { savedAuthor = localStorage.getItem(NEWS_AUTHOR_KEY); } catch (err) {}
+        var au = $('#newsAuthorInput');
+        if (au && savedAuthor) au.value = savedAuthor;
+
+        var filters = $('#newsFilters');
+        if (filters) filters.addEventListener('click', function (ev) {
+          var b = ev.target.closest ? ev.target.closest('.news-filter') : null;
+          if (!b) return;
+          var cat = b.getAttribute('data-cat');
+          if (NEWS_FILTERS.indexOf(cat) === -1) cat = 'all';
+          newsState.filter = cat;
+          newsState.confirmId = null;
+          renderNews();
+        });
+
+        var refresh = $('#newsRefresh');
+        if (refresh) refresh.addEventListener('click', function () {
+          loadNews({ silent: false }).then(function (ok) { if (ok) toast('새로고침했어요.'); });
+        });
+
+        var toggle = $('#newsComposeToggle');
+        if (toggle) toggle.addEventListener('click', function () {
+          newsState.composing = !newsState.composing;
+          renderNewsForm();
+          if (newsState.composing) {
+            var t = $('#newsTitleInput');
+            if (t) { try { t.focus(); } catch (err) {} }
+          }
+        });
+
+        var form = $('#newsForm');
+        if (form) form.addEventListener('submit', handleNewsSubmit);
+        var ta = $('#newsSummaryInput');
+        if (ta) ta.addEventListener('keydown', function (ev) {
+          if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+            ev.preventDefault();
+            if (form) form.requestSubmit ? form.requestSubmit() : handleNewsSubmit();
+          }
+        });
+
+        renderNewsForm();
+        renderNews();
+        subscribeNewsRealtime();
+        loadNews({ silent: true });
+      }
+
       /* ---------- characters, roaming & all-hands meetings ---------- */
       var ROSTER = [];
       var ROSTER_BY_ID = {};
@@ -5678,6 +6429,7 @@
         initMeetingBtn();
         initChat();
         initCalendar();
+        initNews();
         initMode();
 
         document.addEventListener('visibilitychange', function () {
@@ -5691,6 +6443,9 @@
           if (calState.lastUpdated && (Date.now() - calState.lastUpdated.getTime()) > POLL_MS) {
             loadCalendar({ silent: true });
           }
+          if (newsState.lastUpdated && (Date.now() - newsState.lastUpdated.getTime()) > POLL_MS) {
+            loadNews({ silent: true });
+          }
         });
 
         render();
@@ -5702,6 +6457,7 @@
           loadMessages({ silent: true });
           loadChatMessages({ silent: true });
           loadCalendar({ silent: true });
+          loadNews({ silent: true });
         }, POLL_MS);
 
         setInterval(updateTimeLabels, 15000);

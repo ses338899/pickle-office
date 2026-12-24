@@ -2394,6 +2394,30 @@
         if (typeof KR_HOLIDAYS === 'undefined') return null;
         return KR_HOLIDAYS[seoulDateKey()] || null;
       }
+      /* 🎄 2026 크리스마스 특별 규칙(Asia/Seoul): 이브(12-24)는 종일 퇴근, 성탄절(12-25)은 16시부터 조기퇴근 */
+      function seoulHour(d) {
+        try {
+          return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', hourCycle: 'h23' }).format(d || new Date()));
+        } catch (err) {
+          return new Date((d || new Date()).getTime() + 9 * 3600000).getUTCHours();
+        }
+      }
+      function xmasAutoOffwork(d) {
+        var key = seoulDateKey(d);
+        if (key === '2026-12-24') return { on: true, kind: 'eve', tag: 'xmas2026' };
+        if (key === '2026-12-25') {
+          return seoulHour(d) >= 16
+            ? { on: true, kind: 'xmas4', tag: 'xmas2026' }
+            : { on: false, kind: 'work', tag: 'xmas2026' };
+        }
+        return null;
+      }
+      function autoOffworkToday() {
+        var sp = xmasAutoOffwork();
+        if (sp) return sp;
+        var hol = todayKrHoliday();
+        return { on: !!hol, kind: hol ? 'holiday' : 'work', tag: '' };
+      }
       function applyXmasLights(dark) {
         xmas.dark = !!dark;
         var room = $('#room');
@@ -2407,11 +2431,18 @@
         }
       }
       function offworkBadgeHtml(on) {
-        var hol = todayKrHoliday();
         if (!on) return '';
+        var hint = '<span class="ow-hint"> · 💼 출근을 누르면 돌아와요</span>';
+        var sp = xmasAutoOffwork();
+        if (sp) {
+          if (sp.kind === 'eve') return '🎄 크리스마스이브 — 오늘 다들 퇴근했어요!' + hint;
+          if (sp.kind === 'xmas4') return '🎄 성탄절 4시 조기퇴근! — 전원 퇴근했어요' + hint;
+          return '🎄 오늘은 퇴근! — 전원 퇴근했어요!' + hint;
+        }
+        var hol = todayKrHoliday();
         var name = hol ? krHolidayTitle(hol) : '';
         var head = name ? '🎄 ' + name + ' 휴무 — 전원 퇴근!' : '🎄 오늘은 퇴근! — 전원 퇴근했어요!';
-        return head + '<span class="ow-hint"> · 💼 출근을 누르면 돌아와요</span>';
+        return head + hint;
       }
       function applyOffwork(on, silent) {
         var was = xmas.offwork;
@@ -2454,9 +2485,14 @@
           scheduleAutoMeeting();
         }
         if (!silent) {
+          var sp = xmasAutoOffwork();
           var hol = todayKrHoliday();
           toast(xmas.offwork
-            ? (hol ? '🎄 ' + krHolidayTitle(hol) + ' 휴무 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.' : '🏖️ 퇴근 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.')
+            ? (sp && sp.kind === 'eve' ? '🎄 크리스마스이브 — 오늘 다들 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.'
+              : sp && sp.kind === 'xmas4' ? '🎄 성탄절 4시 조기퇴근 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.'
+              : sp ? '🏖️ 퇴근 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.'
+              : hol ? '🎄 ' + krHolidayTitle(hol) + ' 휴무 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.'
+              : '🏖️ 퇴근 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.')
             : '💼 출근 — 산타모자 쓴 직원들이 돌아왔어요!');
         }
       }
@@ -2473,12 +2509,14 @@
         });
 
         var todayKey = seoulDateKey();
-        var on = !!todayKrHoliday(); /* 빨간날(공휴일)이면 자동 퇴근 모드 */
+        var auto = autoOffworkToday();
+        var on = auto.on; /* 빨간날(공휴일)·크리스마스 특별 규칙이면 자동 퇴근 모드 */
         try {
           var savedWork = localStorage.getItem(OFFWORK_KEY);
           if (savedWork) {
             var parts = String(savedWork).split(':');
-            if (parts[0] === todayKey) on = parts[1] === 'on';
+            /* 그날 자동 규칙이 바뀐 날(2026 크리스마스)은 이전 버전이 남긴 값(태그 없음)을 무시하고 새 규칙을 따른다 */
+            if (parts[0] === todayKey && (parts[2] || '') === auto.tag) on = parts[1] === 'on';
           }
         } catch (err) {}
         applyOffwork(on, true);
@@ -2486,7 +2524,7 @@
         if (obtn) obtn.addEventListener('click', function (e) {
           e.stopPropagation();
           applyOffwork(!xmas.offwork, false);
-          try { localStorage.setItem(OFFWORK_KEY, todayKey + ':' + (xmas.offwork ? 'on' : 'off')); } catch (err) {}
+          try { localStorage.setItem(OFFWORK_KEY, todayKey + ':' + (xmas.offwork ? 'on' : 'off') + (auto.tag ? ':' + auto.tag : '')); } catch (err) {}
         });
       }
 

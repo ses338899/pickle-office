@@ -987,6 +987,112 @@
     @media (max-width: 680px) {
       .hero h1 span.view-badge { font-size: 11px; top: -3px; margin-left: 6px; }
     }
+      /* ---------- 🎅 산타모자 (캐릭터 스프라이트 위에 함께 따라다님) ---------- */
+    .char-btn .santa-hat {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+      z-index: 2;
+      transform-origin: 50% 86%;
+      transform: rotate(var(--hat-r, 0deg)) scaleX(var(--hat-f, 1));
+      filter: drop-shadow(0 1.5px 1px rgba(50, 30, 12, .28));
+      transition: opacity .3s ease;
+    }
+    .char-btn .santa-hat svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .char-btn.is-walking .santa-hat { animation: santaHatWalk 1.05s ease-in-out infinite; }
+    @keyframes santaHatWalk {
+      0%, 100% { transform: translateY(0) rotate(calc(var(--hat-r, 0deg) - 1.2deg)) scaleX(var(--hat-f, 1)); }
+      50% { transform: translateY(calc(var(--u) * -2.2)) rotate(calc(var(--hat-r, 0deg) + 1.2deg)) scaleX(var(--hat-f, 1)); }
+    }
+    /* 스프라이트(360px 기준)의 머리·귀 위치에 맞춘 개별 배치 */
+    .santa-hat--heuang    { left: 28.4%; top: 2.8%;   width: 64.0%; --hat-r: 4deg;  --hat-f: 1; }
+    .santa-hat--kurimanju { left: 31.7%; top: -15.5%; width: 51.0%; --hat-r: -3deg; --hat-f: -1; }
+    .santa-hat--shisa     { left: 34.6%; top: -16.8%; width: 42.9%; --hat-r: 3deg;  --hat-f: -1; }
+    .santa-hat--chiikawa  { left: 33.8%; top: -14.9%; width: 49.2%; --hat-r: 2deg;  --hat-f: 1; }
+    .santa-hat--momonga   { left: 37.0%; top: -4.4%;  width: 43.7%; --hat-r: 11deg; --hat-f: 1; }
+    .santa-hat--kani      { left: 35.1%; top: -3.1%;  width: 49.0%; --hat-r: -2deg; --hat-f: -1; }
+    .santa-hat--hachiware { left: 31.8%; top: -17.1%; width: 52.6%; --hat-r: -2deg; --hat-f: 1; }
+
+
+    /* ---------- 🎄 크리스마스 장식 · 소등(밤) 모드 · 휴일 퇴근 모드 ---------- */
+    .floorplan .room--lounge .room-label { left: 58%; }
+
+    .xmas-toggles { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .time-btn.xmas-toggle {
+      border: 1px solid var(--line);
+      background: rgba(6, 13, 31, .62);
+      padding: 7px 12px;
+    }
+    .time-btn.xmas-toggle:hover { color: var(--text); border-color: var(--line-strong); }
+    .time-btn.xmas-toggle.is-on {
+      color: #fff6dd;
+      border-color: #f6c453;
+      background: rgba(246, 196, 83, .14);
+      box-shadow: 0 0 24px -10px rgba(246, 196, 83, .95);
+    }
+    .time-btn.xmas-toggle#offworkBtn.is-on {
+      color: #ffeed2;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, .18);
+      box-shadow: 0 0 24px -10px rgba(245, 158, 11, .95);
+    }
+    .time-btn.xmas-toggle:focus-visible { outline: 2px solid rgba(253, 230, 138, .75); outline-offset: 2px; }
+
+    /* cosy night overlay: above rooms+walls+window, below room labels(z4) & characters(z5) */
+    .xmas-night {
+      position: absolute; inset: 0; z-index: 3;
+      pointer-events: none; opacity: 0;
+      transition: opacity .7s ease;
+      background:
+        radial-gradient(ellipse 30% 44% at 91.9% 76%, rgba(255, 198, 112, .22), rgba(255, 198, 112, 0) 70%),
+        radial-gradient(ellipse 64% 26% at 50% 7%, rgba(255, 214, 150, .10), rgba(255, 214, 150, 0) 72%),
+        linear-gradient(180deg, rgba(10, 17, 46, .58), rgba(6, 10, 30, .66));
+    }
+    .floorplan[data-xmas="dark"] .xmas-night { opacity: 1; }
+
+    .xmas-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    .xmas-deco { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+    .xmas-layer .xl-glow { opacity: .14; transition: opacity .7s ease; }
+    .floorplan[data-xmas="dark"] .xmas-layer .xl-glow { opacity: 1; }
+    .xmas-layer .xl-wire { fill: none; stroke: #6b4f3a; stroke-width: 1.6; stroke-linecap: round; opacity: .6; }
+    .floorplan[data-xmas="dark"] .xmas-layer .xl-wire { opacity: .8; }
+    .xmas-layer .xl-bulb { animation: xlTwinkle 2.8s ease-in-out infinite; }
+    .xmas-layer .xl-bulb.b2 { animation-delay: .7s; }
+    .xmas-layer .xl-bulb.b3 { animation-delay: 1.4s; }
+    .xmas-layer .xl-bulb.b4 { animation-delay: 2.1s; }
+    .floorplan[data-xmas="dark"] .xmas-layer .xl-bulb {
+      filter: drop-shadow(0 0 2.6px rgba(255, 216, 132, .98)) drop-shadow(0 0 6px rgba(255, 188, 86, .7));
+    }
+    .floorplan[data-xmas="dark"] .xmas-layer .xl-star { filter: drop-shadow(0 0 4px rgba(255, 224, 130, .95)) drop-shadow(0 0 9px rgba(255, 196, 80, .7)); }
+    @keyframes xlTwinkle { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+    /* 휴일 퇴근 모드: 직원 전원 퇴근(숨김) + 휴무 배지 */
+    .char-btn { transition: opacity .45s ease, visibility .45s ease; }
+    .floorplan[data-offwork="on"] .char-btn { opacity: 0 !important; visibility: hidden; pointer-events: none !important; }
+    .floorplan[data-offwork="on"] .char-bubble,
+    .floorplan[data-offwork="on"] .ambient-bubble { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    .xmas-offwork-badge {
+      position: absolute; left: 50%; top: calc(20.3% + 6px);
+      transform: translate(-50%, 0) scale(.96);
+      transform-origin: 50% 50%;
+      z-index: 7; pointer-events: none;
+      display: inline-flex; align-items: center;
+      padding: 5px 15px 5.5px;
+      border-radius: 999px;
+      background: rgba(255, 250, 238, .97);
+      border: 1.5px solid rgba(246, 196, 83, .92);
+      box-shadow: 0 4px 14px -4px rgba(40, 25, 5, .55), 0 0 24px -6px rgba(246, 196, 83, .85);
+      color: #6a4526;
+      font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
+      line-height: 1.25; white-space: nowrap;
+      opacity: 0; visibility: hidden;
+      transition: opacity .45s ease, transform .45s ease, visibility .45s;
+    }
+    .floorplan[data-offwork="on"] .xmas-offwork-badge { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+    @media (max-width: 680px) {
+      .xmas-offwork-badge { font-size: 11px; padding: 3.5px 11px 4px; }
+      .xmas-offwork-badge .ow-hint { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1061,10 +1167,14 @@
             자동
           </button>
         </div>
+        <div class="xmas-toggles" role="group" aria-label="크리스마스 조명 · 퇴근 모드">
+          <button type="button" class="time-btn xmas-toggle is-on" id="xmasLightsBtn" aria-pressed="true" title="크리스마스 조명 켜기 — 밝은 비서실로 돌아가기">💡 불 켜기</button>
+          <button type="button" class="time-btn xmas-toggle" id="offworkBtn" aria-pressed="false" title="퇴근 — 직원 전원 퇴근(휴일 모드)">🏖️ 퇴근</button>
+        </div>
         <span class="time-note" id="timeNote"></span>
       </div>
 
-      <div class="floorplan" id="room" data-time="night" data-active="all" data-active-room="" data-hover="" data-meeting="off" data-weather="clear">
+      <div class="floorplan" id="room" data-time="night" data-active="all" data-active-room="" data-hover="" data-meeting="off" data-weather="clear" data-xmas="dark" data-offwork="off">
         <div class="floor-scroll" id="floorScroll">
           <div class="floor-inner" id="floorInner">
             <!-- shared svg defs (patterns / gradients used by the floorplan) -->
@@ -1407,6 +1517,258 @@
               <rect x="24" y="146" width="1152" height="26" rx="9" fill="url(#sillGrad)" stroke="#b3a086" stroke-width="1.5"/><path d="M40 153 H1160" stroke="#fff6e6" stroke-width="2" opacity=".6"/><path d="M24 170 H1176" stroke="#8d7b64" stroke-width="1.2" opacity=".7"/><path fill-rule="evenodd" d="M50 168 H1150 A14 14 0 0 1 1164 182 V682 A14 14 0 0 1 1150 696 H50 A14 14 0 0 1 36 682 V182 A14 14 0 0 1 50 168 Z M50 180 H1150 A4 4 0 0 1 1154 184 V682 A4 4 0 0 1 1150 686 H50 A4 4 0 0 1 46 682 V184 A4 4 0 0 1 50 180 Z" fill="#6b5f57" stroke="#443b35" stroke-width="1.4"/><rect x="434" y="180" width="12" height="156" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="434" y="390" width="12" height="42" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="46" y="420" width="400" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="434" y="480" width="12" height="206" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="738" y="480" width="12" height="206" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="446" y="480" width="190" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="692" y="480" width="88" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="836" y="480" width="318" height="12" fill="#6b5f57" stroke="#443b35" stroke-width="1.2"/><rect x="434" y="336" width="12" height="54" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><rect x="434" y="432" width="12" height="48" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><rect x="636" y="480" width="56" height="12" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><rect x="780" y="480" width="56" height="12" fill="#ead9bd" stroke="#a8926f" stroke-width="1"/><path d="M 492 336 A 52 52 0 0 1 481 368" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(440 336) rotate(38)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M 492 480 A 52 52 0 0 0 481 448" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(440 480) rotate(-38)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M 640 498 A 52 52 0 0 0 666 543" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(692 498) rotate(120)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M 832 498 A 52 52 0 0 1 806 543" fill="none" stroke="#f7ecd8" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><g transform="translate(780 498) rotate(60)"><rect x="0" y="-2.6" width="52" height="5.2" rx="2.4" fill="#b9855a" stroke="#7d542f" stroke-width="1.2"/><circle cx="45" cy="0" r="1.7" fill="#f6d98a"/></g><path d="M46 180 H434 M446 180 H1154 M46 432 H434 M46 686 H434 M750 492 H1154 M446 492 H738" stroke="#9a8b80" stroke-width="1.2" opacity=".55" fill="none"/>
             </svg>
 
+            <!-- ================= 🎄 CHRISTMAS DECOR (휴게실 트리 · 가랜드 · 전구) + 소등 오버레이 ================= -->
+            <div class="xmas-night" aria-hidden="true"></div>
+            <div class="xmas-layer" id="xmasLayer" aria-hidden="true">
+              <svg class="xmas-deco" viewBox="0 0 1200 720" preserveAspectRatio="none" focusable="false">
+<defs>
+<radialGradient id="xlWarm" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#ffd68c" stop-opacity=".8"/>
+<stop offset=".45" stop-color="#ffc06a" stop-opacity=".38"/>
+<stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g class="xl-glows"><ellipse class="xl-glow" cx="1103" cy="530" rx="165" ry="130" fill="url(#xlWarm)"/>
+<ellipse class="xl-glow" cx="600" cy="34" rx="590" ry="58" fill="url(#xlWarm)" opacity=".45"/>
+<ellipse class="xl-glow" cx="209" cy="196" rx="186.4" ry="30" fill="url(#xlWarm)" opacity=".8"/>
+<ellipse class="xl-glow" cx="1051" cy="206" rx="124.4" ry="30" fill="url(#xlWarm)" opacity=".8"/>
+<ellipse class="xl-glow" cx="240" cy="443" rx="214.9" ry="30" fill="url(#xlWarm)" opacity=".8"/>
+<ellipse class="xl-glow" cx="658" cy="510" rx="81" ry="30" fill="url(#xlWarm)" opacity=".8"/>
+<ellipse class="xl-glow" cx="874" cy="510" rx="76" ry="30" fill="url(#xlWarm)" opacity=".8"/>
+<ellipse class="xl-glow" cx="404" cy="222" rx="31.2" ry="31.2" fill="url(#xlWarm)" opacity=".7"/>
+<ellipse class="xl-glow" cx="1108" cy="238" rx="39" ry="39" fill="url(#xlWarm)" opacity=".7"/>
+<ellipse class="xl-glow" cx="421" cy="488" rx="28.6" ry="28.6" fill="url(#xlWarm)" opacity=".7"/>
+<ellipse class="xl-glow" cx="474" cy="509" rx="28.6" ry="28.6" fill="url(#xlWarm)" opacity=".7"/></g>
+<g class="xl-window-lights"><path class="xl-wire" d="M40 30 Q99 56 158 30 M158 30 Q217 50 276 30 M276 30 Q335 56 394 30 M394 30 Q453 50 512 30 M512 30 Q571 56 630 30 M630 30 Q689 50 748 30 M748 30 Q807 56 866 30 M866 30 Q925 50 984 30 M984 30 Q1043 56 1102 30 M1102 30 Q1131 50 1160 30"/>
+<circle class="xl-bulb b1" cx="158" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="276" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="394" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="512" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="630" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="748" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="866" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="984" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="1102" cy="31.5" r="2.6" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="99" cy="47" r="2.5" fill="#ffb3a6" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="217" cy="44" r="2.5" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="335" cy="47" r="2.5" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="453" cy="44" r="2.5" fill="#ffb3a6" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="571" cy="47" r="2.5" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="689" cy="44" r="2.5" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="807" cy="47" r="2.5" fill="#ffb3a6" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="925" cy="44" r="2.5" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="1043" cy="47" r="2.5" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="1131" cy="44" r="2.5" fill="#ffb3a6" stroke="#c98f3a" stroke-width=".5"/></g>
+<path d="M70 182 Q209 202 348 182" fill="none" stroke="#2c7352" stroke-width="9" stroke-linecap="round"/>
+<path d="M70 182 Q209 202 348 182" fill="none" stroke="#3c8b64" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<circle cx="77.7" cy="181.7" r="4" fill="#3c8b64"/>
+<circle cx="93.2" cy="183.7" r="4.6" fill="#4f9f78"/>
+<circle cx="108.6" cy="185.4" r="4" fill="#3c8b64"/>
+<circle cx="124.1" cy="186.9" r="4.6" fill="#4f9f78"/>
+<circle cx="139.5" cy="188.1" r="4" fill="#3c8b64"/>
+<circle cx="154.9" cy="189.1" r="4.6" fill="#4f9f78"/>
+<circle cx="170.4" cy="189.8" r="4" fill="#3c8b64"/>
+<circle cx="185.8" cy="190.3" r="4.6" fill="#4f9f78"/>
+<circle cx="201.3" cy="190.6" r="4" fill="#3c8b64"/>
+<circle cx="216.7" cy="190.6" r="4.6" fill="#4f9f78"/>
+<circle cx="232.2" cy="190.3" r="4" fill="#3c8b64"/>
+<circle cx="247.6" cy="189.8" r="4.6" fill="#4f9f78"/>
+<circle cx="263.1" cy="189.1" r="4" fill="#3c8b64"/>
+<circle cx="278.5" cy="188.1" r="4.6" fill="#4f9f78"/>
+<circle cx="293.9" cy="186.9" r="4" fill="#3c8b64"/>
+<circle cx="309.4" cy="185.4" r="4.6" fill="#4f9f78"/>
+<circle cx="324.8" cy="183.7" r="4" fill="#3c8b64"/>
+<circle cx="340.3" cy="181.7" r="4.6" fill="#4f9f78"/>
+<circle cx="111.7" cy="193.3" r="3.7" fill="#de4f45" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="110.6" cy="192.1" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="209" cy="198.2" r="3.7" fill="#f4c24d" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="207.9" cy="197" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="306.3" cy="193.3" r="3.7" fill="#fff3da" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="305.2" cy="192.1" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle class="xl-bulb b1" cx="92.2" cy="188.1" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="153.4" cy="193.6" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="222.9" cy="195.1" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="286.8" cy="192.1" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="334.1" cy="187.1" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<path d="M962 187 Q1051 217 1140 187" fill="none" stroke="#2c7352" stroke-width="9" stroke-linecap="round"/>
+<path d="M962 187 Q1051 217 1140 187" fill="none" stroke="#3c8b64" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<circle cx="970.1" cy="188.2" r="4" fill="#3c8b64"/>
+<circle cx="986.3" cy="192.7" r="4.6" fill="#4f9f78"/>
+<circle cx="1002.5" cy="196.1" r="4" fill="#3c8b64"/>
+<circle cx="1018.6" cy="198.6" r="4.6" fill="#4f9f78"/>
+<circle cx="1034.8" cy="200.1" r="4" fill="#3c8b64"/>
+<circle cx="1051" cy="200.6" r="4.6" fill="#4f9f78"/>
+<circle cx="1067.2" cy="200.1" r="4" fill="#3c8b64"/>
+<circle cx="1083.4" cy="198.6" r="4.6" fill="#4f9f78"/>
+<circle cx="1099.5" cy="196.1" r="4" fill="#3c8b64"/>
+<circle cx="1115.7" cy="192.7" r="4.6" fill="#4f9f78"/>
+<circle cx="1131.9" cy="188.2" r="4" fill="#3c8b64"/>
+<circle cx="997.6" cy="202.8" r="3.7" fill="#de4f45" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="996.5" cy="201.6" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="1059.9" cy="208" r="3.7" fill="#f4c24d" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="1058.8" cy="206.8" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="1113.3" cy="200.8" r="3.7" fill="#fff3da" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="1112.2" cy="199.6" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle class="xl-bulb b1" cx="979.8" cy="195.6" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="1026.1" cy="204" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="1072.4" cy="204.3" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="1122.2" cy="195.6" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<path d="M78 431 Q240 447 402 431" fill="none" stroke="#2c7352" stroke-width="9" stroke-linecap="round"/>
+<path d="M78 431 Q240 447 402 431" fill="none" stroke="#3c8b64" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<circle cx="85.7" cy="430.3" r="4" fill="#3c8b64"/>
+<circle cx="101.1" cy="431.7" r="4.6" fill="#4f9f78"/>
+<circle cx="116.6" cy="433" r="4" fill="#3c8b64"/>
+<circle cx="132" cy="434" r="4.6" fill="#4f9f78"/>
+<circle cx="147.4" cy="435" r="4" fill="#3c8b64"/>
+<circle cx="162.9" cy="435.8" r="4.6" fill="#4f9f78"/>
+<circle cx="178.3" cy="436.4" r="4" fill="#3c8b64"/>
+<circle cx="193.7" cy="436.9" r="4.6" fill="#4f9f78"/>
+<circle cx="209.1" cy="437.3" r="4" fill="#3c8b64"/>
+<circle cx="224.6" cy="437.5" r="4.6" fill="#4f9f78"/>
+<circle cx="240" cy="437.6" r="4" fill="#3c8b64"/>
+<circle cx="255.4" cy="437.5" r="4.6" fill="#4f9f78"/>
+<circle cx="270.9" cy="437.3" r="4" fill="#3c8b64"/>
+<circle cx="286.3" cy="436.9" r="4.6" fill="#4f9f78"/>
+<circle cx="301.7" cy="436.4" r="4" fill="#3c8b64"/>
+<circle cx="317.1" cy="435.8" r="4.6" fill="#4f9f78"/>
+<circle cx="332.6" cy="435" r="4" fill="#3c8b64"/>
+<circle cx="348" cy="434" r="4.6" fill="#4f9f78"/>
+<circle cx="363.4" cy="433" r="4" fill="#3c8b64"/>
+<circle cx="378.9" cy="431.7" r="4.6" fill="#4f9f78"/>
+<circle cx="394.3" cy="430.3" r="4" fill="#3c8b64"/>
+<circle cx="116.9" cy="440.6" r="3.7" fill="#de4f45" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="115.8" cy="439.4" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="201.1" cy="444.7" r="3.7" fill="#f4c24d" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="200" cy="443.5" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="278.9" cy="444.7" r="3.7" fill="#fff3da" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="277.8" cy="443.5" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="363.1" cy="440.6" r="3.7" fill="#de4f45" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="362" cy="439.4" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle class="xl-bulb b1" cx="103.9" cy="436.6" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="175.2" cy="440.9" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="240" cy="442.2" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="311.3" cy="440.7" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="382.6" cy="436" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<path d="M604 495 Q658 517 712 495" fill="none" stroke="#2c7352" stroke-width="9" stroke-linecap="round"/>
+<path d="M604 495 Q658 517 712 495" fill="none" stroke="#3c8b64" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<circle cx="611.7" cy="496.5" r="4" fill="#3c8b64"/>
+<circle cx="627.1" cy="501" r="4.6" fill="#4f9f78"/>
+<circle cx="642.6" cy="503.7" r="4" fill="#3c8b64"/>
+<circle cx="658" cy="504.6" r="4.6" fill="#4f9f78"/>
+<circle cx="673.4" cy="503.7" r="4" fill="#3c8b64"/>
+<circle cx="688.9" cy="501" r="4.6" fill="#4f9f78"/>
+<circle cx="704.3" cy="496.5" r="4" fill="#3c8b64"/>
+<circle cx="631" cy="509.4" r="3.7" fill="#de4f45" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="629.9" cy="508.2" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="685" cy="509.4" r="3.7" fill="#f4c24d" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="683.9" cy="508.2" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle class="xl-bulb b1" cx="620.2" cy="503.8" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="658" cy="509.2" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="695.8" cy="503.8" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<path d="M824 496 Q874 516 924 496" fill="none" stroke="#2c7352" stroke-width="9" stroke-linecap="round"/>
+<path d="M824 496 Q874 516 924 496" fill="none" stroke="#3c8b64" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="1 11"/>
+<circle cx="832.3" cy="497.7" r="4" fill="#3c8b64"/>
+<circle cx="849" cy="502.1" r="4.6" fill="#4f9f78"/>
+<circle cx="865.7" cy="504.3" r="4" fill="#3c8b64"/>
+<circle cx="882.3" cy="504.3" r="4.6" fill="#4f9f78"/>
+<circle cx="899" cy="502.1" r="4" fill="#3c8b64"/>
+<circle cx="915.7" cy="497.7" r="4.6" fill="#4f9f78"/>
+<circle cx="849" cy="509.7" r="3.7" fill="#de4f45" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="847.9" cy="508.5" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle cx="899" cy="509.7" r="3.7" fill="#f4c24d" stroke="#4a3226" stroke-width="1.1"/>
+<circle cx="897.9" cy="508.5" r="1.0" fill="#ffffff" opacity=".55"/>
+<circle class="xl-bulb b1" cx="836" cy="503.4" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="869" cy="509.1" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="904" cy="505.6" r="2.1" fill="#ffe6a0" stroke="#c98f3a" stroke-width=".5"/>
+<circle cx="404" cy="222" r="12" fill="none" stroke="#2c7352" stroke-width="6.2"/>
+<circle cx="404" cy="222" r="12" fill="none" stroke="#3c8b64" stroke-width="6.2" stroke-dasharray="2.5 6" opacity=".9"/>
+<circle cx="404" cy="222" r="12" fill="none" stroke="#4f9f78" stroke-width="2.2" stroke-dasharray="1 7" opacity=".9"/>
+<circle cx="392.7" cy="217.9" r="2.3" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="399.9" cy="210.7" r="2.3" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="411.7" cy="212.8" r="2.3" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="415.3" cy="226.1" r="2.3" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="403" cy="234" r="2.3" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<g transform="translate(404 234)"><path d="M0 0 L-6 -4.1 L-6 3.6 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><path d="M0 0 L6 -4.1 L6 3.6 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><circle cx="0" cy="0" r="2" fill="#c73c34" stroke="#4a3226" stroke-width=".9"/></g>
+<circle cx="1108" cy="238" r="15" fill="none" stroke="#2c7352" stroke-width="7.8"/>
+<circle cx="1108" cy="238" r="15" fill="none" stroke="#3c8b64" stroke-width="7.8" stroke-dasharray="2.5 6" opacity=".9"/>
+<circle cx="1108" cy="238" r="15" fill="none" stroke="#4f9f78" stroke-width="2.7" stroke-dasharray="1 7" opacity=".9"/>
+<circle cx="1093.9" cy="232.9" r="2.9" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="1102.9" cy="223.9" r="2.9" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="1117.6" cy="226.5" r="2.9" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="1122.1" cy="243.1" r="2.9" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="1106.7" cy="252.9" r="2.9" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<g transform="translate(1108 253)"><path d="M0 0 L-7.5 -5.1 L-7.5 4.5 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><path d="M0 0 L7.5 -5.1 L7.5 4.5 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><circle cx="0" cy="0" r="2.6" fill="#c73c34" stroke="#4a3226" stroke-width=".9"/></g>
+<circle cx="421" cy="488" r="11" fill="none" stroke="#2c7352" stroke-width="5.7"/>
+<circle cx="421" cy="488" r="11" fill="none" stroke="#3c8b64" stroke-width="5.7" stroke-dasharray="2.5 6" opacity=".9"/>
+<circle cx="421" cy="488" r="11" fill="none" stroke="#4f9f78" stroke-width="2" stroke-dasharray="1 7" opacity=".9"/>
+<circle cx="410.7" cy="484.2" r="2.1" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="417.2" cy="477.7" r="2.1" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="428.1" cy="479.6" r="2.1" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="431.3" cy="491.8" r="2.1" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="420" cy="499" r="2.1" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<g transform="translate(421 499)"><path d="M0 0 L-5.5 -3.7 L-5.5 3.3 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><path d="M0 0 L5.5 -3.7 L5.5 3.3 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><circle cx="0" cy="0" r="1.9" fill="#c73c34" stroke="#4a3226" stroke-width=".9"/></g>
+<circle cx="474" cy="509" r="11" fill="none" stroke="#2c7352" stroke-width="5.7"/>
+<circle cx="474" cy="509" r="11" fill="none" stroke="#3c8b64" stroke-width="5.7" stroke-dasharray="2.5 6" opacity=".9"/>
+<circle cx="474" cy="509" r="11" fill="none" stroke="#4f9f78" stroke-width="2" stroke-dasharray="1 7" opacity=".9"/>
+<circle cx="463.7" cy="505.2" r="2.1" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="470.2" cy="498.7" r="2.1" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="481.1" cy="500.6" r="2.1" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="484.3" cy="512.8" r="2.1" fill="#f4c24d" stroke="#4a3226" stroke-width=".9"/>
+<circle cx="473" cy="520" r="2.1" fill="#de4f45" stroke="#4a3226" stroke-width=".9"/>
+<g transform="translate(474 520)"><path d="M0 0 L-5.5 -3.7 L-5.5 3.3 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><path d="M0 0 L5.5 -3.7 L5.5 3.3 Z" fill="#de4f45" stroke="#4a3226" stroke-width="1"/><circle cx="0" cy="0" r="1.9" fill="#c73c34" stroke="#4a3226" stroke-width=".9"/></g>
+<g class="xmas-tree" transform="translate(1103 592)">
+<ellipse cx="0" cy="1.5" rx="44" ry="5.5" fill="#2c1c10" opacity=".3"/>
+<rect x="-7" y="-17" width="14" height="20" rx="3" fill="#8a5a36" stroke="#4a3226" stroke-width="2.4"/>
+<path d="M0 -63 C10 -52 35 -22 46 -8 Q47 -3 42 -3 L-42 -3 Q-47 -3 -46 -8 C-35 -22 -10 -52 0 -63 Z" fill="#2e7b57" stroke="#213a2c" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 -85 C8 -76 27 -51 37 -37 Q38 -33 34 -33 L-34 -33 Q-38 -33 -37 -37 C-27 -51 -8 -76 0 -85 Z" fill="#368a62" stroke="#213a2c" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M0 -103 C6 -95 20 -75 27 -64 Q28 -60 24 -60 L-24 -60 Q-28 -60 -27 -64 C-20 -75 -6 -95 0 -103 Z" fill="#3f9a6e" stroke="#213a2c" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-30 -14 C-20 -28 -10 -40 -2 -50" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".16"/>
+<path d="M-24 -42 C-16 -54 -8 -64 0 -74" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".15"/>
+<ellipse class="xl-glow" cx="0" cy="-112" rx="34" ry="30" fill="url(#xlWarm)"/>
+<path class="xl-star" d="M0 -122.5 L2.6 -115.6 L10 -115.2 L4.2 -110.6 L6.2 -103.5 L0 -107.6 L-6.2 -103.5 L-4.2 -110.6 L-10 -115.2 L-2.6 -115.6 Z" fill="#ffd75e" stroke="#a8741f" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="-2.5" cy="-114" r="1.6" fill="#fff8d8" opacity=".85"/>
+<circle cx="-24" cy="-13" r="3.9" fill="#de4f45" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="-25.2" cy="-14.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="9" cy="-15" r="3.9" fill="#f4c24d" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="7.8" cy="-16.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="30" cy="-15" r="3.9" fill="#fff3da" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="28.8" cy="-16.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="-10" cy="-31" r="3.9" fill="#f4c24d" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="-11.2" cy="-32.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="22" cy="-36" r="3.9" fill="#de4f45" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="20.8" cy="-37.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="-29" cy="-44" r="3.9" fill="#fff3da" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="-30.2" cy="-45.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="2" cy="-47" r="3.9" fill="#de4f45" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="0.8" cy="-48.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="-15" cy="-63" r="3.9" fill="#f4c24d" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="-16.2" cy="-64.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="15" cy="-68" r="3.9" fill="#fff3da" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="13.8" cy="-69.2" r="1.05" fill="#fff" opacity=".6"/>
+<circle cx="0" cy="-83" r="3.9" fill="#de4f45" stroke="#4a3226" stroke-width="1.2"/>
+<circle cx="-1.2" cy="-84.2" r="1.05" fill="#fff" opacity=".6"/>
+<path d="M-36 -18 Q-8 -30 28 -22" fill="none" stroke="#f5d98b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".5 5.5" opacity=".9"/>
+<path d="M30 -34 Q4 -46 -26 -38" fill="none" stroke="#f5d98b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".5 5.5" opacity=".9"/>
+<path d="M-20 -60 Q0 -70 18 -64" fill="none" stroke="#f5d98b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray=".5 5.5" opacity=".9"/>
+<circle class="xl-bulb b1" cx="-34" cy="-22" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="-11" cy="-20" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="16" cy="-22" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="35" cy="-26" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="-21" cy="-37" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="7" cy="-40" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="28" cy="-44" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="-14" cy="-53" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b1" cx="17" cy="-57" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b2" cx="-5" cy="-70" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b3" cx="10" cy="-73" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<circle class="xl-bulb b4" cx="0" cy="-86" r="2.2" fill="#ffe7a2" stroke="#c98f3a" stroke-width=".5"/>
+<g><rect x="22" y="-22" width="27" height="20" rx="3" fill="#79aede" stroke="#3f5f86" stroke-width="1.9"/><rect x="32.5" y="-22" width="6" height="20" fill="#ffe9a8"/><rect x="22" y="-14" width="27" height="4.6" fill="#ffe9a8"/><path d="M35 -22 C29 -30 27 -25 33 -22 C39 -25 41 -30 35 -22 Z" fill="#ffe9a8" stroke="#3f5f86" stroke-width="1.4" stroke-linejoin="round"/></g>
+<g><rect x="-49" y="-19" width="24" height="17" rx="3" fill="#de4f45" stroke="#4a3226" stroke-width="1.9"/><rect x="-40" y="-19" width="5.4" height="17" fill="#ffe9b8"/><rect x="-49" y="-12" width="24" height="4.2" fill="#ffe9b8"/><path d="M-37 -19 C-42 -26 -44 -22 -39 -19 C-33 -22 -31 -26 -37 -19 Z" fill="#ffe9b8" stroke="#4a3226" stroke-width="1.3" stroke-linejoin="round"/></g>
+<g><rect x="-20" y="-14" width="18" height="12" rx="2.5" fill="#f3d47a" stroke="#8a6a2c" stroke-width="1.7"/><rect x="-12.5" y="-14" width="4" height="12" fill="#de4f45"/><rect x="-20" y="-9.4" width="18" height="3.4" fill="#de4f45"/></g>
+</g>
+              </svg>
+            </div>
+
             <!-- ================= CHARACTERS (built by JS) ================= -->
             <div class="chars-layer" id="charsLayer" aria-label="비서실 직원들"></div>
 
@@ -1423,6 +1785,7 @@
             <div class="ambient-bubble" id="ambientBubble" aria-hidden="true"></div>
           </div>
         </div>
+        <div class="xmas-offwork-badge" id="offworkBadge" role="status" aria-live="polite">🎄 오늘은 퇴근! — 전원 퇴근했어요!<span class="ow-hint"> · 💼 출근을 누르면 돌아와요</span></div>
       </div>
 
       <div class="room-foot">
@@ -1898,6 +2261,235 @@
         renderRooms();
       }
 
+      /* ---------- 대한민국 공휴일 (정적 데이터 · office_calendar 일정과 분리, 수정·삭제 대상 아님) ----------
+         출처: 우주항공청 월력요항(2026년·2027년), 「관공서의 공휴일에 관한 규정」,
+         인사혁신처 보도자료(2026-04-29, 노동절·제헌절 공휴일 지정),
+         한국천문연구원 달력자료(2025년, 2028년 잠정). 2028년은 월력요항 발표 전 잠정치. */
+      var KR_HOLIDAYS = (function () {
+        var map = {};
+        function add(k, name, opt) {
+          opt = opt || {};
+          map[k] = {
+            name: name,
+            full: opt.full || name,
+            forName: opt.forName || '',
+            tentative: !!opt.tentative
+          };
+        }
+        function addT(k, name, opt) {
+          opt = opt || {};
+          opt.tentative = true;
+          add(k, name, opt);
+        }
+        /* 2025년 */
+        add('2025-01-01', '신정');
+        add('2025-01-27', '임시공휴일', { full: '임시공휴일 (설 연휴)' });
+        add('2025-01-28', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        add('2025-01-29', '설날');
+        add('2025-01-30', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        add('2025-03-01', '삼일절');
+        add('2025-03-03', '대체공휴일', { forName: '삼일절' });
+        add('2025-05-05', '어린이날', { full: '어린이날 · 부처님오신날' });
+        add('2025-05-06', '대체공휴일', { forName: '어린이날' });
+        add('2025-06-03', '대통령선거일', { full: '제21대 대통령선거일' });
+        add('2025-06-06', '현충일');
+        add('2025-08-15', '광복절');
+        add('2025-10-03', '개천절');
+        add('2025-10-05', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        add('2025-10-06', '추석');
+        add('2025-10-07', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        add('2025-10-08', '대체공휴일', { forName: '추석' });
+        add('2025-10-09', '한글날');
+        add('2025-12-25', '성탄절');
+        /* 2026년 */
+        add('2026-01-01', '신정');
+        add('2026-02-16', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        add('2026-02-17', '설날');
+        add('2026-02-18', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        add('2026-03-01', '삼일절');
+        add('2026-03-02', '대체공휴일', { forName: '삼일절' });
+        add('2026-05-01', '노동절');
+        add('2026-05-05', '어린이날');
+        add('2026-05-24', '부처님오신날');
+        add('2026-05-25', '대체공휴일', { forName: '부처님오신날' });
+        add('2026-06-03', '지방선거일', { full: '제9회 전국동시지방선거일' });
+        add('2026-06-06', '현충일');
+        add('2026-07-17', '제헌절');
+        add('2026-08-15', '광복절');
+        add('2026-08-17', '대체공휴일', { forName: '광복절' });
+        add('2026-09-24', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        add('2026-09-25', '추석');
+        add('2026-09-26', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        add('2026-10-03', '개천절');
+        add('2026-10-05', '대체공휴일', { forName: '개천절' });
+        add('2026-10-09', '한글날');
+        add('2026-12-25', '성탄절');
+        /* 2027년 */
+        add('2027-01-01', '신정');
+        add('2027-02-06', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        add('2027-02-07', '설날');
+        add('2027-02-08', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        add('2027-02-09', '대체공휴일', { forName: '설날' });
+        add('2027-03-01', '삼일절');
+        add('2027-05-01', '노동절');
+        add('2027-05-03', '대체공휴일', { forName: '노동절' });
+        add('2027-05-05', '어린이날');
+        add('2027-05-13', '부처님오신날');
+        add('2027-06-06', '현충일');
+        add('2027-07-17', '제헌절');
+        add('2027-07-19', '대체공휴일', { forName: '제헌절' });
+        add('2027-08-15', '광복절');
+        add('2027-08-16', '대체공휴일', { forName: '광복절' });
+        add('2027-09-14', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        add('2027-09-15', '추석');
+        add('2027-09-16', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        add('2027-10-03', '개천절');
+        add('2027-10-04', '대체공휴일', { forName: '개천절' });
+        add('2027-10-09', '한글날');
+        add('2027-10-11', '대체공휴일', { forName: '한글날' });
+        add('2027-12-25', '성탄절');
+        add('2027-12-27', '대체공휴일', { forName: '성탄절' });
+        /* 2028년 (월력요항 발표 전 · 한국천문연구원 달력자료 기준 잠정) */
+        addT('2028-01-01', '신정');
+        addT('2028-01-26', '설 연휴', { full: '설 연휴 (설날 전날)' });
+        addT('2028-01-27', '설날');
+        addT('2028-01-28', '설 연휴', { full: '설 연휴 (설날 다음 날)' });
+        addT('2028-03-01', '삼일절');
+        addT('2028-04-12', '국회의원선거', { full: '국회의원선거일' });
+        addT('2028-05-01', '노동절');
+        addT('2028-05-02', '부처님오신날');
+        addT('2028-05-05', '어린이날');
+        addT('2028-06-06', '현충일');
+        addT('2028-07-17', '제헌절');
+        addT('2028-08-15', '광복절');
+        addT('2028-10-02', '추석 연휴', { full: '추석 연휴 (추석 전날)' });
+        addT('2028-10-03', '추석·개천절', { full: '추석 · 개천절' });
+        addT('2028-10-04', '추석 연휴', { full: '추석 연휴 (추석 다음 날)' });
+        addT('2028-10-05', '대체공휴일', { forName: '추석' });
+        addT('2028-10-09', '한글날');
+        addT('2028-12-25', '성탄절');
+        return map;
+      })();
+      function krHoliday(dateKey) { return KR_HOLIDAYS[dateKey] || null; }
+      function krHolidayTitle(h) {
+        if (!h) return '';
+        var s = (h.name === '대체공휴일' && h.forName) ? '대체공휴일(' + h.forName + ')' : (h.full || h.name);
+        return s;
+      }
+
+      /* ---------- 🎄 크리스마스 조명(소등) · 휴일 퇴근 모드 ---------- */
+      var XMAS_LIGHTS_KEY = 'office.xmasLights';
+      var OFFWORK_KEY = 'office.offwork';
+      var xmas = { dark: true, offwork: false };
+
+      function seoulDateKey(d) {
+        try {
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date());
+        } catch (err) {
+          var t = new Date((d || new Date()).getTime() + 9 * 3600000);
+          return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+        }
+      }
+      function todayKrHoliday() {
+        if (typeof KR_HOLIDAYS === 'undefined') return null;
+        return KR_HOLIDAYS[seoulDateKey()] || null;
+      }
+      function applyXmasLights(dark) {
+        xmas.dark = !!dark;
+        var room = $('#room');
+        if (room) room.setAttribute('data-xmas', xmas.dark ? 'dark' : 'light');
+        var b = $('#xmasLightsBtn');
+        if (b) {
+          b.classList.toggle('is-on', xmas.dark);
+          b.setAttribute('aria-pressed', xmas.dark ? 'true' : 'false');
+          b.textContent = xmas.dark ? '💡 불 켜기' : '🌙 불 끄기';
+          b.title = xmas.dark ? '크리스마스 조명 켜기 — 밝은 비서실로 돌아가기' : '크리스마스 조명 끄기 — 아늑한 밤 + 트리·가랜드 불빛';
+        }
+      }
+      function offworkBadgeHtml(on) {
+        var hol = todayKrHoliday();
+        if (!on) return '';
+        var name = hol ? krHolidayTitle(hol) : '';
+        var head = name ? '🎄 ' + name + ' 휴무 — 전원 퇴근!' : '🎄 오늘은 퇴근! — 전원 퇴근했어요!';
+        return head + '<span class="ow-hint"> · 💼 출근을 누르면 돌아와요</span>';
+      }
+      function applyOffwork(on, silent) {
+        var was = xmas.offwork;
+        xmas.offwork = !!on;
+        var room = $('#room');
+        if (room) room.setAttribute('data-offwork', xmas.offwork ? 'on' : 'off');
+        var badge = $('#offworkBadge');
+        if (badge) badge.innerHTML = offworkBadgeHtml(xmas.offwork);
+        var b = $('#offworkBtn');
+        if (b) {
+          b.classList.toggle('is-on', xmas.offwork);
+          b.setAttribute('aria-pressed', xmas.offwork ? 'true' : 'false');
+          b.textContent = xmas.offwork ? '💼 출근' : '🏖️ 퇴근';
+          b.title = xmas.offwork ? '출근 — 산타모자 쓴 직원들을 다시 불러오기' : '퇴근 — 직원 전원 퇴근(휴일 모드)';
+        }
+        if (typeof hideCharBubble === 'function') hideCharBubble();
+        if (typeof hideAmbient === 'function') hideAmbient();
+        if (xmas.offwork) {
+          clearTimeout(roamTimer);
+          clearTimeout(meeting.autoTimer);
+          if (meeting.on) {
+            meeting.on = false;
+            clearTimeout(meeting.timer);
+            var rb = $('#meetingBtn');
+            if (rb) { rb.classList.remove('is-on'); rb.setAttribute('aria-pressed', 'false'); rb.textContent = '📢 회의 소집'; }
+            if (room) room.setAttribute('data-meeting', 'off');
+          }
+          spotOwner = {};
+          ROSTER.forEach(function (rec) {
+            stopWalk(rec);
+            if (rec.spotKey) rec.spotKey = null;
+            rec.loc = rec.def.home; rec.awaySince = 0;
+            rec.node = 'home_' + rec.def.id;
+            if (rec.el) rec.el.setAttribute('data-loc', rec.def.home);
+            setCharPos(rec, rec.def.x, rec.def.y);
+          });
+        } else if (was || !silent) {
+          clearTimeout(roamTimer);
+          roamTimer = setTimeout(roamTick, 5000 + Math.random() * 2500);
+          scheduleAutoMeeting();
+        }
+        if (!silent) {
+          var hol = todayKrHoliday();
+          toast(xmas.offwork
+            ? (hol ? '🎄 ' + krHolidayTitle(hol) + ' 휴무 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.' : '🏖️ 퇴근 — 직원 전원 퇴근했어요! 조용한 비서실에 트리 불빛만 반짝여요.')
+            : '💼 출근 — 산타모자 쓴 직원들이 돌아왔어요!');
+        }
+      }
+      function initXmas() {
+        var saved = null;
+        try { saved = localStorage.getItem(XMAS_LIGHTS_KEY); } catch (err) {}
+        applyXmasLights(saved !== 'light'); /* 기본값: 불 끈 아늑한 밤 (트리·가랜드 불빛) */
+        var lbtn = $('#xmasLightsBtn');
+        if (lbtn) lbtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          applyXmasLights(!xmas.dark);
+          try { localStorage.setItem(XMAS_LIGHTS_KEY, xmas.dark ? 'dark' : 'light'); } catch (err) {}
+          toast(xmas.dark ? '🌙 불을 껐어요 — 트리와 가랜드 불빛만 반짝이는 아늑한 밤이에요.' : '💡 불을 켰어요 — 밝은 비서실로 돌아왔어요.');
+        });
+
+        var todayKey = seoulDateKey();
+        var on = !!todayKrHoliday(); /* 빨간날(공휴일)이면 자동 퇴근 모드 */
+        try {
+          var savedWork = localStorage.getItem(OFFWORK_KEY);
+          if (savedWork) {
+            var parts = String(savedWork).split(':');
+            if (parts[0] === todayKey) on = parts[1] === 'on';
+          }
+        } catch (err) {}
+        applyOffwork(on, true);
+        var obtn = $('#offworkBtn');
+        if (obtn) obtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          applyOffwork(!xmas.offwork, false);
+          try { localStorage.setItem(OFFWORK_KEY, todayKey + ':' + (xmas.offwork ? 'on' : 'off')); } catch (err) {}
+        });
+      }
+
       /* ---------- characters, roaming & all-hands meetings ---------- */
       var ROSTER = [];
       var ROSTER_BY_ID = {};
@@ -1922,6 +2514,9 @@
         shisa:     ['사부님!', '야햐~'],
         kani:      ['(으어어엉)', '(으오어엇)']
       };
+
+      /* 🎅 산타모자 (캐릭터 버튼 안에 넣어 걷거나 앉을 때도 함께 따라다님) */
+      var SANTA_HAT_SVG = '<svg viewBox="0 0 150 120" aria-hidden="true" focusable="false"><path d="M20 90 C24 40 54 6 84 14 C104 19 120 40 134 56 C142 64 136 76 124 78 C112 80 102 86 96 90 Z" fill="#d8423a" stroke="#4a3226" stroke-width="4.4" stroke-linejoin="round"/><path d="M30 84 C36 58 52 34 74 24" fill="none" stroke="#ef7a6c" stroke-width="3.2" stroke-linecap="round" opacity=".55"/><rect x="6" y="78" width="88" height="27" rx="13.5" fill="#fffaf1" stroke="#4a3226" stroke-width="4.4"/><path d="M18 90 C26 84 38 84 48 89 M54 94 C62 88 72 88 80 92" stroke="#e2d2bc" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="133" cy="71" r="14" fill="#fffaf1" stroke="#4a3226" stroke-width="4.4"/><path d="M127 78 C131 73 138 73 142 77" stroke="#e2d2bc" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 
       var CHARACTERS = [
         { id: 'heuang',   name: '흐엥',     role: '수석 비서', badge: 'char-btn--secretary', avatar: '흐', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)', roleColor: '#3b82f6', sprite: '../sprites/heuang.png',    home: 'exec', x: 236, y: 266 },
@@ -2225,6 +2820,10 @@
           roamTimer = setTimeout(roamTick, 6000);
           return;
         }
+        if (xmas.offwork) {
+          roamTimer = setTimeout(roamTick, 6000);
+          return;
+        }
         /* calm office: everyone rests in place; now and then ONE character strolls out */
         var away = ROSTER.filter(function (r) { return r.loc !== r.def.home; });
         for (var i = 0; i < away.length; i++) {
@@ -2257,6 +2856,7 @@
 
       function startMeeting(auto) {
         if (meeting.on) return;
+        if (xmas.offwork) applyOffwork(false, true);
         meeting.on = true;
         spotOwner = {};
         hideAmbient();
@@ -2293,7 +2893,7 @@
       function scheduleAutoMeeting() {
         clearTimeout(meeting.autoTimer);
         meeting.autoTimer = setTimeout(function () {
-          if (!meeting.on && !document.hidden) startMeeting(true);
+          if (!meeting.on && !document.hidden && !xmas.offwork) startMeeting(true);
           else scheduleAutoMeeting();
         }, 180000 + Math.random() * 120000); /* rare: every 3–5 min (button still summons everyone) */
       }
@@ -2325,11 +2925,13 @@
           btn.style.top = pctY(c.y);
           btn.style.zIndex = String(10 + Math.round(c.y));
           var img = el('img', { class: 'char-sprite', src: c.sprite, alt: '', draggable: 'false' });
+          var hat = el('span', { class: 'santa-hat santa-hat--' + c.id, 'aria-hidden': 'true' });
+          hat.innerHTML = SANTA_HAT_SVG;
           var plate = el('span', { class: 'char-plate' },
             el('span', { class: 'cp-name', text: c.name }),
             el('span', { class: 'cp-role', text: c.role })
           );
-          btn.append(img, plate);
+          btn.append(img, hat, plate);
           layer.append(btn);
 
           var rec = { def: c, el: btn, img: img, x: c.x, y: c.y, node: 'home_' + c.id, loc: c.home, spotKey: null, moving: false, awaySince: 0, walkTotal: 0 };
@@ -2507,6 +3109,7 @@
         initUnit();
         initRoom();
         initCharacters();
+        initXmas();
         initMeetingBtn();
       }
 
